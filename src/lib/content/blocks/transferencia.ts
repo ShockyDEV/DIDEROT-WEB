@@ -1,12 +1,11 @@
-import { SITE } from "@/lib/site";
 import type { PageContentModule } from "./types";
 
 /**
  * Contenido editable de «Transferencia» (pageSlug "transferencia"): misma
  * estructura que la página de Transferencia del IUCE, sin las gráficas.
  *
- * Datos reales: DIDEROT TransferLab (GTC del IUCE dirigido por J. F. Merchán
- * Sánchez-Jara) y los proyectos Co-POEM, EA-DIGIFOLK y FolkAI. El resto de
+ * Datos reales: DIDEROT TransferLab (GTC del IUCE dirigido por Javier Cruz
+ * Rodríguez) y los proyectos Co-POEM, EA-DIGIFOLK y FolkAI. El resto de
  * textos (intro, misión, líneas) es PROVISIONAL: redacción prudente para que
  * el grupo la ajuste desde el panel.
  */
@@ -33,7 +32,7 @@ export const content: PageContentModule = {
       {
         blockKey: "transferlab-direccion",
         title: "DIDEROT TransferLab — dirección (nombre; vacío = ocultar)",
-        defaultContent: `<p>${SITE.lead}</p>`,
+        defaultContent: `<p>Javier Cruz Rodríguez</p>`,
       },
       {
         blockKey: "url-otc",

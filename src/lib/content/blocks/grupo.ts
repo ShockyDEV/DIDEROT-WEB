@@ -40,7 +40,7 @@ export const content: PageContentModule = {
       {
         blockKey: "transferlab",
         title: "Afiliación — banda de DIDEROT TransferLab (vacío = ocultar)",
-        defaultContent: `<p><strong>DIDEROT TransferLab</strong> es un Grupo de Transferencia del Conocimiento (GTC) del IUCE, dirigido por el coordinador del grupo, Javier Félix Merchán Sánchez-Jara, para trasladar a la sociedad los resultados de la investigación de DIDEROT.</p>`,
+        defaultContent: `<p><strong>DIDEROT TransferLab</strong> es un Grupo de Transferencia del Conocimiento (GTC) del IUCE, dirigido por Javier Cruz Rodríguez, para trasladar a la sociedad los resultados de la investigación de DIDEROT.</p>`,
       },
     ],
   },
@@ -183,7 +183,7 @@ export const content: PageContentModule = {
 <p>In this context, we seek to contribute to the generation and transfer of knowledge in music education through the analysis and critical use of the new technological developments offered by the Knowledge Society. The ultimate aim of all our efforts and initiatives is to promote research into, and the development of, new digital didactics in music education as an integrating and inclusive process, an essential part of innovation, progress and the advancement of artistic practice in the educational ecosystem.</p>`,
     "grupo:equipo-intro": `<p>Researchers from different fields of knowledge and academic institutions working together across disciplines.</p>`,
     "grupo:afiliacion-intro": `<p>DIDEROT is a Recognised Research Group of the University of Salamanca, affiliated with the University Institute of Education Sciences (IUCE) and linked to the “Education in the Knowledge Society” PhD Programme.</p>`,
-    "grupo:transferlab": `<p><strong>DIDEROT TransferLab</strong> is a Knowledge Transfer Group (GTC) of the IUCE, led by the group's coordinator, Javier Félix Merchán Sánchez-Jara, to bring the results of DIDEROT's research to society.</p>`,
+    "grupo:transferlab": `<p><strong>DIDEROT TransferLab</strong> is a Knowledge Transfer Group (GTC) of the IUCE, led by Javier Cruz Rodríguez, to bring the results of DIDEROT's research to society.</p>`,
   },
 
   listsEn: {
