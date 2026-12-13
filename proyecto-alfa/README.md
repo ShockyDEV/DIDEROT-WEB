@@ -26,7 +26,7 @@ npm run build      # deja la web en ../public/proyecto-alfa
 
 Desde la raíz del repositorio son `npm run alfa:install`, `alfa:dev`, `alfa:test` y `alfa:build`. Para verla dentro de la web de DIDEROT en local: `npm run alfa:build` y abrir `/proyecto-alfa` en su servidor de desarrollo.
 
-Node 20.19 o superior.
+Node 22.12 o superior (lo piden las herramientas de test; la imagen de Docker lo compila con Node 22).
 
 ## Qué hay
 

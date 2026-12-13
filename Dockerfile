@@ -13,6 +13,8 @@
 # funcionan sin sorpresas.
 
 ARG NODE_VERSION=20
+# La web del Proyecto ALFA pide Node 22 (lo exigen sus herramientas de test).
+ARG ALFA_NODE_VERSION=22
 
 FROM node:${NODE_VERSION}-bookworm-slim AS base
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -30,7 +32,8 @@ RUN npm ci --no-audit --no-fund
 # ── Proyecto ALFA («Cartografía sonora») ────────────────────────────────────
 # Web estática en Vue con sus propias dependencias: se compila aparte y deja
 # el resultado en public/proyecto-alfa, que Next sirve como un estático más.
-FROM base AS alfa
+# Solo aporta archivos ya compilados, así que usa su propia versión de Node.
+FROM node:${ALFA_NODE_VERSION}-bookworm-slim AS alfa
 WORKDIR /app/proyecto-alfa
 COPY proyecto-alfa/package.json proyecto-alfa/package-lock.json ./
 RUN npm ci --no-audit --no-fund
