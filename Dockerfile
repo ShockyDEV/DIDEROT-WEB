@@ -3,6 +3,7 @@
 # Imagen de producción de la web de DIDEROT (Next.js 14, salida standalone).
 #
 #   deps     → dependencias (npm ci) con el cliente Prisma generado
+#   alfa     → web del Proyecto ALFA (Vue), compilada a public/proyecto-alfa
 #   builder  → compila la app; también sirve para tareas puntuales (esquema
 #              de BD y semilla) mediante el servicio «migrate» del compose
 #   runner   → imagen final mínima: solo server.js + estáticos, usuario sin
@@ -26,10 +27,21 @@ COPY package.json package-lock.json ./
 COPY prisma ./prisma
 RUN npm ci --no-audit --no-fund
 
+# ── Proyecto ALFA («Cartografía sonora») ────────────────────────────────────
+# Web estática en Vue con sus propias dependencias: se compila aparte y deja
+# el resultado en public/proyecto-alfa, que Next sirve como un estático más.
+FROM base AS alfa
+WORKDIR /app/proyecto-alfa
+COPY proyecto-alfa/package.json proyecto-alfa/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY proyecto-alfa/ ./
+RUN npm test && npm run build
+
 # ── Compilación (y herramientas de BD) ──────────────────────────────────────
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+COPY --from=alfa /app/public/proyecto-alfa ./public/proyecto-alfa
 RUN npx prisma generate && npm run build
 
 # ── Imagen final ────────────────────────────────────────────────────────────

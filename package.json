@@ -14,6 +14,10 @@
     "db:push": "prisma db push",
     "db:seed": "prisma db seed",
     "db:backup": "node scripts/backup-db.js",
+    "alfa:install": "npm --prefix proyecto-alfa ci",
+    "alfa:dev": "npm --prefix proyecto-alfa run dev",
+    "alfa:test": "npm --prefix proyecto-alfa test",
+    "alfa:build": "npm --prefix proyecto-alfa run build",
     "postinstall": "prisma generate"
   },
   "prisma": {

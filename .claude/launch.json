@@ -8,6 +8,12 @@
       "port": 3200
     },
     {
+      "name": "proyecto-alfa",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "proyecto-alfa", "run", "dev"],
+      "port": 8090
+    },
+    {
       "name": "iuce-referencia",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "C:/Users/USUARIO/Desktop/IUCE/iuce-web", "run", "dev", "--", "-p", "3100"],

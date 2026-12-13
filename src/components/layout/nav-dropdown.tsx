@@ -10,6 +10,10 @@ export interface DropdownLink {
   href: string;
   /** Sale del sitio (p. ej. la reserva de espacios): <a> y aviso visual. */
   external?: boolean;
+  /** Otra aplicación dentro del sitio (Proyecto ALFA): <a> en esta pestaña. */
+  app?: boolean;
+  /** Clases del <li>, p. ej. para mostrarlo solo a ciertas anchuras. */
+  className?: string;
 }
 
 interface NavDropdownProps {
@@ -108,8 +112,16 @@ export function NavDropdown({
             const clase =
               "block px-4 py-2 text-sm font-normal text-gray-600 transition-colors hover:bg-diderot-pale hover:text-ink focus-visible:bg-diderot-pale focus-visible:text-ink focus-visible:outline-none";
             return (
-              <li key={s.href}>
-                {s.external ? (
+              <li key={s.href} className={s.className}>
+                {s.app ? (
+                  <a
+                    href={s.href}
+                    onClick={() => setOpen(false)}
+                    className={clase}
+                  >
+                    {s.label}
+                  </a>
+                ) : s.external ? (
                   <a
                     href={s.href}
                     target="_blank"

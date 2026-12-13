@@ -112,6 +112,7 @@ La web anterior del grupo era un WordPress sin mantenimiento que acabó **compro
 - **Investigación**: cinco ejes con las nueve líneas oficiales del grupo y **explorador de proyectos** (ámbito, vigentes/finalizados, búsqueda y orden).
 - **Publicaciones**: la producción científica agrupada por año, con filtros por tipo y año, buscador sin tildes, paginación, DOI, acceso abierto y resumen desplegable.
 - **Transferencia**, **Formación** (doctorado, tesis dirigidas, Seminario Internacional), **Eventos** (con carteles), **Noticias** (con detalle y RSS), **Contacto** (correo de la coordinación, redes sociales y mapa bajo demanda; sin formularios) y páginas legales.
+- **Proyecto ALFA** (`/proyecto-alfa`): la web «Cartografía sonora» del proyecto, integrada como una sección más. Es una aplicación aparte (Vue, carpeta [`proyecto-alfa/`](proyecto-alfa/README.md)) que se compila y se publica con esta.
 - Modo claro/oscuro, animaciones de aparición y contadores, firma visual propia (ondas sonoras y pentagrama) y SEO: metadatos, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` y `feed.xml`.
 
 **Panel de administración** (`/backstage`)
@@ -214,6 +215,9 @@ npm run build && npm run start
 | `npm run db:seed` | Carga el contenido inicial (idempotente y de solo relleno). |
 | `npm run db:generate` | Regenera el cliente de Prisma. |
 | `npm run db:backup` | Volcado de la base de datos a `backups/`. |
+| `npm run alfa:install` | Instala las dependencias de la web del Proyecto ALFA. |
+| `npm run alfa:build` | La compila a `public/proyecto-alfa` (para verla en `/proyecto-alfa`). |
+| `npm run alfa:dev` / `alfa:test` | Su servidor de desarrollo (puerto 8090) y sus tests. |
 
 ---
 
@@ -225,6 +229,7 @@ npm run build && npm run start
 │   ├── schema.prisma          # Modelo de datos (Member, Project, Publication, News, Event…)
 │   ├── seed.ts                # Semilla idempotente (nunca pisa lo editado en el panel)
 │   └── data/                  # Contenido real: equipo, proyectos, publicaciones, eventos, noticias
+├── proyecto-alfa/             # Web del Proyecto ALFA (Vue + Vite); se compila a public/proyecto-alfa
 ├── public/images/             # Logos, equipo, carteles, portadas de noticias
 ├── src/
 │   ├── app/

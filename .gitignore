@@ -59,6 +59,9 @@ prisma/migrations/dev.db*
 /uploads/
 /public/uploads/
 
+# Web del Proyecto ALFA ya compilada (sale de proyecto-alfa/: npm run alfa:build)
+/public/proyecto-alfa/
+
 # Logs
 logs
 *.log

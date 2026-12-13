@@ -70,6 +70,20 @@ const NAV: NavItem[] = [
 // En escritorio, Inicio vive en el logo; el menú móvil sí lo muestra.
 const DESKTOP_HIDDEN = new Set(["/"]);
 
+/**
+ * Web del Proyecto ALFA («Cartografía sonora»). Vive dentro de este sitio,
+ * pero es otra aplicación (public/proyecto-alfa, ver next.config.js): se
+ * enlaza con <a>, no con <Link>, y no tiene versión en inglés.
+ *
+ * En pantallas anchas (xl) es una entrada más del menú; entre lg y xl no cabe
+ * y va en el desplegable de Investigación; en móvil, al final del menú.
+ */
+const ALFA = {
+  label: "Proyecto ALFA",
+  labelEn: "ALFA Project",
+  href: "/proyecto-alfa",
+};
+
 function isActive(basePath: string, href: string) {
   if (href === "/") return basePath === "/";
   return basePath === href || basePath.startsWith(`${href}/`);
@@ -156,6 +170,7 @@ export function SiteHeader({
   // Páginas ocultas desde el panel (Visualización): fuera del menú.
   const nav = NAV.filter((item) => !hiddenPaths.includes(item.href));
   const localizedHref = (href: string) => withLocale(href, locale);
+  const alfaLabel = pick(locale, ALFA.label, ALFA.labelEn);
 
   // Cierra el menú móvil al navegar a otra página.
   useEffect(() => {
@@ -210,7 +225,7 @@ export function SiteHeader({
           {/* Navegación de escritorio */}
           <nav
             aria-label={pick(locale, "Navegación principal", "Main navigation")}
-            className="hidden items-center gap-2.5 text-sm font-medium text-gray-600 lg:flex xl:gap-3.5 2xl:gap-5"
+            className="hidden items-center gap-2.5 text-sm font-medium text-gray-600 lg:flex xl:gap-3"
           >
             {nav.filter((item) => !DESKTOP_HIDDEN.has(item.href)).map((item) => {
               const label = pick(locale, item.label, item.labelEn);
@@ -241,21 +256,34 @@ export function SiteHeader({
                       `Apartados de ${label}`,
                       `${label} sections`,
                     )}
-                    items={item.sub
-                      // Fuera los apartados de secciones ocultas (p. ej.
-                      // /investigacion#proyectos desde Visualización).
-                      .filter(
-                        (s) =>
-                          s.externalHref ||
-                          !hiddenPaths.includes(`${item.href}#${s.hash}`),
-                      )
-                      .map((s) => ({
-                        label: pick(locale, s.label, s.labelEn),
-                        href:
-                          s.externalHref ??
-                          `${localizedHref(item.href)}#${s.hash}`,
-                        external: Boolean(s.externalHref),
-                      }))}
+                    items={[
+                      ...item.sub
+                        // Fuera los apartados de secciones ocultas (p. ej.
+                        // /investigacion#proyectos desde Visualización).
+                        .filter(
+                          (s) =>
+                            s.externalHref ||
+                            !hiddenPaths.includes(`${item.href}#${s.hash}`),
+                        )
+                        .map((s) => ({
+                          label: pick(locale, s.label, s.labelEn),
+                          href:
+                            s.externalHref ??
+                            `${localizedHref(item.href)}#${s.hash}`,
+                          external: Boolean(s.externalHref),
+                        })),
+                      // El Proyecto ALFA, aquí mientras no cabe en el menú.
+                      ...(item.href === "/investigacion"
+                        ? [
+                            {
+                              label: alfaLabel,
+                              href: ALFA.href,
+                              app: true,
+                              className: "xl:hidden",
+                            },
+                          ]
+                        : []),
+                    ]}
                   />
                 );
               }
@@ -275,6 +303,12 @@ export function SiteHeader({
                 </Link>
               );
             })}
+            <a
+              href={ALFA.href}
+              className="hidden h-[68px] items-center border-b-2 border-transparent font-semibold text-diderot-amber transition-colors hover:text-ink xl:flex"
+            >
+              {alfaLabel}
+            </a>
           </nav>
 
           {/* Acciones */}
@@ -400,6 +434,12 @@ export function SiteHeader({
                   </div>
                 );
               })}
+              <a
+                href={ALFA.href}
+                className="block border-l-2 border-transparent py-3 pl-3 text-sm font-semibold text-diderot-amber transition-colors hover:text-ink"
+              >
+                {alfaLabel}
+              </a>
             </div>
           </nav>
         ) : null}

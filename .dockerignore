@@ -21,4 +21,7 @@ Dockerfile
 docker-compose*.yml
 /deploy
 /docs
+# Proyecto ALFA: la imagen lo compila en su propia etapa (ver Dockerfile)
+/proyecto-alfa/node_modules
+/public/proyecto-alfa
 tsconfig.tsbuildinfo

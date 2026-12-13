@@ -70,6 +70,24 @@ const nextConfig = {
         source: "/auth/:path*",
         headers: [{ key: "Cache-Control", value: "no-store" }],
       },
+      // Proyecto ALFA: sus archivos llevan un hash en el nombre (cambian de
+      // nombre cuando cambia su contenido), así que se pueden cachear.
+      {
+        source: "/proyecto-alfa/assets/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      // Proyecto ALFA («Cartografía sonora»): web estática en Vue (carpeta
+      // proyecto-alfa/) que se compila a public/proyecto-alfa. Next no sirve
+      // el index.html de una carpeta de public/, de ahí la reescritura. Sus
+      // direcciones internas van tras la almohadilla (/proyecto-alfa#/mapa),
+      // así que basta con esta.
+      { source: "/proyecto-alfa", destination: "/proyecto-alfa/index.html" },
     ];
   },
   async redirects() {
