@@ -106,6 +106,26 @@ cabecera de `deploy/backup-prod.sh`.
 
 ## 7. Actualizar la web
 
+La imagen se compila **en el equipo de desarrollo** y se envía a la VM, que
+no compila nada: el `next build` es lo que más memoria pide y así no compite
+con la web que está en marcha. Con los cambios ya confirmados y subidos
+(commit y push), desde la carpeta del proyecto:
+
+```bash
+sh deploy/desplegar-desde-local.sh             # solo la web
+sh deploy/desplegar-desde-local.sh --migrate   # si cambió prisma/schema.prisma
+                                               # o los datos de la semilla
+```
+
+El script compila la imagen (con la web del Proyecto ALFA, que tiene su propia
+etapa en el `Dockerfile`), hace la copia de seguridad y el `git pull` en la
+VM, envía la imagen (`docker save | ssh … docker load`) y arranca la web
+nueva. La imagen anterior queda como `diderot-web:anterior` para volver atrás
+(ver la cabecera del script).
+
+<details>
+<summary>Alternativa: compilar en la propia VM</summary>
+
 ```bash
 cd /opt/diderot-web
 sh deploy/backup-prod.sh                                   # siempre antes
@@ -118,6 +138,8 @@ docker compose -f docker-compose.prod.yml --profile tools run --rm migrate
 docker compose -f docker-compose.prod.yml up -d app
 docker image prune -f
 ```
+
+</details>
 
 ## 8. Operación
 
