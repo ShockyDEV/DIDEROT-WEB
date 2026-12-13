@@ -291,7 +291,7 @@ export function MembersSection({ rows }: Readonly<{ rows: MemberRow[] }>) {
                   Nombre
                 </th>
                 <th scope="col" className="px-4 py-3 text-left text-[13px] font-medium text-gray-500">
-                  Cargo · Afiliación
+                  Cargo y afiliación
                 </th>
                 <th scope="col" className="hidden px-4 py-3 text-left text-[13px] font-medium text-gray-500 lg:table-cell">
                   Perfiles
@@ -331,7 +331,11 @@ export function MembersSection({ rows }: Readonly<{ rows: MemberRow[] }>) {
                     </div>
                   </td>
                   <td className="max-w-[320px] px-4 py-3 text-[13px] text-gray-600">
-                    {[row.role, row.affiliation].filter(Boolean).join(" · ") || "—"}
+                    {/* El «·» de los datos separa renglones: aquí, comas. */}
+                    {[row.role, row.affiliation]
+                      .filter(Boolean)
+                      .flatMap((s) => String(s).split(/\s*·\s*/))
+                      .join(", ") || "—"}
                   </td>
                   <td className="hidden px-4 py-3 text-xs lg:table-cell">
                     <div className="flex flex-wrap gap-x-2 gap-y-1">
@@ -510,7 +514,7 @@ export function MembersSection({ rows }: Readonly<{ rows: MemberRow[] }>) {
                     aria-hidden="true"
                     className="flex h-16 w-16 flex-none items-center justify-center rounded-full bg-diderot-pale text-sm font-bold text-diderot-indigo"
                   >
-                    {initialsOf(form.name || "· ·")}
+                    {initialsOf(form.name) || "…"}
                   </span>
                 )}
                 <div className="flex flex-col items-start gap-1.5">

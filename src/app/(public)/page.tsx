@@ -192,7 +192,8 @@ export default async function HomePage() {
   // banda desaparece entera); «eventos» solo entra si falta otra.
   const cifras = [
     { valor: miembros, texto: plural(miembros, t.miembros), enlace: "/grupo#equipo" },
-    { valor: proyectos.total, texto: plural(proyectos.total, t.proyectos), enlace: "/investigacion#proyectos" },
+    // Solo los que tienen financiación anotada: es lo que dice el rótulo.
+    { valor: proyectos.funded, texto: plural(proyectos.funded, t.proyectos), enlace: "/investigacion#proyectos" },
     { valor: publicaciones, texto: plural(publicaciones, t.publicaciones), enlace: "/publicaciones" },
     { valor: proyectos.european, texto: plural(proyectos.european, t.europeos), enlace: "/investigacion#proyectos" },
     { valor: eventos, texto: plural(eventos, t.eventos), enlace: "/eventos" },

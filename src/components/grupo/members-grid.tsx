@@ -153,22 +153,37 @@ function CoordinationCard({
   );
 }
 
-/** Ficha compacta (resto del equipo): filete superior, sin caja ni sombra. */
+/**
+ * Ficha compacta (resto del equipo). A la vista, lo que distingue a cada
+ * persona: nombre, puesto, área y perfiles. La afiliación completa (que se
+ * repite de una ficha a otra) y el correo van en un desplegable nativo
+ * (<details>: accesible y sin JS). Así las fichas miden casi lo mismo, la
+ * rejilla no deja huecos y en móvil la página es la mitad de larga.
+ */
 function MemberCard({
   member,
   locale,
 }: Readonly<{ member: PublicMember; locale: Locale }>) {
+  const afiliacion = renglones(member.affiliation);
+  // Una afiliación de un solo renglón y sin correo no merece un desplegable.
+  const enLinea = afiliacion.length <= 1 && !member.email;
+  const desplegable = !enLinea && (afiliacion.length > 0 || Boolean(member.email));
+  const rotulo =
+    afiliacion.length > 0 && member.email
+      ? pick(locale, "Afiliación y correo", "Affiliation and email")
+      : member.email
+        ? pick(locale, "Correo", "Email")
+        : pick(locale, "Afiliación", "Affiliation");
   return (
-    <article className="flex h-full flex-col border-t border-gray-300 pt-5">
+    <article className="border-t border-gray-300 pt-4">
       <div className="flex items-start gap-3.5">
-        {/* 80px, como en la web del IUCE: retrato presente sin descuadrar. */}
         <MemberPhoto
           name={member.name}
           photo={member.photo}
-          size={80}
-          className="h-20 w-20 text-xl"
+          size={64}
+          className="h-16 w-16 text-lg"
         />
-        <div className="min-w-0 flex-1 pt-1">
+        <div className="min-w-0 flex-1">
           <h4 className="text-[15px] font-semibold leading-snug text-gray-900">
             {member.name}
           </h4>
@@ -177,20 +192,43 @@ function MemberCard({
               <Lineas texto={member.role} />
             </p>
           ) : null}
+          {member.area || (enLinea && afiliacion.length > 0) ? (
+            <p className="mt-0.5 text-[13px] leading-snug text-gray-500">
+              <Lineas texto={member.area} />
+              {enLinea ? <Lineas texto={member.affiliation} /> : null}
+            </p>
+          ) : null}
         </div>
       </div>
-      <Affiliation member={member} className="mt-3 text-xs" />
-      {member.email ? (
-        <div className="mt-2.5 min-w-0">
-          <CopyEmail email={member.email} locale={locale} className="text-[13px]" />
-        </div>
-      ) : null}
-      {member.bio ? <Bio bio={member.bio} locale={locale} /> : null}
       {hasProfiles(member) ? (
-        <div className="mt-auto pt-4">
+        <div className="mt-3">
           <ProfileLinks member={member} locale={locale} />
         </div>
       ) : null}
+      {desplegable ? (
+        <details className="group/mas mt-2">
+          <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1 rounded text-[13px] font-medium text-gray-600 hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diderot-violet focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page [&::-webkit-details-marker]:hidden">
+            <ChevronDown
+              className="h-3.5 w-3.5 flex-none transition-transform group-open/mas:rotate-180"
+              aria-hidden="true"
+            />
+            {rotulo}
+          </summary>
+          <div className="mt-1.5 flex flex-col gap-2">
+            {afiliacion.length > 0 ? (
+              <p className="text-xs leading-relaxed text-gray-500">
+                <Lineas texto={member.affiliation} />
+              </p>
+            ) : null}
+            {member.email ? (
+              <div className="min-w-0">
+                <CopyEmail email={member.email} locale={locale} className="text-[13px]" />
+              </div>
+            ) : null}
+          </div>
+        </details>
+      ) : null}
+      {member.bio ? <Bio bio={member.bio} locale={locale} /> : null}
     </article>
   );
 }
@@ -198,7 +236,7 @@ function MemberCard({
 /**
  * Equipo del grupo por categorías (coordinación → personal investigador →
  * en formación → colaboradores). La coordinación va en tarjetas grandes y
- * el resto en rejilla compacta. Con `searchable`, un buscador filtra a la vez
+ * el resto en rejilla de fichas compactas. Con `searchable`, un buscador filtra a la vez
  * todas las categorías por nombre, puesto, institución o área (sin tildes).
  */
 export function MembersGrid({
@@ -301,7 +339,7 @@ export function MembersGrid({
             ) : (
               <div
                 className={cn(
-                  "grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3",
+                  "grid grid-cols-1 items-start gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-3",
                   // Sin fichas huérfanas: filas de cuatro en pantallas anchas
                   // cuando dejan menos huecos (4, 7, 8… personas).
                   columnasSinHuecos(g.members.length) === 4 && "xl:grid-cols-4",

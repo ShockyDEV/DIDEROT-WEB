@@ -15,6 +15,7 @@ import {
 } from "@/lib/content-blocks-service";
 import { prisma } from "@/lib/prisma";
 import { cn } from "@/lib/cn";
+import { columnasSinHuecos } from "@/lib/grid";
 import { withLocale } from "@/lib/locale";
 import { getLocale } from "@/lib/locale-server";
 import { assertVisible, isSectionVisible } from "@/lib/page-visibility";
@@ -53,9 +54,8 @@ const T = {
     proyectosTitulo: "Plataformas y proyectos con impacto",
     proyectosTexto:
       "Proyectos en los que la investigación del grupo se convierte en herramientas, recursos y redes al servicio de la educación y el patrimonio musical.",
-    ip: "IP",
     webProyecto: "Web del proyecto",
-    verProyectos: "Todos los proyectos del grupo",
+    verProyectos: "Sus fichas, en Proyectos",
     divulgacionTitulo: "Divulgación",
     divulgacionTexto:
       "La investigación, contada fuera de las revistas científicas.",
@@ -76,9 +76,8 @@ const T = {
     proyectosTitulo: "Platforms and projects with impact",
     proyectosTexto:
       "Projects in which the group's research becomes tools, resources and networks serving education and musical heritage.",
-    ip: "PI",
     webProyecto: "Project website",
-    verProyectos: "All the group's projects",
+    verProyectos: "Their records, in Projects",
     divulgacionTitulo: "Outreach",
     divulgacionTexto: "Research, told beyond the scientific journals.",
     otcNombre: "Knowledge Transfer Office (OTC) of the USAL",
@@ -106,6 +105,8 @@ export default async function TransferenciaPage() {
   const linkFor = (value: unknown): string | null => {
     const url = safeHref(value);
     if (!url) return null;
+    // La web del Proyecto ALFA no tiene versión en inglés: sin prefijo.
+    if (url.startsWith("/proyecto-alfa")) return url;
     return url.startsWith("/") ? href(url) : url;
   };
 
@@ -295,55 +296,42 @@ export default async function TransferenciaPage() {
                 {t.verProyectos}
               </Link>
             </div>
-            <ul className="grid list-none grid-cols-1 gap-x-10 gap-y-12 p-0 md:grid-cols-2 lg:grid-cols-3">
+            <ul
+              className={cn(
+                "grid list-none grid-cols-1 gap-x-10 gap-y-12 p-0 md:grid-cols-2",
+                // Sin ficha huérfana: cuatro columnas cuando dejan menos huecos.
+                columnasSinHuecos(proyectos.length) === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+              )}
+            >
               {proyectos.map((p, i) => {
                 const acronimo = String(p.acronimo ?? "").trim();
                 const titulo = String(p.titulo ?? "").trim();
-                const financiacion = String(p.financiacion ?? "").trim();
-                const periodo = String(p.periodo ?? "").trim();
-                const ip = String(p.ip ?? "").trim();
                 const texto = String(p.texto ?? "").trim();
                 const enlace = linkFor(p.enlace);
                 const externo = enlace?.startsWith("http") ?? false;
                 return (
                   <li key={i}>
                     <Reveal delay={(i % 3) * 90} className="h-full">
-                      <article className="flex h-full flex-col gap-2.5 border-t-2 border-diderot-gold pt-5">
-                        <p className="flex flex-wrap items-baseline justify-between gap-3">
-                          {acronimo ? (
-                            <span className="text-xl font-semibold tracking-tight text-ink">{acronimo}</span>
-                          ) : (
-                            <span />
-                          )}
-                          {periodo ? (
-                            <span className="font-serif text-lg italic tabular-nums text-gray-600">{periodo}</span>
-                          ) : null}
-                        </p>
-                        <h3 className="text-[15px] font-semibold leading-snug text-gray-900">{titulo}</h3>
-                        {financiacion ? (
-                          <p className="text-sm text-diderot-amber">{financiacion}</p>
+                      {/* Solo el nombre y lo que aporta: financiación,
+                          periodo e IP están en su ficha de Investigación. */}
+                      <article className="flex h-full flex-col gap-2 border-t-2 border-diderot-gold pt-5">
+                        <h3 className="text-xl font-semibold tracking-tight text-ink">
+                          {acronimo || titulo}
+                        </h3>
+                        {texto || (acronimo && titulo) ? (
+                          <p className="text-[15px] leading-relaxed text-gray-600">{texto || titulo}</p>
                         ) : null}
-                        {texto ? <p className="text-sm leading-relaxed text-gray-600">{texto}</p> : null}
-                        {ip || enlace ? (
-                          <div className="mt-auto flex flex-col gap-2 pt-2">
-                            {ip ? (
-                              <p className="text-[13px] text-gray-600">
-                                <span className="data-label">{t.ip}</span> {ip}
-                              </p>
-                            ) : null}
-                            {enlace ? (
-                              <a
-                                href={enlace}
-                                target={externo ? "_blank" : undefined}
-                                rel={externo ? "noopener noreferrer" : undefined}
-                                className="link-sub inline-flex w-fit items-center gap-1 text-sm font-medium"
-                              >
-                                {t.webProyecto}
-                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                                {externo ? <span className="sr-only">{t.nuevaVentana}</span> : null}
-                              </a>
-                            ) : null}
-                          </div>
+                        {enlace ? (
+                          <a
+                            href={enlace}
+                            target={externo ? "_blank" : undefined}
+                            rel={externo ? "noopener noreferrer" : undefined}
+                            className="link-sub mt-auto inline-flex w-fit items-center gap-1 pt-1 text-sm font-medium"
+                          >
+                            {t.webProyecto}
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            {externo ? <span className="sr-only">{t.nuevaVentana}</span> : null}
+                          </a>
                         ) : null}
                       </article>
                     </Reveal>

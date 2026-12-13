@@ -144,6 +144,8 @@ export default async function FormacionPage() {
     movilidad,
     mostrarProfesorado,
     mostrarMovilidad,
+    mostrarJornadas,
+    mostrarContacto,
   ] = await Promise.all([
     getBlockText("formacion", "hero-eyebrow"),
     getBlockText("formacion", "hero-titulo"),
@@ -168,9 +170,14 @@ export default async function FormacionPage() {
     // genérico); se muestran desde el panel → Visualización.
     isSectionVisible("formacion-profesorado"),
     isSectionVisible("formacion-movilidad"),
+    // Lista de jornadas (ya está en Eventos) y franja final de contacto (el
+    // apartado de Doctorado ya invita a escribir): ocultas por defecto.
+    isSectionVisible("formacion-jornadas"),
+    isSectionVisible("formacion-contacto"),
   ]);
   const doctoradoHref = safeHref(urlDoctorado);
   const hayProfesorado = mostrarProfesorado && actividades.length > 0;
+  const hayJornadas = mostrarJornadas && jornadas.length > 0;
 
   const subnav = [
     { id: "doctorado", label: t.doctoradoSubnav },
@@ -218,18 +225,17 @@ export default async function FormacionPage() {
           </div>
 
           {datos.length > 0 ? (
-            <ul className="grid list-none grid-cols-2 gap-x-8 gap-y-7 p-0">
+            // Una debajo de otra, con la cifra y su texto en la misma línea:
+            // no queda ninguna descolgada, sean dos, tres o cuatro.
+            <ul className="flex list-none flex-col gap-5 border-l-2 border-diderot-gold p-0 pl-5">
               {datos.map((d, i) => (
-                <li
-                  key={i}
-                  className={cn(i === datos.length - 1 && datos.length % 2 === 1 && "col-span-2")}
-                >
-                  <Reveal from="right" delay={i * 110} className="h-full">
-                    <div className="h-full border-l-2 border-diderot-gold pl-4">
+                <li key={i}>
+                  <Reveal from="right" delay={i * 110}>
+                    <div className="grid grid-cols-[3.25rem_1fr] items-center gap-4">
                       <p className="font-serif text-[42px] leading-none tabular-nums text-ink">
                         <CountUp value={String(d.cifra ?? "")} />
                       </p>
-                      <p className="mt-2 text-[13px] leading-snug text-gray-600">{String(d.texto ?? "")}</p>
+                      <p className="text-sm leading-snug text-gray-600">{String(d.texto ?? "")}</p>
                     </div>
                   </Reveal>
                 </li>
@@ -382,10 +388,23 @@ export default async function FormacionPage() {
               <p className="mb-4 font-serif text-xl italic leading-snug text-gray-600">{seminarioSubtitulo}</p>
             ) : null}
             <div
-              className="page-block mb-7 text-[17px] leading-relaxed text-gray-600"
+              className={cn(
+                "page-block text-[17px] leading-relaxed text-gray-600",
+                hayJornadas ? "mb-7" : "mb-6",
+              )}
               dangerouslySetInnerHTML={{ __html: seminarioIntro }}
             />
-            <dl className="mb-7 flex flex-col gap-5 text-sm">
+            {!hayJornadas ? (
+              <Link href={href("/eventos")} className="link-sub text-sm font-medium">
+                {t.verEventos}
+              </Link>
+            ) : null}
+          </div>
+
+          {/* Sin la lista de jornadas, esta columna es la ficha del seminario;
+              con ella, la ficha sigue al texto y la lista ocupa la columna. */}
+          <div className={cn(hayJornadas && "lg:col-start-1")}>
+            <dl className={cn("flex flex-col gap-5 text-sm", hayJornadas ? "mb-7" : "lg:border-l lg:border-gray-200 lg:pl-8")}>
               {seminarioDireccion ? (
                 <div>
                   <dt className="data-label">{t.direccionAcademica}</dt>
@@ -408,13 +427,18 @@ export default async function FormacionPage() {
                 </dd>
               </div>
             </dl>
-            <Link href={href("/eventos")} className="link-sub text-sm font-medium">
-              {t.verEventos}
-            </Link>
+            {hayJornadas ? (
+              <Link href={href("/eventos")} className="link-sub text-sm font-medium">
+                {t.verEventos}
+              </Link>
+            ) : null}
           </div>
 
-          {jornadas.length > 0 ? (
-            <aside className="staff-lines rounded border border-gray-200 bg-surface-card px-6 pb-4 pt-6">
+          {hayJornadas ? (
+            <aside
+              id="jornadas"
+              className="staff-lines scroll-mt-20 rounded border border-gray-200 bg-surface-card px-6 pb-4 pt-6 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            >
               <h3 className="mb-2 text-lg font-semibold text-gray-900">{t.jornadas}</h3>
               <ol className="list-none p-0">
                 {jornadas.map((j, i) => (
@@ -498,18 +522,21 @@ export default async function FormacionPage() {
         </section>
       ) : null}
 
-      {/* Llamada final */}
-      <section className="bg-surface-tinted">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-10 md:flex-row md:items-end md:justify-between">
-          <div
-            className="page-block text-[15px] text-gray-600 [&_strong]:block [&_strong]:text-xl [&_strong]:font-semibold [&_strong]:text-gray-900"
-            dangerouslySetInnerHTML={{ __html: cta }}
-          />
-          <Link href={href("/contacto")} className={cn(buttonClassName(), "flex-none")}>
-            {t.contactar}
-          </Link>
-        </div>
-      </section>
+      {/* Llamada final (desactivada por defecto: el apartado de Doctorado ya
+          invita a escribir y enlaza con Contacto) */}
+      {mostrarContacto ? (
+        <section id="contactar" className="scroll-mt-20 bg-surface-tinted">
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-10 md:flex-row md:items-end md:justify-between">
+            <div
+              className="page-block text-[15px] text-gray-600 [&_strong]:block [&_strong]:text-xl [&_strong]:font-semibold [&_strong]:text-gray-900"
+              dangerouslySetInnerHTML={{ __html: cta }}
+            />
+            <Link href={href("/contacto")} className={cn(buttonClassName(), "flex-none")}>
+              {t.contactar}
+            </Link>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

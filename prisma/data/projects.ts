@@ -20,10 +20,12 @@ export interface ProjectSeed {
   titleEn?: string;
   acronym?: string;
   reference?: string;
-  funder: string;
-  ip: string;
-  scope: "Europeo" | "Internacional" | "Nacional" | "Autonómico" | "Institucional" | "Local";
-  amount: string;
+  // Opcionales: de un proyecto recién concedido puede no saberse todavía
+  // (no se inventan: sin dato, la ficha no muestra ese campo).
+  funder?: string;
+  ip?: string;
+  scope?: "Europeo" | "Internacional" | "Nacional" | "Autonómico" | "Institucional" | "Local";
+  amount?: string;
   period: string;
   startYear: number;
   endYear: number;
@@ -37,6 +39,23 @@ export interface ProjectSeed {
 }
 
 export const projects: ProjectSeed[] = [
+  {
+    // Proyecto ALFA: datos de su propia web (carpeta proyecto-alfa/).
+    // PENDIENTE de que el grupo los facilite: financiación, investigación
+    // principal, referencia, ámbito e importe.
+    title:
+      "ALFA: Cartografía sonora, escucha situada y transferencia educativa del patrimonio musical y textual de tradición oral en la provincia de Salamanca",
+    acronym: "ALFA",
+    period: "01/01/2027 – 31/12/2027",
+    startYear: 2027,
+    endYear: 2027,
+    summary:
+      "Un mapa para escuchar la música de tradición oral de la provincia de Salamanca: cada pieza se sitúa en los lugares a los que pertenece (donde se recogió, los que nombra su letra, donde se cantaba) y se escucha desde allí, con el móvil o en el aula. Dejará una ruta de puntos de escucha, un cancionero digital y situaciones de aprendizaje para Primaria y ESO.",
+    summaryEn:
+      "A map for listening to the orally transmitted music of the province of Salamanca: each piece is placed where it belongs (where it was collected, the places its lyrics name, where it was sung) and can be heard from there, on a phone or in the classroom. It will leave a trail of listening points, a digital songbook and learning situations for primary and secondary schools.",
+    featured: true,
+    url: "https://diderot.usal.es/proyecto-alfa",
+  },
   {
     title:
       "EA-DIGIFOLK: An European and Ibero-American approach for the digital collection, analysis and dissemination of folk music",

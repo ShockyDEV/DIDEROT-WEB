@@ -26,7 +26,12 @@ export interface PublicSectionDef {
   /** Clave estable (comparte la tabla PageVisibility con las páginas). */
   slug: string;
   label: string;
-  /** Ruta con ancla, para el enlace «ver» del panel. */
+  /**
+   * Ruta CON ANCLA PROPIA, para el enlace «ver» del panel. Una sección oculta
+   * retira su ruta del menú (getHiddenPaths): si fuera la de la página entera
+   * («/formacion») o la de otro apartado del menú («/grupo#afiliacion»), se
+   * llevaría por delante esa entrada. Lo vigila public-pages.test.ts.
+   */
   path: string;
   hint: string;
   /** Estado cuando nadie ha tocado el interruptor todavía. */
@@ -37,6 +42,9 @@ export interface PublicSectionDef {
 // por defecto era genérico o repetía otra parte de la web.
 const SIN_CONTENIDO =
   "Oculta por defecto: su texto era provisional o repetía otra sección. Muéstrala cuando el grupo aporte contenido propio (Contenido → Páginas).";
+
+// Ídem para lo que se ocultó porque ya está, entero, en otra página.
+const REPETIDA = "Oculta por defecto para no repetir contenido.";
 
 export const PUBLIC_SECTIONS: PublicSectionDef[] = [
   {
@@ -86,6 +94,34 @@ export const PUBLIC_SECTIONS: PublicSectionDef[] = [
     label: "Formación (estancias y movilidad)",
     path: "/formacion#movilidad",
     hint: SIN_CONTENIDO,
+    defaultHidden: true,
+  },
+  {
+    slug: "formacion-jornadas",
+    label: "Formación (lista de jornadas del Seminario)",
+    path: "/formacion#jornadas",
+    hint: `Las jornadas ya están en Eventos, con su cartel y su programa. ${REPETIDA}`,
+    defaultHidden: true,
+  },
+  {
+    slug: "formacion-contacto",
+    label: "Formación (franja final de contacto)",
+    path: "/formacion#contactar",
+    hint: `El apartado de Doctorado ya invita a escribir y enlaza con Contacto. ${REPETIDA}`,
+    defaultHidden: true,
+  },
+  {
+    slug: "eventos-contacto",
+    label: "Eventos (franja final de contacto)",
+    path: "/eventos#contactar",
+    hint: `Contacto ya está en el menú. ${REPETIDA}`,
+    defaultHidden: true,
+  },
+  {
+    slug: "grupo-foto-sede",
+    label: "El grupo (foto del Edificio Solís en Afiliación)",
+    path: "/grupo#sede",
+    hint: `La misma foto está en Contacto, donde acompaña al mapa. ${REPETIDA}`,
     defaultHidden: true,
   },
 ];

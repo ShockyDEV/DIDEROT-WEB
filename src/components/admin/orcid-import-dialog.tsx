@@ -193,7 +193,7 @@ export function OrcidImportDialog({
         toast.success(
           `${result.imported} publicación${result.imported === 1 ? "" : "es"} importada${
             result.imported === 1 ? "" : "s"
-          }${skipped > 0 ? ` · ${skipped} omitida${skipped === 1 ? "" : "s"} (ya existían)` : ""}`,
+          }${skipped > 0 ? `; ${skipped} omitida${skipped === 1 ? "" : "s"} (ya existían)` : ""}`,
           { duration: 6000 },
         );
       } else {
@@ -331,7 +331,7 @@ export function OrcidImportDialog({
               >
                 {s.error ? <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> : null}
                 <strong className="font-medium">{s.name ?? s.orcid}</strong>
-                {s.error ? `: ${s.error}` : `· ${s.total} obra${s.total === 1 ? "" : "s"}`}
+                {s.error ? `: ${s.error}` : ` (${s.total} obra${s.total === 1 ? "" : "s"})`}
                 {s.truncated ? " (solo las más recientes)" : ""}
               </span>
             ))}
@@ -471,7 +471,7 @@ export function OrcidImportDialog({
                             <span>sin DOI</span>
                           )}
                           {preview.sources.length > 1 ? (
-                            <span>· ORCID de {sourceName.get(item.orcid) ?? item.orcid}</span>
+                            <span>ORCID de {sourceName.get(item.orcid) ?? item.orcid}</span>
                           ) : null}
                         </p>
                       </td>

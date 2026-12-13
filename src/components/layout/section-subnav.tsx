@@ -31,11 +31,13 @@ export function SectionSubnav({
   const en = getLocale() === "en";
   // Un ítem externo nunca es «la sección en la que estás».
   const active = activeId ?? items.find((i) => !i.external)?.id;
-  // Pestañas de texto con el indicador ámbar que se traza debajo (.tab).
+  // Pestañas de texto con el indicador ámbar que se traza debajo (.tab). Si
+  // no caben (móvil), se desplazan y el borde derecho se desvanece para avisar
+  // de que hay más (.subnav-scroll, en globals.css).
   return (
     <nav
       aria-label={en ? "Sections on this page" : "Secciones de esta página"}
-      className="flex gap-7 overflow-x-auto"
+      className="subnav-scroll flex gap-7 overflow-x-auto"
     >
       {items.map((item) => {
         const isActive = !item.external && item.id === active;

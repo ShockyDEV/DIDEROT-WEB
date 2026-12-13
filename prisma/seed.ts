@@ -261,7 +261,27 @@ async function seedNews() {
     });
     created++;
   }
-  console.log(`✓ Noticias: ${created} creadas (${news.length} en la semilla)`);
+
+  // Normalización de lo ya sembrado: el programa de las noticias del seminario
+  // decía «<strong>Jornada I</strong> · Encuentro…»; ahora va con punto y sin
+  // punto medio, como en la semilla. Solo toca ese separador.
+  const sinPuntoMedio = (s: string) =>
+    s.replace(/<strong>((?:Jornada|Session) I{1,3})<\/strong> · /g, "<strong>$1.</strong> ");
+  let normalizadas = 0;
+  const seminario = await prisma.news.findMany({
+    where: { slug: { startsWith: "seminario-internacional-didacticas-digitales-jornada-" } },
+    select: { id: true, content: true, contentEn: true },
+  });
+  for (const n of seminario) {
+    const content = sinPuntoMedio(n.content);
+    const contentEn = n.contentEn ? sinPuntoMedio(n.contentEn) : n.contentEn;
+    if (content === n.content && contentEn === n.contentEn) continue;
+    await prisma.news.update({ where: { id: n.id }, data: { content, contentEn } });
+    normalizadas++;
+  }
+  console.log(
+    `✓ Noticias: ${created} creadas, ${normalizadas} normalizadas (${news.length} en la semilla)`,
+  );
 }
 
 async function main() {

@@ -94,23 +94,17 @@ export const content: PageContentModule = {
       blockKey: "list:proyectos",
       title: "Plataformas y proyectos con impacto",
       itemLabel: "proyecto",
+      // La ficha de cada proyecto (financiación, periodo, IP) está en
+      // Investigación → Proyectos; aquí solo va lo que aporta fuera del grupo.
       fields: [
         { key: "acronimo", label: "Acrónimo", type: "text" },
-        { key: "titulo", label: "Título del proyecto", type: "textarea" },
         {
-          key: "financiacion",
-          label: "Programa y financiación",
-          type: "text",
-          hint: "p. ej. Erasmus+ KA201, Comisión Europea",
+          key: "titulo",
+          label: "Título del proyecto",
+          type: "textarea",
+          hint: "solo se muestra si no hay acrónimo o resumen",
         },
-        { key: "periodo", label: "Periodo", type: "text", hint: "p. ej. 2019–2022" },
-        {
-          key: "ip",
-          label: "Investigación principal",
-          type: "text",
-          hint: "vacío = no se muestra",
-        },
-        { key: "texto", label: "Resumen breve", type: "textarea" },
+        { key: "texto", label: "Qué aporta (resumen breve)", type: "textarea" },
         {
           key: "enlace",
           label: "Web del proyecto",
@@ -120,12 +114,17 @@ export const content: PageContentModule = {
       ],
       defaultItems: [
         {
+          acronimo: "Proyecto ALFA",
+          titulo:
+            "Cartografía sonora, escucha situada y transferencia educativa del patrimonio musical y textual de tradición oral en la provincia de Salamanca",
+          texto:
+            "Un mapa para escuchar la música de tradición oral de la provincia de Salamanca desde los lugares a los que pertenece, con una ruta de puntos de escucha y materiales para el aula de Primaria y ESO (2027).",
+          enlace: "/proyecto-alfa",
+        },
+        {
           acronimo: "EA-DIGIFOLK",
           titulo:
             "An European and Ibero-American approach for the digital collection, analysis and dissemination of folk music",
-          financiacion: "Horizonte Europa, MSCA Staff Exchanges (Unión Europea)",
-          periodo: "2023–2026",
-          ip: "Javier Félix Merchán Sánchez-Jara y María Navarro Cáceres",
           texto:
             "Recopilación, análisis y difusión digital de la música folk desde un enfoque europeo e iberoamericano, con intercambio de personal investigador entre instituciones.",
           enlace: "https://digifolk.usal.es/#/",
@@ -134,9 +133,6 @@ export const content: PageContentModule = {
           acronimo: "Co-POEM",
           titulo:
             "Platform for the Collaborative Generation of European Popular Music",
-          financiacion: "Erasmus+ KA201, Comisión Europea",
-          periodo: "2019–2022",
-          ip: "María Navarro Cáceres",
           texto:
             "Plataforma para la creación colaborativa de música popular europea, desarrollada en una asociación estratégica Erasmus+ de educación escolar.",
           enlace: "",
@@ -145,9 +141,6 @@ export const content: PageContentModule = {
           acronimo: "FolkAI",
           titulo:
             "Preservación y Difusión de la Tradición Musical Europea a través de la Inteligencia Artificial",
-          financiacion: "Ministerio de Ciencia e Innovación (MICINN)",
-          periodo: "2020–2023",
-          ip: "",
           texto:
             "Inteligencia artificial al servicio de la preservación y la difusión de la tradición musical europea.",
           enlace: "",
@@ -230,12 +223,17 @@ export const content: PageContentModule = {
     ],
     "transferencia:list:proyectos": [
       {
+        acronimo: "ALFA Project",
+        titulo:
+          "Cartografía sonora, escucha situada y transferencia educativa del patrimonio musical y textual de tradición oral en la provincia de Salamanca",
+        texto:
+          "A map for listening to the orally transmitted music of the province of Salamanca from the places it belongs to, with a trail of listening points and classroom materials for primary and secondary schools (2027). The site is in Spanish.",
+        enlace: "/proyecto-alfa",
+      },
+      {
         acronimo: "EA-DIGIFOLK",
         titulo:
           "An European and Ibero-American approach for the digital collection, analysis and dissemination of folk music",
-        financiacion: "Horizon Europe, MSCA Staff Exchanges (European Union)",
-        periodo: "2023–2026",
-        ip: "Javier Félix Merchán Sánchez-Jara and María Navarro Cáceres",
         texto:
           "Digital collection, analysis and dissemination of folk music from a European and Ibero-American perspective, with staff exchanges between institutions.",
         enlace: "https://digifolk.usal.es/#/",
@@ -244,9 +242,6 @@ export const content: PageContentModule = {
         acronimo: "Co-POEM",
         titulo:
           "Platform for the Collaborative Generation of European Popular Music",
-        financiacion: "Erasmus+ KA201, European Commission",
-        periodo: "2019–2022",
-        ip: "María Navarro Cáceres",
         texto:
           "A platform for the collaborative creation of European popular music, developed within an Erasmus+ strategic partnership for school education.",
         enlace: "",
@@ -255,9 +250,6 @@ export const content: PageContentModule = {
         acronimo: "FolkAI",
         titulo:
           "Preservation and Dissemination of the European Musical Tradition through Artificial Intelligence",
-        financiacion: "Spanish Ministry of Science and Innovation (MICINN)",
-        periodo: "2020–2023",
-        ip: "",
         texto:
           "Artificial intelligence serving the preservation and dissemination of the European musical tradition.",
         enlace: "",

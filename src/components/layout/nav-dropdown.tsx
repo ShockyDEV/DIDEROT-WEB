@@ -33,6 +33,10 @@ interface NavDropdownProps {
  * que abre el desplegable es un botón aparte (la flechita), para no robarle
  * el clic. Se abre al pasar el ratón por el conjunto, y con teclado mediante
  * el botón (Enter/Espacio); Escape lo cierra y devuelve el foco.
+ *
+ * Con el ratón encima ya está abierto, así que el clic en la flecha no lo
+ * cierra (en una tableta, el toque llega como «ratón encima» + clic y antes
+ * se abría y se cerraba de golpe): se cierra al salir o al tocar fuera.
  */
 export function NavDropdown({
   label,
@@ -44,6 +48,7 @@ export function NavDropdown({
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const boton = useRef<HTMLButtonElement>(null);
+  const encima = useRef(false);
 
   // Escape cierra y devuelve el foco al botón; un clic fuera solo cierra.
   useEffect(() => {
@@ -68,8 +73,14 @@ export function NavDropdown({
     <div
       ref={box}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={() => {
+        encima.current = true;
+        setOpen(true);
+      }}
+      onMouseLeave={() => {
+        encima.current = false;
+        setOpen(false);
+      }}
       // Si el foco sale del conjunto con el tabulador, se cierra solo.
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
@@ -94,7 +105,7 @@ export function NavDropdown({
           aria-label={toggleLabel}
           aria-expanded={open}
           aria-haspopup="true"
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpen((v) => (encima.current ? true : !v))}
           className="flex h-5 w-5 items-center justify-center rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diderot-violet"
         >
           <ChevronDown

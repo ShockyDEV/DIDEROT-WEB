@@ -333,14 +333,14 @@ export function PublicationsSection({
           <strong className="font-semibold text-gray-900">
             {stats.total.toLocaleString("es-ES")}
           </strong>{" "}
-          publicaciones · {stats.hidden.toLocaleString("es-ES")} ocultas ·{" "}
+          publicaciones, {stats.hidden.toLocaleString("es-ES")} ocultas y{" "}
           {stats.featured.toLocaleString("es-ES")} destacadas
           {stats.bySource.length > 0 ? (
             <span className="text-gray-500">
-              {" · "}
+              {". Por origen: "}
               {stats.bySource
-                .map((s) => `${publicationSourceLabel(s.source)}: ${s.count.toLocaleString("es-ES")}`)
-                .join(" · ")}
+                .map((s) => `${publicationSourceLabel(s.source)}, ${s.count.toLocaleString("es-ES")}`)
+                .join("; ")}
             </span>
           ) : null}
         </p>

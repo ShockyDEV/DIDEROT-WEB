@@ -38,13 +38,13 @@ export function AdminHeader({ userName, userEmail, userRole }: Readonly<AdminHea
     <header className="sticky top-0 z-20 flex h-16 items-center gap-4 border-b border-gray-200 bg-white px-6 shadow-sm">
       <h1 className="text-[17px] font-semibold text-gray-900">
         {title}
-        <span className="ml-2 text-[13px] font-normal text-gray-500">· DIDEROT</span>
+        <span className="ml-2 text-[13px] font-normal text-gray-500">DIDEROT</span>
       </h1>
       <div className="flex-1" />
       <div className="text-right">
         <p className="text-[13px] font-medium text-gray-700">{userName}</p>
         <p className="text-[11px] text-gray-500">
-          {userEmail} · {ROLE_LABELS[userRole] ?? userRole}
+          {userEmail} ({ROLE_LABELS[userRole] ?? userRole})
         </p>
       </div>
       <button

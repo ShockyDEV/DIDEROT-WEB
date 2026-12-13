@@ -255,6 +255,29 @@ body {
   color: var(--gray-500);
 }
 
+/* Subnavegación de una página: si no cabe en una línea (móvil) se desplaza,
+   sin barra, y su borde derecho se desvanece para avisar de que sigue. El
+   desvanecido es un elemento más de la fila, pegado al borde: al llegar al
+   final queda detrás de la última pestaña y deja de taparla. */
+.subnav-scroll {
+  scrollbar-width: none;
+}
+
+.subnav-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav-scroll::after {
+  content: "";
+  position: sticky;
+  right: 0;
+  flex: none;
+  width: 2.5rem;
+  margin-left: -1.75rem;
+  background: linear-gradient(to right, transparent, var(--surface-card) 75%);
+  pointer-events: none;
+}
+
 /* Pestañas y filtros: texto con un indicador que se traza debajo. */
 .tabs {
   display: flex;

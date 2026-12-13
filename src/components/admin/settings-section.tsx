@@ -245,7 +245,7 @@ export function SettingsSection({
         <Field
           id="s-desc"
           label="Descripción (SEO)"
-          hint={`${site.seoDescription.length}/320 caracteres · la muestran Google y las redes al compartir la web`}
+          hint={`${site.seoDescription.length}/320 caracteres. La muestran Google y las redes al compartir la web`}
         >
           <textarea
             id="s-desc"
@@ -361,7 +361,7 @@ export function SettingsSection({
                     ) : null}
                   </p>
                   <p className="text-xs text-gray-500">
-                    {a.name} · alta el {new Date(a.createdAt).toLocaleDateString("es-ES")}
+                    {a.name}, alta el {new Date(a.createdAt).toLocaleDateString("es-ES")}
                   </p>
                 </div>
                 {isSuperAdmin ? (

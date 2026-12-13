@@ -87,22 +87,25 @@ function isEuropean(scope: string | null): boolean {
  */
 export async function getProjectStats(): Promise<{
   total: number;
+  /** Con entidad financiadora anotada (los «proyectos financiados»). */
+  funded: number;
   european: number;
   ongoing: number;
 }> {
   try {
     const rows = await prisma.project.findMany({
       where: { active: true },
-      select: { scope: true, endYear: true },
+      select: { scope: true, endYear: true, funder: true },
     });
     const year = new Date().getFullYear();
     return {
       total: rows.length,
+      funded: rows.filter((p) => Boolean(p.funder?.trim())).length,
       european: rows.filter((p) => isEuropean(p.scope)).length,
       ongoing: rows.filter((p) => p.endYear !== null && p.endYear >= year)
         .length,
     };
   } catch {
-    return { total: 0, european: 0, ongoing: 0 };
+    return { total: 0, funded: 0, european: 0, ongoing: 0 };
   }
 }

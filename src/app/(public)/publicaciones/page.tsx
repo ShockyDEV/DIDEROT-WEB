@@ -432,9 +432,11 @@ export default async function PublicacionesPage({
                 {t.orcidTitulo}
               </h2>
               <p className="mb-5 max-w-[70ch] text-[15px] text-gray-600">{t.orcidTexto}</p>
-              <ul className="grid list-none grid-cols-1 gap-x-8 gap-y-2.5 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Columnas de texto, no rejilla: se reparten solas y no dejan
+                  un nombre suelto en la última fila. */}
+              <ul className="list-none columns-1 gap-x-8 p-0 sm:columns-2 lg:columns-3">
                 {orcids.map((o) => (
-                  <li key={o.orcid}>
+                  <li key={o.orcid} className="mb-2.5 break-inside-avoid">
                     <a
                       href={o.orcid}
                       target="_blank"

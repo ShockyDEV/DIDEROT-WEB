@@ -1,7 +1,6 @@
 import { metadataBilingue } from "@/lib/metadata";
 import Link from "next/link";
 import {
-  ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Clock,
@@ -27,7 +26,7 @@ import { cn } from "@/lib/cn";
 import { columnasSinHuecos } from "@/lib/grid";
 import { withLocale, type Locale } from "@/lib/locale";
 import { getLocale } from "@/lib/locale-server";
-import { assertVisible } from "@/lib/page-visibility";
+import { assertVisible, isSectionVisible } from "@/lib/page-visibility";
 
 export const generateMetadata = metadataBilingue(
   {
@@ -57,7 +56,7 @@ const T = {
     filtrarTipo: "Filtrar por tipo de evento",
     todos: "Todos",
     seminarioTitulo: "Seminario Internacional",
-    conocerSeminario: "Conocer el Seminario",
+    conocerSeminario: "Qué es el Seminario",
     destacado: "Próximo evento",
     proximo: "Próximo",
     cancelado: "Cancelado",
@@ -96,7 +95,7 @@ const T = {
     filtrarTipo: "Filter by event type",
     todos: "All",
     seminarioTitulo: "International Seminar",
-    conocerSeminario: "Discover the Seminar",
+    conocerSeminario: "About the Seminar",
     destacado: "Next event",
     proximo: "Upcoming",
     cancelado: "Cancelled",
@@ -150,15 +149,23 @@ function partes(titulo: string): { kicker: string | null; title: string } {
 
 function EventTitle({
   titulo,
+  tipo,
   className,
   as: Tag = "h3",
-}: Readonly<{ titulo: string; className?: string; as?: "h2" | "h3" }>) {
+}: Readonly<{
+  titulo: string;
+  /** Tipo del evento: hace de antetítulo si el título no trae el suyo. */
+  tipo?: string;
+  className?: string;
+  as?: "h2" | "h3";
+}>) {
   const { kicker, title } = partes(titulo);
+  const antetitulo = kicker ?? tipo;
   return (
     <Tag className={className}>
-      {kicker ? (
+      {antetitulo ? (
         <span className="mb-1 block font-serif text-[17px] font-normal italic text-diderot-amber">
-          {kicker}
+          {antetitulo}
         </span>
       ) : null}
       {title}
@@ -181,10 +188,12 @@ export default async function EventosPage({
   const t = T[locale];
   const href = (path: string) => withLocale(path, locale);
 
-  const [intro, seminario, eventos] = await Promise.all([
+  const [intro, seminario, eventos, mostrarContacto] = await Promise.all([
     getBlock("eventos", "intro"),
     getBlock("eventos", "seminario"),
     getPublicEvents(locale),
+    // Franja final de contacto: oculta por defecto (Contacto está en el menú).
+    isSectionVisible("eventos-contacto"),
   ]);
 
   // Pestañas de tipo: solo con dos o más tipos distintos (con un único tipo,
@@ -240,12 +249,13 @@ export default async function EventosPage({
         ) : null}
       </PageHeader>
 
-      {/* Seminario Internacional: el encuentro propio del grupo */}
+      {/* Seminario Internacional: una línea que sitúa sus jornadas; qué es
+          y quién lo organiza se cuenta en Formación. */}
       {seminario ? (
         <section className="staff-lines border-b border-gray-200 bg-surface-tinted">
-          <div className="mx-auto flex max-w-6xl flex-col items-start gap-5 px-6 py-10 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 className="mb-2 flex items-center gap-3 text-xl font-semibold text-gray-900">
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-x-8 gap-y-2 px-6 py-6 md:flex-row md:items-baseline md:justify-between">
+            <div className="flex flex-col gap-x-4 gap-y-1 md:flex-row md:items-baseline">
+              <h2 className="flex flex-none items-center gap-3 text-base font-semibold text-gray-900">
                 <SoundWave bars={4} className="text-diderot-gold" />
                 {t.seminarioTitulo}
               </h2>
@@ -254,12 +264,8 @@ export default async function EventosPage({
                 dangerouslySetInnerHTML={{ __html: seminario }}
               />
             </div>
-            <Link
-              href={href("/formacion#seminario")}
-              className={cn(buttonClassName(), "flex-none gap-2")}
-            >
+            <Link href={href("/formacion#seminario")} className="link-sub flex-none text-sm font-medium">
               {t.conocerSeminario}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -437,22 +443,17 @@ export default async function EventosPage({
                               </span>
                             </p>
                             <div className="min-w-0 flex-1">
-                              <p className="mb-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                                {mostrarTipo(e) ? (
-                                  <span className="status">
-                                    <Gota className="text-diderot-gold" />
-                                    {e.typeLabel}
-                                  </span>
-                                ) : null}
-                                {e.cancelled ? (
+                              {e.cancelled ? (
+                                <p className="mb-1">
                                   <span className="status">
                                     <Gota className="text-danger-700" />
                                     {t.cancelado}
                                   </span>
-                                ) : null}
-                              </p>
+                                </p>
+                              ) : null}
                               <EventTitle
                                 titulo={e.title}
+                                tipo={e.typeLabel}
                                 className={cn(
                                   "mb-1 text-lg font-semibold leading-snug text-gray-900",
                                   e.cancelled && "line-through decoration-gray-400",
@@ -528,27 +529,22 @@ export default async function EventosPage({
                               src={e.image}
                               alt={`${t.cartel}: ${e.title}`}
                               zoomLabel={t.ampliarCartel}
-                              className="mb-2 h-64 rounded"
+                              className="mb-2 h-52 rounded"
                             />
                             <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                              <time dateTime={e.startsAt.toISOString()} className="text-[13px] tabular-nums text-gray-500">
+                                {formatEventDate(e.startsAt, e.endsAt, locale)}
+                              </time>
                               {e.cancelled ? (
                                 <span className="status">
                                   <Gota className="text-danger-700" />
                                   {t.cancelado}
                                 </span>
                               ) : null}
-                              {mostrarTipo(e) ? (
-                                <span className="status">
-                                  <Gota className="text-diderot-gold" />
-                                  {e.typeLabel}
-                                </span>
-                              ) : null}
-                              <time dateTime={e.startsAt.toISOString()} className="text-[13px] tabular-nums text-gray-500">
-                                {formatEventDate(e.startsAt, e.endsAt, locale)}
-                              </time>
                             </p>
                             <EventTitle
                               titulo={e.title}
+                              tipo={e.typeLabel}
                               className="text-lg font-semibold leading-snug text-gray-900"
                             />
                             {metaLine(e) ? (
@@ -587,18 +583,21 @@ export default async function EventosPage({
         </>
       )}
 
-      {/* Llamada final: participar o proponer una actividad */}
-      <section className="border-t border-gray-200 bg-surface-tinted">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-10 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="text-xl font-semibold text-gray-900">{t.ctaTitulo}</h2>
-            <p className="mt-1 text-[15px] text-gray-600">{t.ctaTexto}</p>
+      {/* Llamada final: participar o proponer una actividad (desactivada
+          por defecto; se muestra desde el panel → Visualización) */}
+      {mostrarContacto ? (
+        <section id="contactar" className="scroll-mt-20 border-t border-gray-200 bg-surface-tinted">
+          <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-6 py-10 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-xl font-semibold text-gray-900">{t.ctaTitulo}</h2>
+              <p className="mt-1 text-[15px] text-gray-600">{t.ctaTexto}</p>
+            </div>
+            <Link href={href("/contacto")} className={cn(buttonClassName(), "flex-none")}>
+              {t.contactar}
+            </Link>
           </div>
-          <Link href={href("/contacto")} className={cn(buttonClassName(), "flex-none")}>
-            {t.contactar}
-          </Link>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </>
   );
 }

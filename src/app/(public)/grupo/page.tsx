@@ -114,10 +114,14 @@ function AffiliationRow({ item }: Readonly<{ item: ListItem }>) {
         <span className="block text-[15px] font-semibold leading-snug text-gray-900 transition-colors group-hover:text-ink">
           <span className={enlace ? "link-trace" : undefined}>{titulo}</span>
           {enlace ? (
-            <ArrowUpRight
-              className="ml-1 inline h-3.5 w-3.5 text-gray-400 transition-colors group-hover:text-diderot-amber"
-              aria-hidden="true"
-            />
+            <>
+              {/* Espacio de no separación: la flecha no cae sola a otra línea. */}
+              {"\u00A0"}
+              <ArrowUpRight
+                className="inline h-3.5 w-3.5 text-gray-400 transition-colors group-hover:text-diderot-amber"
+                aria-hidden="true"
+              />
+            </>
           ) : null}
         </span>
         {texto ? (
@@ -178,6 +182,7 @@ export default async function GrupoPage() {
     members,
     hiddenPaths,
     mostrarObjetivos,
+    mostrarFotoSede,
   ] = await Promise.all([
     getBlock("grupo", "hero-parrafo"),
     getBlock("grupo", "presentacion"),
@@ -193,12 +198,21 @@ export default async function GrupoPage() {
     // Objetivos: ocultos por defecto (repetían la presentación); se pueden
     // volver a mostrar desde el panel → Visualización.
     isSectionVisible("grupo-objetivos"),
+    // Foto del Edificio Solís: oculta por defecto (es la misma de Contacto).
+    isSectionVisible("grupo-foto-sede"),
   ]);
 
   const grupos = agrupar(members, locale);
   const totalMiembros = grupos.reduce((n, g) => n + g.members.length, 0);
   const hayObjetivos = mostrarObjetivos && objetivos.length > 0;
   const hayTransferLab = transferlab.replace(/<[^>]+>/g, "").trim() !== "";
+  // Sin la foto de la sede, el TransferLab ocupa su columna en Afiliación.
+  const transferLabAlLado = hayTransferLab && !mostrarFotoSede;
+  const enlaceTransferLab = !hiddenPaths.includes("/transferencia") ? (
+    <Link href={href("/transferencia")} className="link-sub flex-none text-sm font-medium">
+      {t.conoceTransferLab}
+    </Link>
+  ) : null;
 
   // Mismos ids que el desplegable «El grupo» de la cabecera.
   const subnav = [
@@ -230,9 +244,11 @@ export default async function GrupoPage() {
                 {t.presentacion}
               </h2>
               {/* Justificado solo en pantallas anchas y con partición silábica
-                  (lang correcto en <html>); en móvil, alineado a la izquierda. */}
+                  (lang correcto en <html>); en móvil, alineado a la izquierda.
+                  No se parten palabras de menos de ocho letras ni se dejan
+                  trozos de menos de cuatro. */}
               <div
-                className="page-block hyphens-auto text-[17px] leading-relaxed text-gray-600 lg:text-justify"
+                className="page-block hyphens-auto text-[17px] leading-relaxed text-gray-600 [hyphenate-limit-chars:8_4_4] lg:text-justify"
                 // Bloque editable desde el gestor (grupo:presentacion)
                 dangerouslySetInnerHTML={{ __html: presentacion }}
               />
@@ -336,8 +352,13 @@ export default async function GrupoPage() {
 
       {/* Afiliación */}
       <section id="afiliacion" className="scroll-mt-20 border-t border-gray-200 bg-surface-card">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 px-6 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-          <div>
+        <div
+          className={cn(
+            "mx-auto grid max-w-6xl items-start gap-10 px-6 py-14",
+            (mostrarFotoSede || transferLabAlLado) && "lg:grid-cols-[1.1fr_1fr] lg:gap-14",
+          )}
+        >
+          <div className={cn(!mostrarFotoSede && !transferLabAlLado && "max-w-3xl")}>
             <h2 className="mb-4 text-2xl font-semibold tracking-tight text-gray-900 sm:text-[28px]">
               {t.afiliacion}
             </h2>
@@ -357,24 +378,40 @@ export default async function GrupoPage() {
               </ul>
             ) : null}
           </div>
-          <Reveal from="right" className="relative">
-            <div className="relative h-[320px] w-full overflow-hidden rounded lg:h-[440px]">
-              <Image
-                src="/images/edificio-solis.jpg"
-                alt={t.altSolis}
-                fill
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="pointer-events-none absolute bottom-[22px] left-0 bg-diderot-indigo px-4 py-2 font-serif text-[15px] italic text-white">
-              {t.rotuloSolis}
-            </p>
-          </Reveal>
+          {mostrarFotoSede ? (
+            <Reveal from="right" className="relative">
+              <div id="sede" className="relative h-[320px] w-full scroll-mt-24 overflow-hidden rounded lg:h-[440px]">
+                <Image
+                  src="/images/edificio-solis.jpg"
+                  alt={t.altSolis}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="pointer-events-none absolute bottom-[22px] left-0 bg-diderot-indigo px-4 py-2 font-serif text-[15px] italic text-white">
+                {t.rotuloSolis}
+              </p>
+            </Reveal>
+          ) : transferLabAlLado ? (
+            /* DIDEROT TransferLab (GTC del IUCE), junto a las afiliaciones */
+            <Reveal from="right">
+              <aside className="flex flex-col items-start gap-4 border-l-2 border-diderot-gold py-1 pl-6 lg:mt-[52px]">
+                <SoundWave bars={5} className="text-diderot-gold" />
+                <div
+                  className="page-block text-[17px] leading-relaxed text-gray-600"
+                  // Bloque editable desde el gestor (grupo:transferlab)
+                  dangerouslySetInnerHTML={{ __html: transferlab }}
+                />
+                {enlaceTransferLab}
+              </aside>
+            </Reveal>
+          ) : null}
         </div>
 
-        {/* DIDEROT TransferLab (GTC del IUCE) → página de Transferencia */}
-        {hayTransferLab ? (
+        {/* DIDEROT TransferLab → página de Transferencia (en banda, cuando la
+            columna de al lado la ocupa la foto de la sede) */}
+        {hayTransferLab && !transferLabAlLado ? (
           <div className="mx-auto max-w-6xl px-6 pb-16">
             <Reveal>
               <div className="flex flex-col items-start gap-4 border-l-2 border-diderot-gold py-1 pl-6 md:flex-row md:items-center md:justify-between md:gap-10">
@@ -383,11 +420,7 @@ export default async function GrupoPage() {
                   // Bloque editable desde el gestor (grupo:transferlab)
                   dangerouslySetInnerHTML={{ __html: transferlab }}
                 />
-                {!hiddenPaths.includes("/transferencia") ? (
-                  <Link href={href("/transferencia")} className="link-sub flex-none text-sm font-medium">
-                    {t.conoceTransferLab}
-                  </Link>
-                ) : null}
+                {enlaceTransferLab}
               </div>
             </Reveal>
           </div>

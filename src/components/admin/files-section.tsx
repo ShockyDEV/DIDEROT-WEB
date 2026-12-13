@@ -120,7 +120,7 @@ export function FilesSection({ rows }: Readonly<{ rows: FileRow[] }>) {
       // En uso: se explica dónde y se pide una segunda confirmación.
       if (err instanceof AdminApiError && err.status === 409) {
         const usages = Array.isArray(err.data.usages) ? (err.data.usages as string[]) : [];
-        const detail = usages.length > 0 ? `\n\n· ${usages.join("\n· ")}` : "";
+        const detail = usages.length > 0 ? `\n\n- ${usages.join("\n- ")}` : "";
         if (
           !window.confirm(
             `Este archivo se está usando:${detail}\n\nSi lo eliminas, esas páginas mostrarán una imagen o un enlace roto. ¿Eliminarlo igualmente?`,
@@ -172,7 +172,7 @@ export function FilesSection({ rows }: Readonly<{ rows: FileRow[] }>) {
         </p>
         <p className="max-w-[60ch] text-xs text-gray-500">
           Imágenes (JPG, PNG, WebP, GIF), PDF, Office (Word, Excel, PowerPoint), audio
-          (MP3, OGG, WAV) y vídeo (MP4) · máx. {MAX_UPLOAD_MB} MB por archivo. Las
+          (MP3, OGG, WAV) y vídeo (MP4), hasta {MAX_UPLOAD_MB} MB por archivo. Las
           imágenes se optimizan y se les quitan los datos de ubicación al subirlas.
         </p>
       </button>

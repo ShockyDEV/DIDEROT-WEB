@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { ArrowUpRight, Search, Star } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Search, Star } from "lucide-react";
 import { buttonClassName } from "@/components/ui/button";
 import { Gota } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/cn";
@@ -37,7 +37,7 @@ const SCOPE_EN: Record<string, string> = {
 // llegan ya localizados desde projects-service).
 const T = {
   es: {
-    placeholder: "Buscar por título, acrónimo, IP o financiador…",
+    placeholder: "Título, acrónimo, IP o financiador…",
     buscarAria: "Buscar proyectos",
     proyecto: "proyecto",
     proyectos: "proyectos",
@@ -60,6 +60,11 @@ const T = {
     ipTitle: "Investigador/a principal",
     referencia: "Referencia",
     enCursoBadge: "En curso",
+    comienza: (anio: number) => `Comienza en ${anio}`,
+    grupoEnCurso: "En curso",
+    grupoEnCursoYProximos: "En curso y próximos",
+    grupoFinalizados: "Finalizados",
+    masDatos: "Más datos",
     destacado: "Destacado",
     web: "Web del proyecto",
     fichaPortal: "Ficha en el Portal",
@@ -69,7 +74,7 @@ const T = {
     restantes: "restantes",
   },
   en: {
-    placeholder: "Search by title, acronym, PI or funder…",
+    placeholder: "Title, acronym, PI or funder…",
     buscarAria: "Search projects",
     proyecto: "project",
     proyectos: "projects",
@@ -92,6 +97,11 @@ const T = {
     ipTitle: "Principal investigator",
     referencia: "Reference",
     enCursoBadge: "Ongoing",
+    comienza: (anio: number) => `Starts in ${anio}`,
+    grupoEnCurso: "Ongoing",
+    grupoEnCursoYProximos: "Ongoing and upcoming",
+    grupoFinalizados: "Completed",
+    masDatos: "More details",
     destacado: "Featured",
     web: "Project website",
     fichaPortal: "Research Portal record",
@@ -145,6 +155,10 @@ function periodo(p: PublicProject): string | null {
  * referencia, IP, financiador, resumen), filtros por estado (en curso /
  * finalizados) y ámbito, orden y «mostrar más». Los datos vienen del panel
  * (Proyectos); solo se listan los marcados como visibles.
+ *
+ * Los proyectos vigentes llevan ficha completa; los finalizados, una línea
+ * (periodo, nombre, financiación y enlaces) con el resto en «Más datos»: la
+ * página deja de ser una pared de trece fichas iguales.
  */
 export function ProjectsExplorer({
   projects,
@@ -166,6 +180,11 @@ export function ProjectsExplorer({
   const scopeLabel = (s: string) => (locale === "en" ? (SCOPE_EN[s] ?? s) : s);
   const enCurso = (p: PublicProject) =>
     p.endYear !== null && p.endYear >= currentYear;
+  const finalizado = (p: PublicProject) =>
+    p.endYear !== null && p.endYear < currentYear;
+  // Concedido pero aún sin empezar: es vigente, pero no «en curso».
+  const proximo = (p: PublicProject) =>
+    p.startYear !== null && p.startYear > currentYear;
 
   const scopes = useMemo(
     () =>
@@ -177,8 +196,7 @@ export function ProjectsExplorer({
     const q = normalize(query.trim());
     const list = projects.filter((p) => {
       if (estado === "curso" && !enCurso(p)) return false;
-      if (estado === "finalizados" && !(p.endYear !== null && p.endYear < currentYear))
-        return false;
+      if (estado === "finalizados" && !finalizado(p)) return false;
       if (scope !== "todos" && p.scope !== scope) return false;
       if (q) {
         const hay = normalize(
@@ -213,7 +231,36 @@ export function ProjectsExplorer({
   // Si solo quedarían unos pocos detrás del «Mostrar más», se enseñan ya.
   const shown = filtered.slice(0, filtered.length - visible <= 3 ? filtered.length : visible);
   const restantes = filtered.length - shown.length;
-  const activos = projects.filter(enCurso).length;
+  const activos = projects.filter((p) => enCurso(p) && !proximo(p)).length;
+  const vigentes = shown.filter((p) => !finalizado(p));
+  const cerrados = shown.filter(finalizado);
+  // Con los dos grupos a la vista, cada uno lleva su rótulo y los títulos de
+  // los proyectos bajan un nivel.
+  const dosGrupos = vigentes.length > 0 && cerrados.length > 0;
+  const Titulo = dosGrupos ? "h4" : "h3";
+  const enlaces = (p: PublicProject) =>
+    p.url || p.portalUrl ? (
+      <>
+        {p.url ? (
+          <a href={p.url} target="_blank" rel="noopener noreferrer" className={enlaceClass}>
+            {p.url.startsWith(PORTAL) ? t.fichaPortal : t.web}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        ) : null}
+        {p.portalUrl && p.portalUrl !== p.url ? (
+          <a href={p.portalUrl} target="_blank" rel="noopener noreferrer" className={enlaceClass}>
+            {t.fichaPortal}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        ) : null}
+      </>
+    ) : null;
+  const rotuloGrupo = (texto: string, n: number) => (
+    <h3 className="mb-6 flex items-baseline gap-3 text-xl font-semibold tracking-tight text-gray-900">
+      {texto}
+      <span className="font-serif text-lg font-normal italic tabular-nums text-gray-500">{n}</span>
+    </h3>
+  );
   const hayFiltros =
     query.trim() !== "" || estado !== "todos" || scope !== "todos";
 
@@ -349,140 +396,234 @@ export function ProjectsExplorer({
       {/* Resultados */}
       {shown.length === 0 ? (
         <p className="note border-y border-gray-200 py-10 text-center text-base">{t.vacio}</p>
-      ) : (
-        <ul className="grid list-none grid-cols-1 gap-x-10 gap-y-12 p-0 md:grid-cols-2">
-          {shown.map((p, i) => {
-            const vigente = enCurso(p);
-            const fechas = periodo(p);
-            // Con un número impar de fichas, la última ocupa las dos columnas
-            // en lugar de quedarse huérfana.
-            const ultimaSola = i === shown.length - 1 && shown.length % 2 === 1;
-            return (
-              <li key={p.id} className={cn(ultimaSola && "md:col-span-2")}>
-                <article
-                  className={cn(
-                    "flex h-full flex-col pt-5",
-                    p.featured ? "border-t-2 border-diderot-gold" : "border-t border-gray-300",
-                  )}
-                >
-                  {/* Ámbito, estado y destacado: texto con marcador, sin píldoras */}
-                  <p className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    {p.scope ? (
-                      <span className="status">
-                        <Gota className={SCOPE_COLORS[p.scope] ?? "text-gray-500"} />
-                        {scopeLabel(p.scope)}
-                      </span>
-                    ) : null}
-                    {vigente ? (
-                      <span className="status">
-                        <Gota className="text-[#15803D] dark:text-emerald-300" />
-                        {t.enCursoBadge}
-                      </span>
-                    ) : null}
-                    {p.featured ? (
-                      <span className="status text-diderot-amber">
-                        <Star className="h-3.5 w-3.5 self-center fill-current" aria-hidden="true" />
-                        {t.destacado}
-                      </span>
-                    ) : null}
-                  </p>
+      ) : null}
 
-                  {p.image ? (
-                    // Placa blanca fija: los logotipos deben verse igual en
-                    // tema claro y oscuro (como los de grupos en el IUCE).
-                    <div className="mb-3 flex h-14 w-fit max-w-full items-center rounded bg-white px-3 ring-1 ring-gray-200">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={p.image}
-                        alt={t.logoDe(p.acronym ?? p.title)}
-                        loading="lazy"
-                        className="max-h-10 max-w-[180px] object-contain"
-                      />
-                    </div>
-                  ) : null}
-
-                  <h3>
-                    {p.acronym ? (
-                      <span className="block text-lg font-bold tracking-tight text-ink">
-                        {p.acronym}
-                      </span>
-                    ) : null}
-                    <span
-                      className={cn(
-                        "block max-w-[60ch] font-semibold leading-snug text-gray-900",
-                        p.acronym ? "mt-0.5 text-[15px]" : "text-base",
-                      )}
-                    >
-                      {tituloSinAcronimo(p)}
-                    </span>
-                  </h3>
-
-                  {p.summary ? (
-                    <p className="mt-2.5 max-w-[75ch] text-sm leading-relaxed text-gray-600">
-                      {p.summary}
+      {/* Vigentes: ficha completa */}
+      {vigentes.length > 0 ? (
+        <>
+          {dosGrupos
+            ? rotuloGrupo(
+                vigentes.some(proximo) ? t.grupoEnCursoYProximos : t.grupoEnCurso,
+                vigentes.length,
+              )
+            : null}
+          <ul className="grid list-none grid-cols-1 gap-x-10 gap-y-12 p-0 md:grid-cols-2">
+            {vigentes.map((p, i) => {
+              const fechas = periodo(p);
+              // Con un número impar de fichas, la última ocupa las dos columnas
+              // en lugar de quedarse huérfana.
+              const ultimaSola = i === vigentes.length - 1 && vigentes.length % 2 === 1;
+              return (
+                <li key={p.id} className={cn(ultimaSola && "md:col-span-2")}>
+                  <article
+                    className={cn(
+                      "flex h-full flex-col pt-5",
+                      p.featured ? "border-t-2 border-diderot-gold" : "border-t border-gray-300",
+                    )}
+                  >
+                    {/* Ámbito, estado y destacado: texto con marcador, sin píldoras */}
+                    <p className="mb-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      {p.scope ? (
+                        <span className="status">
+                          <Gota className={SCOPE_COLORS[p.scope] ?? "text-gray-500"} />
+                          {scopeLabel(p.scope)}
+                        </span>
+                      ) : null}
+                      {proximo(p) && p.startYear !== null ? (
+                        <span className="status">
+                          <Gota className="text-diderot-violet" />
+                          {t.comienza(p.startYear)}
+                        </span>
+                      ) : enCurso(p) ? (
+                        <span className="status">
+                          <Gota className="text-[#15803D] dark:text-emerald-300" />
+                          {t.enCursoBadge}
+                        </span>
+                      ) : null}
+                      {p.featured ? (
+                        <span className="status text-diderot-amber">
+                          <Star className="h-3.5 w-3.5 self-center fill-current" aria-hidden="true" />
+                          {t.destacado}
+                        </span>
+                      ) : null}
                     </p>
-                  ) : null}
 
-                  {p.funder || p.ip || p.reference ? (
-                    <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13px] leading-snug">
-                      {p.funder ? (
-                        <>
-                          <dt className="data-label">{t.financiacion}</dt>
-                          <dd className="text-gray-700">{p.funder}</dd>
-                        </>
-                      ) : null}
-                      {p.ip ? (
-                        <>
-                          <dt className="data-label">
-                            <abbr title={t.ipTitle} className="no-underline">
-                              {t.ip}
-                            </abbr>
-                          </dt>
-                          <dd className="text-gray-700">{p.ip}</dd>
-                        </>
-                      ) : null}
-                      {p.reference ? (
-                        <>
-                          <dt className="data-label">{t.referencia}</dt>
-                          <dd className="break-all text-gray-700">{p.reference}</dd>
-                        </>
-                      ) : null}
-                    </dl>
-                  ) : null}
+                    {p.image ? (
+                      // Placa blanca fija: los logotipos deben verse igual en
+                      // tema claro y oscuro (como los de grupos en el IUCE).
+                      <div className="mb-3 flex h-14 w-fit max-w-full items-center rounded bg-white px-3 ring-1 ring-gray-200">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={p.image}
+                          alt={t.logoDe(p.acronym ?? p.title)}
+                          loading="lazy"
+                          className="max-h-10 max-w-[180px] object-contain"
+                        />
+                      </div>
+                    ) : null}
 
-                  {fechas || p.url || p.portalUrl ? (
-                    <div className="mt-auto flex flex-wrap items-baseline justify-between gap-3 pt-5">
-                      {fechas ? (
-                        <span className="whitespace-nowrap font-serif text-lg italic tabular-nums text-gray-600">
-                          {fechas}
+                    <Titulo>
+                      {p.acronym ? (
+                        <span className="block text-lg font-bold tracking-tight text-ink">
+                          {p.acronym}
                         </span>
-                      ) : (
-                        <span />
-                      )}
-                      {p.url || p.portalUrl ? (
-                        <span className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-                          {p.url ? (
-                            <a href={p.url} target="_blank" rel="noopener noreferrer" className={enlaceClass}>
-                              {p.url.startsWith(PORTAL) ? t.fichaPortal : t.web}
-                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </a>
+                      ) : null}
+                      <span
+                        className={cn(
+                          "block max-w-[60ch] font-semibold leading-snug text-gray-900",
+                          p.acronym ? "mt-0.5 text-[15px]" : "text-base",
+                        )}
+                      >
+                        {tituloSinAcronimo(p)}
+                      </span>
+                    </Titulo>
+
+                    {p.summary ? (
+                      <p className="mt-2.5 max-w-[75ch] text-sm leading-relaxed text-gray-600">
+                        {p.summary}
+                      </p>
+                    ) : null}
+
+                    {p.funder || p.ip || p.reference ? (
+                      <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13px] leading-snug">
+                        {p.funder ? (
+                          <>
+                            <dt className="data-label">{t.financiacion}</dt>
+                            <dd className="text-gray-700">{p.funder}</dd>
+                          </>
+                        ) : null}
+                        {p.ip ? (
+                          <>
+                            <dt className="data-label">
+                              <abbr title={t.ipTitle} className="no-underline">
+                                {t.ip}
+                              </abbr>
+                            </dt>
+                            <dd className="text-gray-700">{p.ip}</dd>
+                          </>
+                        ) : null}
+                        {p.reference ? (
+                          <>
+                            <dt className="data-label">{t.referencia}</dt>
+                            <dd className="text-gray-700 [overflow-wrap:anywhere]">{p.reference}</dd>
+                          </>
+                        ) : null}
+                      </dl>
+                    ) : null}
+
+                    {fechas || p.url || p.portalUrl ? (
+                      <div className="mt-auto flex flex-wrap items-baseline justify-between gap-3 pt-5">
+                        {fechas ? (
+                          <span className="whitespace-nowrap font-serif text-lg italic tabular-nums text-gray-600">
+                            {fechas}
+                          </span>
+                        ) : (
+                          <span />
+                        )}
+                        {enlaces(p) ? (
+                          <span className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+                            {enlaces(p)}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : null}
+
+      {/* Finalizados: una línea por proyecto, con el resto en «Más datos» */}
+      {cerrados.length > 0 ? (
+        <div className={cn(dosGrupos && "mt-14")}>
+          {dosGrupos ? rotuloGrupo(t.grupoFinalizados, cerrados.length) : null}
+          <ul className="list-none divide-y divide-gray-200 border-y border-gray-200 p-0">
+            {cerrados.map((p) => {
+              const fechas = periodo(p);
+              return (
+                <li key={p.id}>
+                  <article className="grid gap-x-6 gap-y-1.5 py-5 sm:grid-cols-[7rem_minmax(0,1fr)] lg:grid-cols-[7rem_minmax(0,1fr)_auto] lg:items-baseline">
+                    <p className="whitespace-nowrap font-serif text-lg italic tabular-nums text-gray-600">
+                      {fechas}
+                    </p>
+                    <div className="min-w-0">
+                      <Titulo className="max-w-[80ch] text-[15px] font-medium leading-snug text-gray-900">
+                        {p.acronym ? (
+                          <>
+                            <span className="font-bold tracking-tight text-ink">{p.acronym}</span>
+                            {": "}
+                          </>
+                        ) : null}
+                        {tituloSinAcronimo(p)}
+                      </Titulo>
+                      {p.scope || p.funder || p.featured ? (
+                        <p className="mt-1.5 flex flex-wrap items-baseline gap-x-4 gap-y-0.5 text-[13px] text-gray-600">
+                          {p.scope ? (
+                            <span className="status">
+                              <Gota className={SCOPE_COLORS[p.scope] ?? "text-gray-500"} />
+                              {scopeLabel(p.scope)}
+                            </span>
                           ) : null}
-                          {p.portalUrl && p.portalUrl !== p.url ? (
-                            <a href={p.portalUrl} target="_blank" rel="noopener noreferrer" className={enlaceClass}>
-                              {t.fichaPortal}
-                              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                            </a>
+                          {p.funder ? <span>{p.funder}</span> : null}
+                          {p.featured ? (
+                            <span className="status text-diderot-amber">
+                              <Star className="h-3.5 w-3.5 self-center fill-current" aria-hidden="true" />
+                              {t.destacado}
+                            </span>
                           ) : null}
-                        </span>
+                        </p>
+                      ) : null}
+                      {p.summary || p.ip || p.reference ? (
+                        <details className="group/mas mt-1.5">
+                          <summary className="inline-flex min-h-6 cursor-pointer list-none items-center gap-1 rounded-sm text-[13px] font-medium text-diderot-violet hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diderot-violet focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card [&::-webkit-details-marker]:hidden">
+                            <ChevronDown
+                              className="h-3.5 w-3.5 flex-none transition-transform group-open/mas:rotate-180"
+                              aria-hidden="true"
+                            />
+                            {t.masDatos}
+                          </summary>
+                          {p.summary ? (
+                            <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-gray-600">
+                              {p.summary}
+                            </p>
+                          ) : null}
+                          {p.ip || p.reference ? (
+                            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13px] leading-snug">
+                              {p.ip ? (
+                                <>
+                                  <dt className="data-label">
+                                    <abbr title={t.ipTitle} className="no-underline">
+                                      {t.ip}
+                                    </abbr>
+                                  </dt>
+                                  <dd className="text-gray-700">{p.ip}</dd>
+                                </>
+                              ) : null}
+                              {p.reference ? (
+                                <>
+                                  <dt className="data-label">{t.referencia}</dt>
+                                  <dd className="text-gray-700 [overflow-wrap:anywhere]">{p.reference}</dd>
+                                </>
+                              ) : null}
+                            </dl>
+                          ) : null}
+                        </details>
                       ) : null}
                     </div>
-                  ) : null}
-                </article>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                    {enlaces(p) ? (
+                      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:col-start-2 lg:col-start-3 lg:justify-end">
+                        {enlaces(p)}
+                      </p>
+                    ) : null}
+                  </article>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
 
       {filtered.length > shown.length ? (
         <div className="mt-6 text-center">

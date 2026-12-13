@@ -39,7 +39,7 @@ export const content: PageContentModule = {
       {
         blockKey: "doctorado-intro",
         title: "Doctorado — texto de presentación",
-        defaultContent: `<p>Miembros de DIDEROT dirigen tesis doctorales sobre educación musical, artes performativas y tecnología. Si te interesa hacer tu tesis con el grupo, escríbenos y te orientamos sobre las líneas de trabajo, la dirección y el acceso a los programas.</p>`,
+        defaultContent: `<p>Miembros de DIDEROT dirigen tesis doctorales sobre educación musical, artes performativas y tecnología. Si te interesa hacer tu tesis con el grupo, <a href="/contacto">escríbenos</a> y te orientamos sobre las líneas de trabajo, la dirección y el acceso a los programas.</p>`,
       },
       {
         blockKey: "seminario-edicion",
@@ -97,14 +97,14 @@ export const content: PageContentModule = {
             "tesis doctorales defendidas con dirección de miembros del grupo (2021–2026)",
         },
         {
-          cifra: "2026",
-          texto:
-            "primera edición del Seminario Internacional, en tres jornadas",
-        },
-        {
           cifra: "2",
           texto:
             "programas de doctorado en los que participa la coordinación del grupo",
+        },
+        {
+          cifra: "3",
+          texto:
+            "jornadas en la primera edición del Seminario Internacional (2026)",
         },
       ],
     },
@@ -130,14 +130,14 @@ export const content: PageContentModule = {
           texto:
             "Programa de Doctorado de la Universidad de Salamanca configurado en el seno del IUCE, en el que miembros del grupo dirigen tesis sobre educación musical, artes y tecnología.",
           enlace: SITE.links.doctorado,
-          acento: false,
+          acento: true,
         },
         {
           titulo: "Tradición literaria, cultura escrita y humanidades digitales",
           texto:
             "Programa de doctorado en el que participa también la coordinación del grupo.",
           enlace: "",
-          acento: true,
+          acento: false,
         },
       ],
     },
@@ -344,7 +344,7 @@ export const content: PageContentModule = {
     "formacion:hero-eyebrow": `<p>Research and teacher training</p>`,
     "formacion:hero-titulo": `<p>Training</p>`,
     "formacion:intro": `<p>DIDEROT trains researchers in the digital didactics of music and the performing arts: supervision of doctoral theses in the University of Salamanca's doctoral programmes and the group's International Seminar.</p>`,
-    "formacion:doctorado-intro": `<p>DIDEROT members supervise doctoral theses on music education, the performing arts and technology. If you would like to do your thesis with the group, write to us and we will advise you on research lines, supervision and admission to the programmes.</p>`,
+    "formacion:doctorado-intro": `<p>DIDEROT members supervise doctoral theses on music education, the performing arts and technology. If you would like to do your thesis with the group, <a href="/en/contacto">write to us</a> and we will advise you on research lines, supervision and admission to the programmes.</p>`,
     "formacion:seminario-edicion": `<p>International Seminar, 1st edition (2026)</p>`,
     "formacion:seminario-titulo": `<p>Digital didactics of musical expression and the performing arts</p>`,
     "formacion:seminario-subtitulo": `<p>Intelligent technologies and creativity in virtual environments</p>`,
@@ -361,12 +361,12 @@ export const content: PageContentModule = {
           "doctoral theses defended under the supervision of group members (2021–2026)",
       },
       {
-        cifra: "2026",
-        texto: "first edition of the International Seminar, over three sessions",
-      },
-      {
         cifra: "2",
         texto: "doctoral programmes in which the group's coordinator takes part",
+      },
+      {
+        cifra: "3",
+        texto: "sessions in the first edition of the International Seminar (2026)",
       },
     ],
     "formacion:list:programas": [
@@ -375,14 +375,14 @@ export const content: PageContentModule = {
         texto:
           "Doctoral programme of the University of Salamanca, shaped within the IUCE, in which group members supervise theses on music education, the arts and technology.",
         enlace: SITE.links.doctorado,
-        acento: false,
+        acento: true,
       },
       {
         titulo: "Tradición literaria, cultura escrita y humanidades digitales",
         texto:
           "Doctoral programme (Literary tradition, written culture and digital humanities) in which the group's coordinator also takes part.",
         enlace: "",
-        acento: true,
+        acento: false,
       },
     ],
     "formacion:list:ambitos": [
