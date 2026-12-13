@@ -106,10 +106,10 @@ export function searchPieces(query, list = PIECES) {
   return list.filter((piece) => fold(`${piece.title} ${piece.code} ${piece.genre} ${plainLyrics(piece)} ${placesOfPiece(piece).map((p) => p.place.name).join(' ')}`).includes(q))
 }
 
-// 40.4886, -6.1106 → "40,4886° N · 6,1106° O"
+// 40.4886, -6.1106 → "40,4886° N, 6,1106° O"
 export function formatCoords([lat, lng]) {
   const f = (v) => Math.abs(v).toLocaleString('es-ES', { minimumFractionDigits: 4, maximumFractionDigits: 4 })
-  return `${f(lat)}° ${lat >= 0 ? 'N' : 'S'} · ${f(lng)}° ${lng >= 0 ? 'E' : 'O'}`
+  return `${f(lat)}° ${lat >= 0 ? 'N' : 'S'}, ${f(lng)}° ${lng >= 0 ? 'E' : 'O'}`
 }
 
 // What the map draws: one point per place that has at least one piece

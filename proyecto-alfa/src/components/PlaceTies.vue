@@ -18,7 +18,7 @@ defineProps({
         <span>{{ RELATIONS[anchor.relation].here }}<template v-if="anchor.form"> como «{{ anchor.form }}»</template></span>
         <template v-if="full">
           <span class="tie__why">{{ anchor.reason }}</span>
-          <span class="cs-mono tie__sure" :title="CERTAINTY[anchor.certainty].note">Identificación {{ CERTAINTY[anchor.certainty].label.toLowerCase() }}</span>
+          <span class="cs-label tie__sure" :title="CERTAINTY[anchor.certainty].note">Identificación {{ CERTAINTY[anchor.certainty].label.toLowerCase() }}</span>
         </template>
       </div>
     </li>
@@ -31,5 +31,5 @@ defineProps({
 .tie :deep(svg) { margin-top: 5px; }
 .tie > div { display: flex; flex-direction: column; gap: 3px; }
 .tie__why { color: var(--muted); font-size: 15px; }
-.tie__sure { color: var(--muted); font-size: 10.5px; }
+.tie__sure { color: var(--muted); font-size: 15px; }
 </style>

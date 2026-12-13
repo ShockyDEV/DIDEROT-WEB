@@ -41,7 +41,7 @@ const router = createRouter({
 // Pages with a title of their own (a piece, a place, a situation) set it
 // later. A change of ?query or #part inside the same page must not undo it.
 router.afterEach((to, from) => {
-  if (to.meta.title) document.title = `${to.meta.title} · Cartografía sonora`
+  if (to.meta.title) document.title = `${to.meta.title} | Cartografía sonora`
   else if (to.path !== from.path) document.title = 'Cartografía sonora'
 })
 

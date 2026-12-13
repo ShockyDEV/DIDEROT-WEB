@@ -3,7 +3,9 @@ import { mdiSchoolOutline, mdiWalk } from '@mdi/js'
 import AppIcon from './AppIcon.vue'
 import { useMode } from '@/composables/useMode'
 
-// The switch between the two ways of using the web (composables/useMode.js)
+// The switch between the two ways of using the web (composables/useMode.js).
+// Two words and a line under the one that is on: it reads as what it is, a
+// choice between two, with no box around it.
 defineProps({ onDeep: { type: Boolean, default: false } })
 
 const { mode, setMode } = useMode()
@@ -22,23 +24,26 @@ function onKey(event) {
 </script>
 
 <template>
-  <div class="mode" :class="{ 'mode--deep': onDeep, 'is-classroom': mode === 'classroom' }" role="radiogroup" aria-label="Modo de uso" @keydown="onKey">
-    <span class="mode__thumb" aria-hidden="true"></span>
-    <button v-for="option in options" :key="option.key" type="button" role="radio" class="mode__option" :aria-checked="String(mode === option.key)" :tabindex="mode === option.key ? 0 : -1" @click="setMode(option.key)">
-      <AppIcon :path="option.icon" :size="17" />{{ option.label }}
-    </button>
+  <div class="mode" :class="{ 'mode--deep': onDeep }" role="radiogroup" aria-label="Modo de uso" @keydown="onKey">
+    <template v-for="(option, i) in options" :key="option.key">
+      <span v-if="i" class="mode__or" aria-hidden="true">/</span>
+      <button type="button" role="radio" class="mode__option" :class="`mode__option--${option.key}`" :aria-checked="String(mode === option.key)" :tabindex="mode === option.key ? 0 : -1" @click="setMode(option.key)">
+        <AppIcon :path="option.icon" :size="17" />{{ option.label }}
+      </button>
+    </template>
   </div>
 </template>
 
 <style scoped>
-.mode { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
-.mode__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--ink); transition: transform 0.35s var(--spring), background-color 0.35s var(--ease); }
-.is-classroom .mode__thumb { transform: translateX(100%); background: var(--heather); }
-.mode__option { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 15px; border: none; border-radius: 999px; background: none; color: var(--muted); font: 600 14px var(--sans); white-space: nowrap; cursor: pointer; transition: color 0.25s var(--ease); }
-.mode__option[aria-checked='true'] { color: var(--paper); }
-.mode--deep { border-color: var(--deep-line); background: transparent; }
-.mode--deep .mode__thumb { background: var(--on-deep); }
-.mode--deep.is-classroom .mode__thumb { background: var(--on-deep); }
+.mode { display: inline-flex; align-items: center; gap: 10px; }
+.mode__or { color: var(--line); }
+.mode__option { display: inline-flex; align-items: center; gap: 6px; padding: 7px 1px 5px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 500 15px var(--sans); white-space: nowrap; cursor: pointer; transition: color 0.2s var(--ease), border-color 0.2s var(--ease); }
+.mode__option:hover { color: var(--ink); }
+.mode__option[aria-checked='true'] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 700; }
+/* the classroom mode has the colour of its section */
+.mode__option--classroom[aria-checked='true'] { border-bottom-color: var(--heather); }
+.mode--deep .mode__or { color: var(--deep-line); }
 .mode--deep .mode__option { color: var(--on-deep-muted); }
-.mode--deep .mode__option[aria-checked='true'] { color: var(--deep); }
+.mode--deep .mode__option:hover, .mode--deep .mode__option[aria-checked='true'] { color: var(--on-deep); }
+.mode--deep .mode__option[aria-checked='true'] { border-bottom-color: var(--on-deep); }
 </style>

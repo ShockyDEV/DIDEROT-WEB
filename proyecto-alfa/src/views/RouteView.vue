@@ -24,7 +24,7 @@ const open = (id) => router.push({ name: 'place', params: { id } })
 
 <template>
   <div>
-    <PageHero title="Ruta piloto" :kicker="`${stops.length} puntos de escucha · ${ROUTE.area}`" lead="Ocho lugares señalizados. En cada uno, un código QR abre la canción de ese sitio: se escucha allí donde pertenece." :seed="33" />
+    <PageHero title="Ruta piloto" :kicker="`${stops.length} puntos de escucha, ${ROUTE.area}`" lead="Ocho lugares señalizados. En cada uno, un código QR abre la canción de ese sitio: se escucha allí donde pertenece." :seed="33" />
 
     <section class="cs-page walk">
       <div class="walk__map"><SoundMap :points="points" :path="path" :selected="hovered" numbered :max-zoom="13" @select="open" /></div>
@@ -34,7 +34,7 @@ const open = (id) => router.push({ name: 'place', params: { id } })
           <router-link :to="{ name: 'place', params: { id: stop.place.id } }" class="stop" @mouseenter="hovered = stop.place.id" @mouseleave="hovered = null" @focus="hovered = stop.place.id" @blur="hovered = null">
             <span class="cs-display stop__n">{{ stop.n }}</span>
             <span class="stop__body">
-              <span class="cs-mono stop__type">{{ PLACE_TYPES[stop.place.type] }}</span>
+              <span class="cs-label stop__type">{{ PLACE_TYPES[stop.place.type] }}</span>
               <span class="cs-display stop__name">{{ stop.place.name }}</span>
               <span class="stop__piece"><RelationMark v-for="r in relationsAtPlace(stop.place.id)" :key="r" :relation="r" :size="11" />Aquí suena «{{ stop.piece.title }}»</span>
             </span>
@@ -47,15 +47,15 @@ const open = (id) => router.push({ name: 'place', params: { id } })
     <section class="codes" aria-labelledby="codes-title">
       <div class="codes__head">
         <h2 id="codes-title" class="cs-display codes__title">Los códigos de las <em>señales</em></h2>
-        <p class="codes__text">Cada señal lleva el código de su lugar. Estos apuntan a esta copia de trabajo: los definitivos se sacan cuando la web tenga su dirección, porque una señal impresa ya no se cambia.</p>
+        <p class="codes__text">Cada señal lleva el código de su lugar, que abre su página en esta web. Una señal impresa ya no se cambia: por eso la dirección de la web y el identificador de cada lugar tienen que ser los definitivos antes de imprimirla.</p>
       </div>
       <ul class="codes__grid">
         <li v-for="stop in stops" :key="stop.place.id" class="code">
           <QrCode :text="address(stop.place.id)" :size="132" />
           <div class="code__body">
-            <span class="cs-mono code__n">Punto {{ stop.n }}</span>
+            <span class="cs-label code__n">Punto {{ stop.n }}</span>
             <span class="cs-display code__name">{{ stop.place.name }}</span>
-            <span class="cs-mono code__url">/lugar/{{ stop.place.id }}</span>
+            <span class="cs-data code__url">/lugar/{{ stop.place.id }}</span>
           </div>
         </li>
       </ul>
@@ -71,10 +71,10 @@ const open = (id) => router.push({ name: 'place', params: { id } })
 .stop:hover, .stop:focus-visible { background: var(--stone-tint); padding-left: 14px; }
 .stop__n { font-size: 64px; font-weight: 440; line-height: 0.9; color: var(--stone-deep); font-variant-numeric: tabular-nums; }
 .stop__body { display: flex; flex-direction: column; gap: 5px; }
-.stop__type { color: var(--muted); font-size: 11px; }
+.stop__type { color: var(--muted); }
 .stop__name { font-size: clamp(26px, 2.6vw, 34px); font-weight: 540; }
 .stop__piece { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); font-size: 16px; }
-.stop__go { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 999px; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.3s var(--spring); }
+.stop__go { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius); transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.3s var(--spring); }
 .stop:hover .stop__go { background: var(--ink); border-color: var(--ink); color: var(--paper); transform: translateX(4px); }
 
 .codes { display: flex; flex-direction: column; gap: 40px; padding: 72px var(--gutter) 96px; background: var(--soft); border-top: 1px solid var(--line); }
@@ -85,9 +85,9 @@ const open = (id) => router.push({ name: 'place', params: { id } })
 .codes__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .code { display: flex; flex-direction: column; gap: 16px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .code__body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.code__n { color: var(--stone-deep); font-size: 11px; }
+.code__n { color: var(--stone-deep); }
 .code__name { font-size: 22px; font-weight: 540; line-height: 1.1; }
-.code__url { color: var(--muted); font-size: 10.5px; letter-spacing: 0.02em; text-transform: none; overflow-wrap: anywhere; }
+.code__url { color: var(--muted); font-size: 12.5px; overflow-wrap: anywhere; }
 
 @media (max-width: 1100px) { .codes__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {

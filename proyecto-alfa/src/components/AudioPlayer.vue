@@ -49,7 +49,7 @@ onBeforeUnmount(() => audio.value?.pause())
       <div class="player__wave" aria-hidden="true" @click="seek">
         <i v-for="(h, i) in bars" :key="i" :class="{ 'is-played': (i + 0.5) / bars.length <= progress }" :style="{ height: `${h * 100}%` }"></i>
       </div>
-      <div class="cs-mono player__meta">
+      <div class="cs-data player__meta">
         <template v-if="src"><span>{{ clock(current) }}</span><span>{{ duration ? clock(duration) : '–:––' }}</span></template>
         <span v-else>Grabación pendiente</span>
       </div>
@@ -59,17 +59,17 @@ onBeforeUnmount(() => audio.value?.pause())
 </template>
 
 <style scoped>
-.player { display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border-radius: 999px; background: var(--deep); color: var(--on-deep); }
+.player { display: flex; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border-radius: var(--radius); background: var(--deep); color: var(--on-deep); }
 .player--large { padding: 18px 26px 18px 18px; gap: 20px; }
-.player__button { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 52px; height: 52px; border: none; border-radius: 999px; background: var(--stone); color: var(--ink); cursor: pointer; transition: transform 0.2s var(--spring); }
+.player__button { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 52px; height: 52px; border: none; border-radius: 50%; background: var(--stone-fill); color: var(--on-fill-dark); cursor: pointer; transition: transform 0.2s var(--spring); }
 .player--large .player__button { width: 68px; height: 68px; }
 .player__button:not(:disabled):hover { transform: scale(1.07); }
 .player__body { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
 .player__wave { display: flex; align-items: center; gap: 2px; height: 34px; cursor: pointer; }
 .player--large .player__wave { height: 44px; }
 .player__wave i { flex: 1; min-width: 2px; border-radius: 2px; background: var(--on-deep-muted); opacity: 0.5; transition: background-color 0.15s, opacity 0.15s; }
-.player__wave i.is-played { background: var(--stone); opacity: 1; }
-.player__meta { display: flex; justify-content: space-between; color: var(--on-deep-muted); font-size: 11px; }
+.player__wave i.is-played { background: var(--stone-fill); opacity: 1; }
+.player__meta { display: flex; justify-content: space-between; color: var(--on-deep-muted); font-size: 13px; }
 .is-empty { background: var(--soft); color: var(--muted); }
 .is-empty .player__button { background: var(--line); color: var(--muted); cursor: not-allowed; }
 .is-empty .player__wave { cursor: default; }

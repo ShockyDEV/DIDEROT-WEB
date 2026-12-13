@@ -37,10 +37,10 @@ const figures = [
 ]
 
 const doors = [
-  { key: 'map', n: '01', title: 'Mapa', text: 'Todas las piezas sobre el territorio. Elige un lugar y mira qué se cantaba allí, o qué canción lo nombra.', to: { name: 'map' }, seed: 12 },
-  { key: 'songbook', n: '02', title: 'Cancionero', text: 'Las piezas una a una: grabación, partitura, letra anotada y variantes.', to: { name: 'songbook' }, seed: 31 },
-  { key: 'route', n: '03', title: 'Ruta', text: 'Ocho puntos de escucha señalizados. En cada uno, un código QR y la canción de ese sitio.', to: { name: 'route' }, seed: 47 },
-  { key: 'classroom', n: '04', title: 'Aula', text: 'Cada canción, lista para la pantalla de clase, y seis situaciones de aprendizaje para 5.º y 6.º de Primaria y para ESO.', to: { name: 'classroom' }, seed: 73 },
+  { key: 'map', title: 'Mapa', text: 'Todas las piezas sobre el territorio. Elige un lugar y mira qué se cantaba allí, o qué canción lo nombra.', to: { name: 'map' }, seed: 12 },
+  { key: 'songbook', title: 'Cancionero', text: 'Las piezas una a una: grabación, partitura, letra anotada y variantes.', to: { name: 'songbook' }, seed: 31 },
+  { key: 'route', title: 'Ruta', text: 'Ocho puntos de escucha señalizados. En cada uno, un código QR y la canción de ese sitio.', to: { name: 'route' }, seed: 47 },
+  { key: 'classroom', title: 'Aula', text: 'Cada canción, lista para la pantalla de clase, y seis situaciones de aprendizaje para 5.º y 6.º de Primaria y para ESO.', to: { name: 'classroom' }, seed: 73 },
 // only the two colours: a section also has a `text`, which would replace the door's own
 ].map((door) => ({ ...door, color: SECTIONS[door.key].color, on: SECTIONS[door.key].on }))
 
@@ -52,7 +52,7 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
     <!-- Hero -->
     <section class="intro">
       <div class="intro__copy">
-        <p class="intro__kicker">Proyecto ALFA · Grupos DIDEROT y LEA</p>
+        <p class="intro__kicker">Proyecto ALFA, del grupo DIDEROT</p>
         <h1 class="cs-display intro__title">
           <!-- Each word rises on its own, so the words are separate boxes with no
                space between them: a screen reader gets the sentence whole. -->
@@ -78,10 +78,10 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
             <i class="spot__ping"></i><i class="spot__ping spot__ping--late"></i><i class="spot__dot"></i>
             <span class="spot__label"><RelationMark v-for="r in spot.relations" :key="r" :relation="r" :size="10" />{{ spot.name }}</span>
           </div>
-          <span class="cs-mono plate__corner plate__corner--tl">40° 31′ N</span>
-          <span class="cs-mono plate__corner plate__corner--br">6° 03′ O</span>
+          <span class="cs-data plate__corner plate__corner--tl">40° 31′ N</span>
+          <span class="cs-data plate__corner plate__corner--br">6° 03′ O</span>
         </div>
-        <figcaption class="cs-mono">Lámina de ejemplo · Sierra de Francia</figcaption>
+        <figcaption class="cs-label">Lámina de ejemplo: Sierra de Francia</figcaption>
       </figure>
     </section>
 
@@ -108,7 +108,7 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
           <h2 id="preview-title" class="cs-display preview__title">El cancionero, sobre el terreno</h2>
           <ul class="preview__key">
             <li v-for="relation in relations" :key="relation.key"><RelationMark :relation="relation.key" :size="13" />{{ relation.label }}</li>
-            <li><b class="cs-mono preview__stop">3</b>Punto de escucha de la ruta</li>
+            <li><b class="cs-data preview__stop">3</b>Punto de escucha de la ruta</li>
           </ul>
           <router-link :to="{ name: 'map' }" class="cs-btn cs-btn--ink cs-btn--small">Abrir el mapa <AppIcon :path="mdiArrowRight" :size="16" /></router-link>
         </div>
@@ -117,7 +117,7 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
 
     <!-- Figures -->
     <section class="figures" aria-labelledby="figures-title">
-      <h2 id="figures-title" class="cs-mono figures__title">Lo que habrá cuando acabe 2027</h2>
+      <h2 id="figures-title" class="cs-label figures__title">Lo que habrá cuando acabe 2027</h2>
       <div class="figures__grid">
         <div v-for="figure in figures" :key="figure.label" class="figure">
           <CountUp :value="figure.value" class="cs-display figure__number" />
@@ -130,10 +130,7 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
     <nav class="doors" aria-label="Secciones">
       <router-link v-for="door in doors" :key="door.key" :to="door.to" class="door" :style="{ '--c': door.color, '--on': door.on }">
         <div class="door__relief" aria-hidden="true"><ContourField :hills="[{ cx: 430, cy: 130, rings: 11, r0: 14, step: 20, seed: door.seed, wobble: 0.24 }]" :width="600" :height="300" /></div>
-        <div class="door__top">
-          <span class="cs-mono">{{ door.n }}</span>
-          <span class="door__circle"><AppIcon :path="mdiArrowTopRight" :size="24" /></span>
-        </div>
+        <span class="door__arrow"><AppIcon :path="mdiArrowTopRight" :size="24" /></span>
         <span class="cs-display door__title">{{ door.title }}</span>
         <span class="door__text">{{ door.text }}</span>
       </router-link>
@@ -143,14 +140,14 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
     <section class="first" aria-labelledby="first-title">
       <div class="first__head">
         <h2 id="first-title" class="cs-display first__title">Para empezar a escuchar</h2>
-        <router-link :to="{ name: 'songbook' }" class="cs-mono first__all">Todo el cancionero</router-link>
+        <router-link :to="{ name: 'songbook' }" class="cs-link first__all">Todo el cancionero</router-link>
       </div>
       <div class="first__grid">
         <router-link v-for="(item, i) in featured" :key="item.piece.code" v-reveal="i * 90" :to="{ name: 'piece', params: { code: item.piece.code } }" class="song cs-hover">
           <WaveRule mode="static" :width="150" :height="30" :seed="item.seed" color="var(--line)" class="song__wave" />
           <span class="cs-display song__title">{{ item.piece.title }}</span>
           <span class="song__place"><RelationMark :relation="item.relation" :size="11" />{{ item.place.name }}</span>
-          <span class="cs-mono song__code">{{ item.piece.code }} · {{ item.piece.genre }}</span>
+          <span class="song__kind"><span class="cs-label">{{ item.piece.genre }}</span><span class="cs-data">{{ item.piece.code }}</span></span>
         </router-link>
       </div>
     </section>
@@ -169,23 +166,23 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
 .intro__word { display: inline-block; margin-right: 0.22em; animation: cs-rise 0.75s var(--ease) both; animation-delay: calc(90ms + var(--i) * 70ms); }
 .intro__lead { animation: cs-rise 0.7s var(--ease) 0.6s both; }
 .intro__actions { display: flex; flex-wrap: wrap; gap: 12px; animation: cs-rise 0.7s var(--ease) 0.75s both; }
-.intro__actions .cs-btn--solid { background: var(--vitor); color: var(--paper); }
+.intro__actions .cs-btn--solid { background: var(--vitor-fill); color: var(--on-fill); }
 
 .plate { display: flex; flex-direction: column; gap: 10px; justify-self: end; width: 100%; max-width: 560px; animation: cs-rise 0.9s var(--ease) 0.25s both; }
-.plate figcaption { color: var(--muted); font-size: 11px; text-align: right; }
+.plate figcaption { color: var(--muted); font-size: 15.5px; text-align: right; }
 .plate__sheet { position: relative; aspect-ratio: 1; overflow: hidden; border: 1.5px solid var(--ink); border-radius: 6px; background: var(--surface); box-shadow: 10px 10px 0 var(--soft); }
 .plate__relief { position: absolute; inset: 0; color: var(--muted); }
 .plate__route { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plate__route path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 1 8; stroke-linecap: round; }
-.plate__corner { position: absolute; padding: 3px 7px; background: var(--surface); color: var(--muted); font-size: 10px; }
+.plate__corner { position: absolute; padding: 3px 7px; background: var(--surface); color: var(--muted); font-size: 11.5px; }
 .plate__corner--tl { left: 10px; top: 10px; }
 .plate__corner--br { right: 10px; bottom: 10px; }
 
 .spot { position: absolute; width: 0; height: 0; }
-.spot__dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 3px solid var(--surface); border-radius: 999px; background: var(--c); box-shadow: 0 0 0 1.5px var(--ink); animation: cs-pop 0.5s var(--spring) both; animation-delay: calc(700ms + var(--n) * 180ms); }
-.spot__ping { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border: 2px solid var(--c); border-radius: 999px; opacity: 0; animation: cs-ping 3s var(--ease) infinite; animation-delay: calc(1100ms + var(--n) * 700ms); }
+.spot__dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border: 3px solid var(--surface); border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--ink); animation: cs-pop 0.5s var(--spring) both; animation-delay: calc(700ms + var(--n) * 180ms); }
+.spot__ping { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; border: 2px solid var(--c); border-radius: 50%; opacity: 0; animation: cs-ping 3s var(--ease) infinite; animation-delay: calc(1100ms + var(--n) * 700ms); }
 .spot__ping--late { animation-delay: calc(2600ms + var(--n) * 700ms); }
-.spot__label { position: absolute; left: 16px; top: -14px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--ink); border-radius: 999px; background: var(--surface); font: 600 13px var(--sans); white-space: nowrap; animation: cs-rise 0.5s var(--ease) both; animation-delay: calc(900ms + var(--n) * 180ms); }
+.spot__label { position: absolute; left: 16px; top: -14px; display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid var(--ink); border-radius: 3px; background: var(--surface); font: 600 13px var(--sans); white-space: nowrap; animation: cs-rise 0.5s var(--ease) both; animation-delay: calc(900ms + var(--n) * 180ms); }
 .spot:nth-of-type(2) .spot__label { left: auto; right: 16px; }
 
 /* ---------- three ways ---------- */
@@ -203,29 +200,30 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
 /* ---------- map preview ---------- */
 .preview { padding: 0 var(--gutter) 88px; }
 .preview__frame { position: relative; height: min(68vh, 600px); min-height: 440px; overflow: hidden; border: 1.5px solid var(--ink); border-radius: var(--radius); }
-.preview__card { position: absolute; left: 20px; top: 20px; z-index: 500; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(340px, calc(100% - 40px)); padding: 22px 24px; box-shadow: 0 18px 36px rgba(33, 28, 23, 0.16); }
+.preview__card { position: absolute; left: 20px; top: 20px; z-index: 500; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: min(340px, calc(100% - 40px)); padding: 22px 24px; box-shadow: 0 18px 36px var(--shadow); }
 .preview__title { font-size: 28px; font-weight: 540; line-height: 1.08; }
 .preview__key { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
 .preview__key li { display: flex; align-items: center; gap: 10px; }
-.preview__stop { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: 0 -2.5px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 10px; letter-spacing: 0; }
+.preview__stop { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin: 0 -2.5px; border-radius: 50%; background: var(--ink); color: var(--paper); font-size: 10.5px; font-weight: 700; }
 
 /* ---------- figures ---------- */
 .figures { display: flex; flex-direction: column; gap: 32px; padding: 64px var(--gutter) 72px; background: var(--deep); color: var(--on-deep); }
-.figures__title { color: var(--on-deep-muted); }
+.figures__title { color: var(--on-deep-muted); font-size: 21px; }
 .figures__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .figure { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 1px solid var(--deep-line); }
 .figure__number { font-size: clamp(84px, 12vw, 180px); font-weight: 480; line-height: 0.82; letter-spacing: -0.04em; }
 .figure__label { display: flex; align-items: center; gap: 10px; font-size: 17px; }
-.figure__label i { flex-shrink: 0; width: 11px; height: 11px; border-radius: 999px; }
+.figure__label i { flex-shrink: 0; width: 11px; height: 11px; border-radius: 50%; }
 
 /* ---------- doors ---------- */
 .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .door { position: relative; display: flex; flex-direction: column; gap: 14px; min-height: 320px; padding: 36px var(--gutter) 40px; overflow: hidden; background: var(--c); color: var(--on); text-decoration: none; }
 .door__relief { position: absolute; inset: 0; opacity: 0.16; transform: scale(1.02); transition: opacity 0.5s var(--ease), transform 0.9s var(--ease); }
 .door:hover .door__relief { opacity: 0.38; transform: scale(1.1); }
-.door__top { position: relative; display: flex; align-items: center; justify-content: space-between; }
-.door__circle { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 1.5px solid currentColor; border-radius: 999px; transition: background-color 0.25s var(--ease), color 0.25s var(--ease), transform 0.35s var(--spring); }
-.door:hover .door__circle { background: var(--on); color: var(--c); transform: rotate(45deg); }
+.door__arrow { position: relative; align-self: flex-end; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 1.5px solid currentColor; border-radius: var(--radius); transition: background-color 0.25s var(--ease), color 0.25s var(--ease); }
+.door__arrow :deep(svg) { transition: transform 0.35s var(--spring); }
+.door:hover .door__arrow { background: var(--on); color: var(--c); }
+.door:hover .door__arrow :deep(svg) { transform: translate(3px, -3px); }
 .door__title { position: relative; margin-top: auto; font-size: clamp(48px, 6vw, 84px); }
 .door__text { position: relative; max-width: 30em; font-size: 18px; line-height: 1.45; }
 
@@ -233,7 +231,7 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
 .first { display: flex; flex-direction: column; gap: 36px; padding: 88px var(--gutter) 96px; }
 .first__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .first__title { font-size: clamp(36px, 4.6vw, 64px); }
-.first__all { color: var(--vitor); text-underline-offset: 4px; }
+.first__all { color: var(--vitor); font-size: 16px; font-weight: 600; }
 .first__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
 .song { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; }
 .song__wave { transition: color 0.3s var(--ease); }
@@ -241,7 +239,7 @@ const featured = computed(() => PIECES.slice(0, 4).map((piece, i) => ({ piece, p
 .song__title { font-size: 30px; font-weight: 540; line-height: 1.05; transition: color 0.25s var(--ease); }
 .song:hover .song__title { color: var(--vitor); }
 .song__place { display: flex; align-items: center; gap: 8px; font-size: 16px; }
-.song__code { color: var(--muted); font-size: 11px; }
+.song__kind { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; color: var(--muted); }
 
 @media (max-width: 1000px) {
   .intro { grid-template-columns: minmax(0, 1fr); padding-bottom: 56px; }

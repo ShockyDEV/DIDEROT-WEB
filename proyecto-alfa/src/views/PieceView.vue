@@ -44,7 +44,7 @@ const record = computed(() => [
 ])
 
 watchEffect(() => {
-  if (piece.value) document.title = `${piece.value.title} · Cartografía sonora`
+  if (piece.value) document.title = `${piece.value.title} | Cartografía sonora`
 })
 </script>
 
@@ -59,33 +59,33 @@ watchEffect(() => {
     <div class="cs-page sheet">
       <div class="sheet__main">
         <section aria-labelledby="listen">
-          <h2 id="listen" class="cs-mono block-label">Escuchar</h2>
+          <h2 id="listen" class="cs-label block-label">Escuchar</h2>
           <AudioPlayer :src="piece.audio" :seed="seed" large />
         </section>
 
         <section aria-labelledby="text">
-          <h2 id="text" class="cs-mono block-label">Letra<template v-if="mode === 'classroom'"> anotada</template></h2>
+          <h2 id="text" class="cs-label block-label">Letra<template v-if="mode === 'classroom'"> anotada</template></h2>
           <AnnotatedText :stanzas="piece.text" :notes="mode === 'classroom'" />
           <p class="hint">Los nombres subrayados son lugares del mapa. <template v-if="mode === 'visitor'">En modo aula aparecen también las notas de vocabulario.</template></p>
         </section>
 
         <section aria-labelledby="score">
-          <h2 id="score" class="cs-mono block-label">Partitura</h2>
+          <h2 id="score" class="cs-label block-label">Partitura</h2>
           <PendingBox v-if="!piece.score" label="Partitura pendiente" staff />
         </section>
 
         <section v-if="mode === 'classroom'" aria-labelledby="analysis">
-          <h2 id="analysis" class="cs-mono block-label">Análisis musical</h2>
+          <h2 id="analysis" class="cs-label block-label">Análisis musical</h2>
           <dl class="cs-record">
             <template v-for="[name, value] in analysis" :key="name"><dt>{{ name }}</dt><dd :class="{ 'cs-pending': !value }">{{ value || pending }}</dd></template>
           </dl>
         </section>
 
         <section aria-labelledby="variants">
-          <h2 id="variants" class="cs-mono block-label">Variantes</h2>
+          <h2 id="variants" class="cs-label block-label">Variantes</h2>
           <ul v-if="piece.variants.length" class="variants">
             <li v-for="(variant, i) in piece.variants" :key="i">
-              <span class="cs-mono variants__kind">{{ variant.kind === 'musical' ? 'Musical' : 'Textual' }}</span>
+              <span class="cs-label variants__kind">{{ variant.kind === 'musical' ? 'Musical' : 'Textual' }}</span>
               <span><router-link :to="{ name: 'place', params: { id: variant.place } }">{{ getPlace(variant.place).name }}</router-link>. {{ variant.note }}</span>
             </li>
           </ul>
@@ -93,7 +93,7 @@ watchEffect(() => {
         </section>
 
         <section aria-labelledby="record">
-          <h2 id="record" class="cs-mono block-label">Datos de la pieza</h2>
+          <h2 id="record" class="cs-label block-label">Datos de la pieza</h2>
           <dl class="cs-record">
             <template v-for="[name, value] in record" :key="name"><dt>{{ name }}</dt><dd :class="{ 'cs-pending': !value }">{{ value || pending }}</dd></template>
           </dl>
@@ -109,9 +109,9 @@ watchEffect(() => {
               <li v-for="item in places" :key="item.place.id">
                 <div class="where__head">
                   <router-link :to="{ name: 'place', params: { id: item.place.id } }" class="where__name" :class="{ 'is-water': item.place.type === 'river' }">{{ item.place.name }}</router-link>
-                  <span v-if="item.main" class="cs-mono where__main">Anclaje principal</span>
+                  <span v-if="item.main" class="cs-label where__main">Anclaje principal</span>
                 </div>
-                <span class="cs-mono where__type">{{ PLACE_TYPES[item.place.type] }} · {{ item.place.area }}</span>
+                <span class="cs-label where__type">{{ PLACE_TYPES[item.place.type] }}, {{ item.place.area }}</span>
                 <PlaceTies :anchors="item.anchors" :full="mode === 'classroom'" />
               </li>
             </ol>
@@ -120,12 +120,12 @@ watchEffect(() => {
         </section>
 
         <section class="cs-card school" aria-labelledby="school">
-          <h2 id="school" class="cs-mono">En el aula</h2>
+          <h2 id="school" class="cs-label">En el aula</h2>
           <router-link :to="{ name: 'piece-class', params: { code: piece.code } }" class="cs-btn cs-btn--small school__go"><AppIcon :path="mdiPresentation" :size="16" />Abrir en la pantalla de clase</router-link>
           <template v-if="situation">
             <p class="school__in">Se usa en la situación de aprendizaje</p>
             <p class="cs-display school__title">{{ situation.title }}</p>
-            <p class="school__meta">{{ STAGES[situation.stage] }} · {{ situation.area }}</p>
+            <p class="school__meta">{{ STAGES[situation.stage] }}, {{ situation.area }}</p>
             <p v-if="mode === 'classroom'" class="school__text">{{ situation.summary }}</p>
             <div class="school__parts">
               <router-link :to="{ name: 'situation', params: { id: situation.id } }">Para el alumnado <AppIcon :path="mdiArrowRight" :size="15" /></router-link>
@@ -145,19 +145,20 @@ watchEffect(() => {
 </template>
 
 <style scoped>
-.sample { border-color: transparent; background: var(--ink); color: var(--paper); }
-.cs-chip { color: var(--ink); }
-.sample.cs-chip { color: var(--paper); }
+/* on the banner, a fact is text in the colour of the banner's text, and so are its marks */
+.sample { font-family: var(--display); font-size: 17px; font-style: italic; }
+.cs-chip :deep(.cs-mark) { color: currentColor !important; }
+.cs-chip + .cs-chip { padding-left: 14px; border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 .sheet { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr); align-items: start; gap: 48px 64px; }
 .sheet__main { display: flex; flex-direction: column; gap: 52px; }
 .sheet__side { display: flex; flex-direction: column; gap: 20px; }
-.block-label { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--section-text); }
+.block-label { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--section-text); font-size: 20px; }
 .block-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .hint { margin-top: 18px; color: var(--muted); font-size: 14.5px; }
 
 .variants { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .variants li { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
-.variants__kind { padding-top: 4px; color: var(--muted); font-size: 11px; }
+.variants__kind { color: var(--muted); }
 .variants a { font-weight: 600; text-underline-offset: 3px; }
 
 .where { overflow: hidden; }
@@ -169,8 +170,8 @@ watchEffect(() => {
 .where__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .where__name { font-size: 19px; font-weight: 650; color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
 .where__name.is-water { font-family: var(--display); font-style: italic; font-weight: 450; font-size: 21px; }
-.where__main { padding: 3px 9px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 10px; }
-.where__type { color: var(--muted); font-size: 10.5px; }
+.where__main { font-size: 15px; font-weight: 500; }
+.where__type { color: var(--muted); font-size: 15.5px; }
 
 .school { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 24px 24px; }
 .school { border-color: transparent; background: var(--heather-tint); }
@@ -178,7 +179,7 @@ watchEffect(() => {
 .school__title { font-size: 28px; font-weight: 540; }
 .school__meta { font-weight: 600; }
 .school__text { color: var(--muted); }
-.school__go { margin-top: 2px; background: var(--heather); color: var(--paper); }
+.school__go { margin-top: 2px; background: var(--heather-fill); color: var(--on-fill); }
 .school__in { margin-top: 10px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--heather) 26%, transparent); align-self: stretch; color: var(--muted); font-size: 14.5px; }
 .school__parts { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 4px; }
 .school__parts a { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 600; color: var(--heather); text-underline-offset: 3px; }

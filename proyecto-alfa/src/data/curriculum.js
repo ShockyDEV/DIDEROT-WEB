@@ -134,15 +134,15 @@ export const FRAMEWORK = {
       'Música y Danza': {
         when: '5.º y 6.º',
         hooks: [
-          { field: 'contents', ref: 'Contenidos · bloque A, Recepción, análisis y reflexión · 5.º y 6.º', text: 'Los instrumentos populares de Castilla y León, de otras regiones y culturas […]' },
-          { field: 'contents', ref: 'Contenidos · bloque B, Experimentación, creación e interpretación · 5.º y 6.º', text: 'Repertorio de piezas vocales e instrumentales, danzas y coreografías […] que incluya las tradicionales de Castilla y León.' },
+          { field: 'contents', ref: 'Contenidos, bloque A (Recepción, análisis y reflexión), 5.º y 6.º', text: 'Los instrumentos populares de Castilla y León, de otras regiones y culturas […]' },
+          { field: 'contents', ref: 'Contenidos, bloque B (Experimentación, creación e interpretación), 5.º y 6.º', text: 'Repertorio de piezas vocales e instrumentales, danzas y coreografías […] que incluya las tradicionales de Castilla y León.' },
         ],
       },
       'Lengua Castellana y Literatura': {
         when: '5.º y 6.º',
         hooks: [
-          { field: 'contents', ref: 'Contenidos · bloque C, Educación literaria · 5.º y 6.º', text: 'Lectura de refranes, retahílas, adivinanzas, trabalenguas y textos de tradición oral.' },
-          { field: 'criteria', ref: 'Criterio de evaluación 8.2 · 5.º y 6.º', text: 'Realizar lecturas de […] textos de tradición oral, en diferentes soportes y formatos, con entonación y musicalidad […]' },
+          { field: 'contents', ref: 'Contenidos, bloque C (Educación literaria), 5.º y 6.º', text: 'Lectura de refranes, retahílas, adivinanzas, trabalenguas y textos de tradición oral.' },
+          { field: 'criteria', ref: 'Criterio de evaluación 8.2, 5.º y 6.º', text: 'Realizar lecturas de […] textos de tradición oral, en diferentes soportes y formatos, con entonación y musicalidad […]' },
         ],
       },
     },
@@ -164,9 +164,9 @@ export const FRAMEWORK = {
         when: '2.º, y 3.º y 4.º para quien la elige',
         hooks: [
           { field: 'competences', ref: 'Competencia específica 1, en su descripción', text: '[…] la diversidad de músicas de tradición oral y popular, particularmente las de nuestra Comunidad Autónoma […]' },
-          { field: 'contents', ref: 'Contenidos · bloque C, Contextos y culturas · 2.º y 3.º', text: 'Las músicas tradicionales en España y su diversidad cultural, en particular de Castilla y León. Instrumentos, canciones, danzas y bailes.' },
-          { field: 'contents', ref: 'Contenidos · bloque B, Interpretación, improvisación y creación escénica · 3.º', text: 'Interpretación y práctica de piezas instrumentales, vocales y danzas españolas, en particular de Castilla y León […]' },
-          { field: 'criteria', ref: 'Criterio de evaluación 1.1 · 2.º', text: 'Apreciar la importancia de la conservación y transmisión del patrimonio musical y dancístico internacional, nacional y autonómico […]' },
+          { field: 'contents', ref: 'Contenidos, bloque C (Contextos y culturas), 2.º y 3.º', text: 'Las músicas tradicionales en España y su diversidad cultural, en particular de Castilla y León. Instrumentos, canciones, danzas y bailes.' },
+          { field: 'contents', ref: 'Contenidos, bloque B (Interpretación, improvisación y creación escénica), 3.º', text: 'Interpretación y práctica de piezas instrumentales, vocales y danzas españolas, en particular de Castilla y León […]' },
+          { field: 'criteria', ref: 'Criterio de evaluación 1.1, 2.º', text: 'Apreciar la importancia de la conservación y transmisión del patrimonio musical y dancístico internacional, nacional y autonómico […]' },
         ],
       },
       'Lengua Castellana y Literatura': {
@@ -175,8 +175,8 @@ export const FRAMEWORK = {
         note: 'El currículo de Lengua de ESO no nombra la tradición oral de forma expresa. Las canciones entran por la educación literaria y por las hablas de Castilla y León.',
         hooks: [
           { field: 'competences', ref: 'Competencia específica 8', text: 'Leer, interpretar y valorar obras o fragmentos literarios del patrimonio nacional y universal […]' },
-          { field: 'contents', ref: 'Contenidos · bloque C, Educación literaria · 2.º', text: 'La lírica. El ritmo y la rima. Métrica. Versos y estrofas.' },
-          { field: 'contents', ref: 'Contenidos · bloque A, Las lenguas y sus hablantes · 2.º', text: 'Las lenguas y dialectos en Castilla y León.' },
+          { field: 'contents', ref: 'Contenidos, bloque C (Educación literaria), 2.º', text: 'La lírica. El ritmo y la rima. Métrica. Versos y estrofas.' },
+          { field: 'contents', ref: 'Contenidos, bloque A (Las lenguas y sus hablantes), 2.º', text: 'Las lenguas y dialectos en Castilla y León.' },
         ],
       },
     },

@@ -15,26 +15,27 @@ const results = [
   { title: 'Un protocolo y un manual', text: 'Para que ayuntamientos, museos, archivos y centros educativos puedan ponerlo en marcha.' },
 ]
 
-// Blocks E and F of the analysis sheet, and who fills in each field
+// Blocks E and F of the analysis sheet: what is written down of each piece
+// to put it on the map
 const sheet = [
-  { block: 'E · Cartografía', fields: [
-    ['Topónimos presentes en el texto', 'LEA'],
-    ['Forma exacta en que aparecen', 'LEA'],
-    ['Topónimo normalizado actual', 'LEA'],
-    ['Tipo: pueblo, río, fuente, ermita, camino, paraje…', 'LEA'],
-    ['Referente geográfico identificado', 'Ambos'],
-    ['Coordenadas', 'Ambos'],
-    ['Grado de certeza de la identificación', 'Ambos'],
-    ['Justificación o fuente de la identificación', 'Ambos'],
-    ['Relación entre el lugar y la pieza', 'Ambos'],
+  { letter: 'E', name: 'Cartografía', fields: [
+    'Topónimos presentes en el texto',
+    'Forma exacta en que aparecen',
+    'Topónimo normalizado actual',
+    'Tipo: pueblo, río, fuente, ermita, camino, paraje…',
+    'Referente geográfico identificado',
+    'Coordenadas',
+    'Grado de certeza de la identificación',
+    'Justificación o fuente de la identificación',
+    'Relación entre el lugar y la pieza',
   ] },
-  { block: 'F · Localización múltiple', fields: [
-    ['Lugar de recogida', 'DIDEROT'],
-    ['Lugares mencionados en el texto', 'LEA'],
-    ['Lugar asociado a práctica, interpretación o recepción', 'Ambos'],
-    ['Localización principal propuesta para el mapa', 'Ambos'],
-    ['Localizaciones secundarias', 'Ambos'],
-    ['Justificación del anclaje principal', 'Ambos'],
+  { letter: 'F', name: 'Localización múltiple', fields: [
+    'Lugar de recogida',
+    'Lugares mencionados en el texto',
+    'Lugar asociado a práctica, interpretación o recepción',
+    'Localización principal propuesta para el mapa',
+    'Localizaciones secundarias',
+    'Justificación del anclaje principal',
   ] },
 ]
 
@@ -42,7 +43,7 @@ const sheet = [
 const calendar = [
   { from: 1, to: 5, when: 'Hasta mayo', what: 'Anotación musical y capa sonora terminadas.' },
   { from: 1, to: 7, when: 'Julio', what: 'La aplicación web, operativa.' },
-  { from: 8, to: 11, when: 'Agosto – noviembre', what: 'Instalación de la ruta y pilotaje en centros educativos.' },
+  { from: 8, to: 11, when: 'De agosto a noviembre', what: 'Instalación de la ruta y pilotaje en centros educativos.' },
   { from: 11, to: 12, when: 'Antes de diciembre', what: 'Dos convenios de adopción firmados.' },
   { from: 12, to: 12, when: 'Diciembre', what: 'Fin del proyecto.' },
 ]
@@ -51,7 +52,7 @@ const months = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 
 <template>
   <div>
-    <PageHero title="El proyecto" kicker="Enero – diciembre de 2027" :seed="88" />
+    <PageHero title="El proyecto" kicker="De enero a diciembre de 2027" :seed="88" />
 
     <section class="cs-page about">
       <p class="cs-display about__name">Cartografía sonora, escucha situada y transferencia educativa del patrimonio musical y textual de tradición oral en la provincia de Salamanca.</p>
@@ -65,7 +66,6 @@ const months = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
       <h2 id="results-title" class="cs-display section-title">Lo que va a <em>dejar</em></h2>
       <ol class="results__list">
         <li v-for="(item, i) in results" :key="item.title" v-reveal="Math.min(i, 5) * 60">
-          <span class="cs-mono">{{ String(i + 1).padStart(2, '0') }}</span>
           <h3 class="cs-display">{{ item.title }}</h3>
           <p>{{ item.text }}</p>
         </li>
@@ -85,20 +85,20 @@ const months = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
         </li>
       </ul>
       <div class="model__sheet">
-        <div v-for="part in sheet" :key="part.block" class="block">
-          <h3 class="cs-mono block__title">{{ part.block }}</h3>
-          <dl class="block__fields">
-            <template v-for="[field, who] in part.fields" :key="field"><dt>{{ field }}</dt><dd class="cs-mono" :data-who="who">{{ who }}</dd></template>
-          </dl>
+        <div v-for="part in sheet" :key="part.letter" class="block">
+          <h3 class="block__title"><span class="cs-label">Bloque {{ part.letter }}</span><span class="cs-display">{{ part.name }}</span></h3>
+          <ul class="block__fields">
+            <li v-for="field in part.fields" :key="field">{{ field }}</li>
+          </ul>
         </div>
       </div>
-      <p class="model__note">LEA lee el texto y busca sus lugares; DIDEROT estudia la música y sus variantes; el anclaje en el territorio se decide entre los dos.</p>
+      <p class="model__note">De cada pieza se leen el texto y sus lugares, se estudian la música y sus variantes, y con todo ello se decide dónde se ancla en el territorio.</p>
     </section>
 
     <section id="calendario" class="cs-page plan" aria-labelledby="plan-title">
       <h2 id="plan-title" class="cs-display section-title">Calendario</h2>
       <div class="plan__chart">
-        <div class="plan__months cs-mono" aria-hidden="true"><span v-for="(m, i) in months" :key="i">{{ m }}</span></div>
+        <div class="plan__months cs-data" aria-hidden="true"><span v-for="(m, i) in months" :key="i">{{ m }}</span></div>
         <ol class="plan__rows">
           <li v-for="(step, i) in calendar" :key="step.what" v-reveal="i * 80">
             <div class="plan__bar" aria-hidden="true"><i :style="{ gridColumn: `${step.from} / ${step.to + 1}` }"></i></div>
@@ -122,7 +122,6 @@ const months = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 .results .section-title em { color: var(--stone); }
 .results__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
 .results__list li { display: flex; flex-direction: column; gap: 8px; padding: 22px 0 30px; border-top: 1px solid var(--deep-line); }
-.results__list .cs-mono { color: var(--stone); }
 .results__list h3 { font-size: 28px; font-weight: 520; }
 .results__list p, .results__note { color: var(--on-deep-muted); }
 .results__note { max-width: 60ch; padding-top: 24px; border-top: 1px solid var(--deep-line); }
@@ -136,20 +135,19 @@ const months = ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 .model__relations strong { font-size: 18px; }
 .model__relations span { color: var(--muted); font-size: 15.5px; }
 .model__sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
-.block__title { padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
-.block__fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; margin: 0; }
-.block__fields dt, .block__fields dd { padding: 11px 0; border-bottom: 1px solid var(--line); }
-.block__fields dd { display: flex; align-items: center; justify-content: flex-end; margin: 0; padding-left: 16px; color: var(--muted); font-size: 11px; }
-.block__fields dd[data-who='LEA'] { color: var(--rel-mentioned); }
-.block__fields dd[data-who='DIDEROT'] { color: var(--rel-collected); }
+.block__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); }
+.block__title .cs-label { color: var(--section-text); }
+.block__title .cs-display { font-size: 26px; font-weight: 540; }
+.block__fields { margin: 0; padding: 0; list-style: none; }
+.block__fields li { padding: 11px 0; border-bottom: 1px solid var(--line); }
 .model__note { max-width: 62ch; font-size: 18px; }
 
 .plan { display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 80px; border-top: 1px solid var(--line); }
 .plan__chart { display: flex; flex-direction: column; gap: 6px; max-width: 980px; }
 .plan__months { display: grid; grid-template-columns: repeat(12, 1fr); color: var(--muted); text-align: center; }
 .plan__rows { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.plan__bar { display: grid; grid-template-columns: repeat(12, 1fr); height: 12px; border-radius: 999px; background: var(--soft); }
-.plan__bar i { border-radius: 999px; background: var(--slate); transform-origin: left; }
+.plan__bar { display: grid; grid-template-columns: repeat(12, 1fr); height: 10px; border-radius: 2px; background: var(--soft); }
+.plan__bar i { border-radius: 2px; background: var(--slate-fill); transform-origin: left; }
 .is-in .plan__bar i { animation: grow 0.9s var(--ease) both; }
 @keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
 .plan__rows p { margin-top: 6px; }

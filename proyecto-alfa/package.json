@@ -12,7 +12,6 @@
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.1.0",
     "@fontsource-variable/newsreader": "^5.1.0",
-    "@fontsource/ibm-plex-mono": "^5.1.0",
     "@mdi/js": "^7.4.47",
     "leaflet": "^1.9.4",
     "qrcode": "^1.5.4",

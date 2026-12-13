@@ -111,46 +111,46 @@ watch([placeId, pieceCode], () => {
         <ul class="places">
           <li v-for="p in list" :key="p.id">
             <button type="button" class="place-row" @click="openPlace(p.id)">
-              <span class="place-row__n cs-mono" :class="{ 'is-stop': p.stop }">{{ p.stop || '·' }}</span>
+              <span class="place-row__n cs-data" :class="{ 'is-stop': p.stop }">{{ p.stop || '' }}</span>
               <span class="place-row__name">{{ p.name }}</span>
               <span class="place-row__marks"><RelationMark v-for="r in p.relations" :key="r" :relation="r" :size="11" :label="RELATIONS[r].short" /></span>
-              <span class="cs-mono place-row__count">{{ p.count }}</span>
+              <span class="cs-data place-row__count">{{ p.count }}</span>
             </button>
           </li>
           <li v-if="!list.length" class="places__empty">Ningún lugar con ese nombre.</li>
         </ul>
-        <p class="cs-mono panel__foot">El número es la parada en la ruta · la cifra, cuántas piezas</p>
+        <p class="cs-label panel__foot">El número es la parada en la ruta; la cifra, cuántas piezas.</p>
       </div>
 
       <!-- One place -->
       <div v-else class="panel__body">
-        <button type="button" class="back cs-mono" @click="back"><AppIcon :path="mdiArrowLeft" :size="16" />Todos los lugares</button>
+        <button type="button" class="back" @click="back"><AppIcon :path="mdiArrowLeft" :size="16" />Todos los lugares</button>
         <header class="panel__head">
-          <p class="cs-mono panel__kicker">{{ PLACE_TYPES[place.type] }} · {{ place.area }}</p>
+          <p class="cs-label panel__kicker">{{ PLACE_TYPES[place.type] }}, {{ place.area }}</p>
           <h1 class="cs-display panel__title" :class="{ 'is-water': place.type === 'river' }">{{ place.name }}</h1>
-          <p class="cs-mono panel__coords">{{ formatCoords(place.coords) }}</p>
+          <p class="cs-data panel__coords">{{ formatCoords(place.coords) }}</p>
         </header>
 
         <router-link :to="{ name: 'place', params: { id: place.id } }" class="cs-btn cs-btn--solid panel__cta">
           {{ mode === 'visitor' ? 'Escuchar en este lugar' : 'Abrir la ficha del lugar' }} <AppIcon :path="mdiArrowRight" :size="18" />
         </router-link>
 
-        <h2 class="cs-mono panel__label">{{ entries.length === 1 ? 'Una pieza' : `${entries.length} piezas` }} en este lugar</h2>
+        <h2 class="cs-label panel__label">{{ entries.length === 1 ? 'Una pieza' : `${entries.length} piezas` }} en este lugar</h2>
         <ul class="entries">
           <li v-for="entry in entries" :key="entry.piece.code" class="entry" :class="{ 'is-open': pieceCode === entry.piece.code }">
             <div class="entry__head">
               <router-link :to="{ name: 'piece', params: { code: entry.piece.code } }" class="cs-display entry__title">{{ entry.piece.title }}</router-link>
-              <span class="cs-mono entry__code">{{ entry.piece.code }}</span>
+              <span class="cs-data entry__code">{{ entry.piece.code }}</span>
             </div>
             <ul class="ties">
               <li v-for="anchor in entry.anchors" :key="anchor.relation" class="tie">
                 <RelationMark :relation="anchor.relation" :size="12" />
                 <div>
                   <span class="tie__what">{{ RELATIONS[anchor.relation].here }}<template v-if="anchor.form"> como «{{ anchor.form }}»</template></span>
-                  <span v-if="anchor.main" class="cs-mono tie__main">Anclaje principal</span>
+                  <span v-if="anchor.main" class="cs-label tie__main">Anclaje principal</span>
                   <template v-if="mode === 'classroom'">
                     <span class="tie__why">{{ anchor.reason }}</span>
-                    <span class="cs-mono tie__sure">Identificación {{ CERTAINTY[anchor.certainty].label.toLowerCase() }}</span>
+                    <span class="cs-label tie__sure">Identificación {{ CERTAINTY[anchor.certainty].label.toLowerCase() }}</span>
                   </template>
                 </div>
               </li>
@@ -162,7 +162,7 @@ watch([placeId, pieceCode], () => {
               <li v-for="other in piecePlaces.filter((p) => p.place.id !== place.id)" :key="other.place.id">
                 <button type="button" @click="openPlace(other.place.id)">
                   <span class="others__marks"><RelationMark v-for="a in other.anchors" :key="a.relation" :relation="a.relation" :size="11" :label="RELATIONS[a.relation].short" /></span>
-                  {{ other.place.name }}<span v-if="other.main" class="cs-mono tie__main">Principal</span>
+                  {{ other.place.name }}<span v-if="other.main" class="cs-label tie__main">Principal</span>
                 </button>
               </li>
             </ul>
@@ -188,16 +188,18 @@ watch([placeId, pieceCode], () => {
 .panel__title.is-water { font-style: italic; font-weight: 420; }
 .panel__text { color: var(--muted); font-size: 16px; }
 .panel__kicker, .panel__coords, .panel__foot { color: var(--muted); }
-.panel__foot { font-size: 10.5px; line-height: 1.5; }
-.panel__label { padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); }
+.panel__foot { font-size: 15px; }
+.panel__label { padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 18px; }
 .panel__cta { align-self: flex-start; }
 
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 14px var(--sans); cursor: pointer; transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease); }
-.filter[aria-pressed='true'] { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+/* three switches: a word with its mark, and a line under the ones that are on */
+.filters { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.filter { display: inline-flex; align-items: center; gap: 8px; padding: 6px 1px 5px; border: none; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font: 500 15px var(--sans); cursor: pointer; transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.filter:hover { color: var(--ink); }
+.filter[aria-pressed='true'] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 600; }
 .filter[aria-pressed='false'] :deep(svg) { opacity: 0.35; }
 
-.search { display: flex; align-items: center; gap: 10px; padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); transition: border-color 0.2s var(--ease); }
+.search { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--muted); transition: border-color 0.2s var(--ease); }
 .search:focus-within { border-color: var(--ink); }
 .search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font: 15px var(--sans); color: var(--ink); }
 
@@ -205,29 +207,29 @@ watch([placeId, pieceCode], () => {
 .places__empty { padding: 16px 0; color: var(--muted); }
 .place-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto 18px; align-items: center; gap: 10px; width: 100%; padding: 13px 4px; border: none; border-bottom: 1px solid var(--line); background: none; text-align: left; cursor: pointer; transition: background-color 0.15s var(--ease), padding 0.2s var(--ease); }
 .place-row:hover { background: var(--surface); padding-left: 10px; }
-.place-row__n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; color: var(--muted); font-size: 11px; letter-spacing: 0; }
+.place-row__n { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; color: var(--muted); font-size: 12px; font-weight: 700; }
 .place-row__n.is-stop { background: var(--ink); color: var(--paper); }
 .place-row__name { font-size: 17px; font-weight: 600; }
 .place-row__marks { display: flex; gap: 4px; }
 .place-row__count { color: var(--muted); text-align: right; }
 
-.back { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 0; border: none; background: none; color: var(--muted); cursor: pointer; }
+.back { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 0; border: none; background: none; color: var(--muted); font: 500 15px var(--sans); cursor: pointer; }
 .back:hover { color: var(--ink); }
 
 .entries { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.entry { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color 0.2s var(--ease); }
+.entry { display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: border-color 0.2s var(--ease); }
 .entry.is-open { border-color: var(--ink); }
 .entry__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .entry__title { font-size: 26px; font-weight: 540; line-height: 1.1; color: var(--ink); text-decoration: none; }
 .entry__title:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.entry__code { color: var(--muted); font-size: 11px; }
+.entry__code { color: var(--muted); }
 .ties { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .tie { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15px; line-height: 1.4; }
 .tie :deep(svg) { margin-top: 4px; }
 .tie > div { display: flex; flex-direction: column; gap: 3px; }
-.tie__main { align-self: flex-start; margin-top: 2px; padding: 2px 8px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 10px; }
+.tie__main { align-self: flex-start; font-size: 15px; font-weight: 500; }
 .tie__why { color: var(--muted); }
-.tie__sure { color: var(--muted); font-size: 10.5px; }
+.tie__sure { color: var(--muted); font-size: 15px; }
 .entry__more { align-self: flex-start; padding: 0; border: none; background: none; color: var(--river); font: 600 14px var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .others { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 10px 0 0; list-style: none; border-top: 1px dashed var(--line); }
 .others button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 0; border: none; background: none; font: 600 15px var(--sans); text-align: left; cursor: pointer; }

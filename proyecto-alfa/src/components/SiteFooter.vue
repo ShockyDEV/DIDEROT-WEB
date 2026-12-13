@@ -22,18 +22,18 @@ const hills = [
         </div>
         <nav class="footer__links" aria-label="Pie de página">
           <div>
-            <h2 class="cs-mono">Escuchar</h2>
+            <h2 class="cs-label">Escuchar</h2>
             <router-link :to="{ name: 'map' }">Mapa</router-link>
             <router-link :to="{ name: 'songbook' }">Cancionero</router-link>
             <router-link :to="{ name: 'route' }">Ruta piloto</router-link>
           </div>
           <div>
-            <h2 class="cs-mono">Enseñar</h2>
+            <h2 class="cs-label">Enseñar</h2>
             <router-link :to="{ name: 'classroom' }">Situaciones de aprendizaje</router-link>
             <router-link :to="{ name: 'project', hash: '#modelo' }">Cómo se sitúa una pieza</router-link>
           </div>
           <div>
-            <h2 class="cs-mono">Proyecto</h2>
+            <h2 class="cs-label">Proyecto</h2>
             <router-link :to="{ name: 'project' }">Qué es</router-link>
             <router-link :to="{ name: 'project', hash: '#calendario' }">Calendario</router-link>
             <a :href="HOST.url">Web del grupo {{ HOST.name }}</a>
@@ -42,13 +42,13 @@ const hills = [
       </div>
 
       <div class="footer__mode">
-        <span class="cs-mono">Estás usando la web en modo</span>
+        <span class="cs-label">Estás usando la web en modo</span>
         <ModeSwitch on-deep />
       </div>
 
       <div class="footer__bottom">
-        <p>Un proyecto de los grupos <strong>GTFC DIDEROT</strong> y <strong>LEA</strong>. Los logotipos de los grupos y de la financiación se añadirán aquí.</p>
-        <p class="cs-mono">2027 · Provincia de Salamanca</p>
+        <p>Un proyecto del grupo <a :href="HOST.url" class="cs-link"><strong>DIDEROT</strong></a>, de la Universidad de Salamanca. Los logotipos del grupo y de la financiación se añadirán aquí.</p>
+        <p class="cs-label">Provincia de Salamanca, 2027</p>
       </div>
     </div>
   </footer>

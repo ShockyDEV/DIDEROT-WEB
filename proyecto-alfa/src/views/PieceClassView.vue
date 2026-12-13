@@ -72,7 +72,7 @@ onMounted(() => {
 onBeforeUnmount(() => document.removeEventListener('fullscreenchange', onFull))
 
 watchEffect(() => {
-  if (piece.value) document.title = `${piece.value.title} en clase · Cartografía sonora`
+  if (piece.value) document.title = `${piece.value.title} en clase | Cartografía sonora`
 })
 </script>
 
@@ -80,12 +80,12 @@ watchEffect(() => {
   <div v-if="piece" ref="root" class="class" :class="[`class--${view}`, { 'is-full': full }]">
     <header class="top">
       <div class="top__title">
-        <nav class="cs-mono top__crumbs" aria-label="Ruta de navegación">
+        <nav class="cs-label top__crumbs" aria-label="Ruta de navegación">
           <router-link :to="{ name: 'classroom' }">Aula</router-link>
           <template v-if="situation"><span>/</span><router-link :to="{ name: 'situation', params: { id: situation.id } }">{{ situation.title }}</router-link></template>
         </nav>
         <h1 class="cs-display top__name">{{ piece.title }}</h1>
-        <p class="top__meta">{{ piece.genre }} · {{ places[0].place.name }}<template v-if="piece.sample"> · <span class="cs-mono">pieza de ejemplo</span></template></p>
+        <p class="top__meta">{{ piece.genre }}, {{ places[0].place.name }}<template v-if="piece.sample">{{ ' ' }}<span class="cs-label">(pieza de ejemplo)</span></template></p>
       </div>
 
       <div class="tools" role="group" aria-label="Ajustes de la pantalla">
@@ -104,7 +104,7 @@ watchEffect(() => {
 
     <div class="stage">
       <section class="words" aria-labelledby="words-title" :style="{ '--lyrics-size': SIZES[size] }">
-        <h2 id="words-title" class="cs-mono block-label">Letra</h2>
+        <h2 id="words-title" class="cs-label block-label">Letra</h2>
         <AnnotatedText :stanzas="piece.text" :notes="notes" pick :active="current?.place.id" @place="choose($event, true)" />
         <p class="hint">Los nombres subrayados son lugares: al tocarlos, se abren en el mapa.</p>
       </section>
@@ -119,7 +119,7 @@ watchEffect(() => {
         <div class="where__map"><SoundMap :points="points" :selected="current?.place.id" :links="links" :max-zoom="12" @select="choose($event)" /></div>
         <div v-if="current" class="where__place" aria-live="polite">
           <p class="cs-display where__name" :class="{ 'is-water': current.place.type === 'river' }">{{ current.place.name }}</p>
-          <p class="cs-mono where__type">{{ PLACE_TYPES[current.place.type] }} · {{ current.place.area }}<template v-if="current.main"> · anclaje principal</template></p>
+          <p class="cs-label where__type">{{ PLACE_TYPES[current.place.type] }}, {{ current.place.area }}<template v-if="current.main"> (anclaje principal)</template></p>
           <PlaceTies :anchors="current.anchors" full />
         </div>
         <ul v-if="places.length > 1" class="where__all" aria-label="Todos los lugares de la pieza">
@@ -158,10 +158,10 @@ watchEffect(() => {
 .top__crumbs a { color: inherit; text-underline-offset: 3px; }
 .top__name { font-size: clamp(34px, 4.4vw, 64px); }
 .top__meta { font-size: 17px; opacity: 0.92; }
-.top__meta .cs-mono { font-size: 11px; }
+.top__meta .cs-label { font-size: 17px; }
 
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.tool { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 46px; height: 46px; padding: 0 12px; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 600 15px var(--sans); cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease); }
+.tool { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 46px; height: 46px; padding: 0 12px; border: 1.5px solid currentColor; border-radius: var(--radius); background: transparent; color: inherit; font: 600 15px var(--sans); cursor: pointer; transition: background-color 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease); }
 .tool--text { padding: 0 18px 0 14px; }
 .tool__a { font: 560 25px/1 var(--display); }
 .tool__a--small { font-size: 16px; }
@@ -173,14 +173,15 @@ watchEffect(() => {
 
 /* the tabs: the three views on a narrow screen; on a wide one the lyrics stay
    and the second column chooses between the map and the score */
-.tabs { display: flex; gap: 6px; }
-.tabs--narrow { display: none; padding: 0 var(--gutter); }
-.tabs--wide { margin-bottom: 14px; }
-.tab { padding: 9px 18px; border: 1.5px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font: 600 15px var(--sans); cursor: pointer; transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease); }
-.tab[aria-pressed='true'] { border-color: var(--heather); background: var(--heather); color: var(--paper); }
+.tabs { display: flex; gap: 0 26px; border-bottom: 1px solid var(--line); }
+.tabs--narrow { display: none; margin: 0 var(--gutter); }
+.tabs--wide { margin-bottom: 16px; }
+.tab { margin-bottom: -1px; padding: 8px 1px 9px; border: none; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: 500 16px var(--sans); cursor: pointer; transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.tab:hover { color: var(--ink); }
+.tab[aria-pressed='true'] { border-bottom-color: var(--heather); color: var(--ink); font-weight: 700; }
 
 .stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; gap: 28px 56px; padding: 0 var(--gutter); }
-.block-label { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--section-text); }
+.block-label { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; color: var(--section-text); font-size: 20px; }
 .block-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .hint { margin-top: 20px; color: var(--muted); font-size: 14.5px; }
 
@@ -192,10 +193,11 @@ watchEffect(() => {
 .where__place { display: flex; flex-direction: column; gap: 8px; padding: 18px 2px 0; }
 .where__name { font-size: 30px; font-weight: 540; }
 .where__name.is-water { font-style: italic; font-weight: 450; }
-.where__type { color: var(--muted); font-size: 10.5px; }
-.where__all { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
-.where__all .cs-chip { cursor: pointer; font: 600 14px var(--sans); color: var(--ink); transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease); }
-.where__all .cs-chip[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.where__type { color: var(--muted); font-size: 15.5px; }
+.where__all { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 16px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.where__all .cs-chip { padding: 5px 1px 4px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: 500 15px var(--sans); cursor: pointer; transition: border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.where__all .cs-chip:hover { color: var(--ink); }
+.where__all .cs-chip[aria-pressed='true'] { border-bottom-color: var(--ink); color: var(--ink); font-weight: 600; }
 
 .score__box { min-height: min(52vh, 520px); }
 

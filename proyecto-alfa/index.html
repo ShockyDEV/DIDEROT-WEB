@@ -7,6 +7,11 @@
     <meta name="theme-color" content="#f6f1e6">
     <meta name="description" content="Cartografía sonora: un mapa para escuchar la música de tradición oral de la provincia de Salamanca, situada en los lugares a los que pertenece.">
     <title>Cartografía sonora</title>
+    <!-- The theme, before anything is painted: the one chosen in the DIDEROT
+         site, which this web is a part of (see src/utils/theme.js). -->
+    <script>
+      try { if (localStorage.getItem('diderot-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch (e) {}
+    </script>
   </head>
   <body>
     <noscript>

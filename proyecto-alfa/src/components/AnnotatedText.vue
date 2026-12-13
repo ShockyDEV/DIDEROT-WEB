@@ -48,8 +48,8 @@ const parsed = computed(() => {
       <p v-for="(lines, s) in parsed.stanzas" :key="s" class="lyrics__stanza">
         <span v-for="(tokens, l) in lines" :key="l" class="lyrics__line">
           <template v-for="(token, t) in tokens" :key="t">
-            <button v-if="token.type === 'place' && token.place && pick" type="button" class="lyrics__place" :class="{ 'is-water': token.place.type === 'river', 'is-active': token.place.id === active }" :aria-pressed="String(token.place.id === active)" :title="`${token.place.name} · ${PLACE_TYPES[token.place.type]}`" @click="$emit('place', token.place.id)">{{ token.text }}</button>
-            <router-link v-else-if="token.type === 'place' && token.place" :to="{ name: 'place', params: { id: token.place.id } }" class="lyrics__place" :class="{ 'is-water': token.place.type === 'river' }" :title="`${token.place.name} · ${PLACE_TYPES[token.place.type]}`">{{ token.text }}</router-link>
+            <button v-if="token.type === 'place' && token.place && pick" type="button" class="lyrics__place" :class="{ 'is-water': token.place.type === 'river', 'is-active': token.place.id === active }" :aria-pressed="String(token.place.id === active)" :title="`${token.place.name} (${PLACE_TYPES[token.place.type].toLowerCase()})`" @click="$emit('place', token.place.id)">{{ token.text }}</button>
+            <router-link v-else-if="token.type === 'place' && token.place" :to="{ name: 'place', params: { id: token.place.id } }" class="lyrics__place" :class="{ 'is-water': token.place.type === 'river' }" :title="`${token.place.name} (${PLACE_TYPES[token.place.type].toLowerCase()})`">{{ token.text }}</router-link>
             <span v-else-if="token.type === 'gloss'" class="lyrics__gloss">{{ token.text }}<sup v-if="notes">{{ token.n }}</sup></span>
             <template v-else>{{ token.text }}</template>
           </template>
@@ -72,8 +72,8 @@ button.lyrics__place { padding: 0; border: none; background: none; font: inherit
 .lyrics__place:hover, .lyrics__place.is-active { background: var(--river-tint); }
 .lyrics__place.is-water { font-style: italic; }
 .lyrics__gloss { border-bottom: 1.5px dotted var(--muted); }
-.lyrics__gloss sup { margin-left: 2px; font: 500 11px var(--mono); color: var(--muted); }
+.lyrics__gloss sup { margin-left: 2px; font: 600 11px var(--sans); color: var(--muted); }
 .lyrics__notes { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 16px 0 0 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; line-height: 1.5; }
-.lyrics__notes li::marker { font: 500 12px var(--mono); }
+.lyrics__notes li::marker { font: 600 13px var(--sans); }
 .lyrics__notes strong { color: var(--ink); font-weight: 600; }
 </style>

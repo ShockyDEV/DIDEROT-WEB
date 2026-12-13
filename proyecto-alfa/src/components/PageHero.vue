@@ -23,8 +23,8 @@ const hills = computed(() => [
   <section class="hero" :class="{ 'hero--compact': compact }">
     <div class="hero__relief" aria-hidden="true"><ContourField :hills="hills" :width="900" :height="380" /></div>
     <div class="hero__inner">
-      <nav v-if="$slots.breadcrumb" class="cs-mono hero__crumbs" aria-label="Ruta de navegación"><slot name="breadcrumb" /></nav>
-      <span v-if="kicker" class="cs-mono hero__kicker">{{ kicker }}</span>
+      <nav v-if="$slots.breadcrumb" class="cs-label hero__crumbs" aria-label="Ruta de navegación"><slot name="breadcrumb" /></nav>
+      <span v-if="kicker" class="cs-label hero__kicker">{{ kicker }}</span>
       <h1 class="cs-display hero__title"><slot name="title">{{ title }}</slot></h1>
       <WaveRule mode="draw" :width="168" :height="18" :seed="seed" :delay="300" />
       <p v-if="lead" class="cs-lead hero__lead">{{ lead }}</p>

@@ -46,6 +46,6 @@ function skip() {
 #app { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
 .main { display: flex; flex-direction: column; flex: 1; min-width: 0; outline: none; }
 .main > * { min-width: 0; }
-.skip { position: absolute; left: 16px; top: -60px; z-index: 200; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 200; padding: 10px 16px; border-radius: var(--radius); background: var(--ink); color: var(--paper); font-weight: 700; text-decoration: none; }
 .skip:focus { top: 12px; }
 </style>

@@ -252,6 +252,6 @@ describe('reading the data', () => {
   })
 
   it('writes coordinates the Spanish way', () => {
-    expect(formatCoords([40.4886, -6.1106])).toBe('40,4886° N · 6,1106° O')
+    expect(formatCoords([40.4886, -6.1106])).toBe('40,4886° N, 6,1106° O')
   })
 })

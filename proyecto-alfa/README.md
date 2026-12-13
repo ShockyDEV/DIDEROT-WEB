@@ -1,6 +1,6 @@
 # Cartografía sonora
 
-Web del proyecto **«Cartografía sonora, escucha situada y transferencia educativa del patrimonio musical y textual de tradición oral en la provincia de Salamanca»** (proyecto ALFA, enero–diciembre de 2027; grupos GTFC DIDEROT y LEA).
+Web del proyecto **«Cartografía sonora, escucha situada y transferencia educativa del patrimonio musical y textual de tradición oral en la provincia de Salamanca»** (proyecto ALFA, de enero a diciembre de 2027; grupo DIDEROT, de la Universidad de Salamanca).
 
 Un mapa para escuchar la música de tradición oral de la provincia: cada pieza se sitúa en los lugares a los que pertenece —donde se recogió, los que nombra su letra, donde se cantaba— y se escucha desde allí, con el móvil y un código QR, o desde el aula.
 
@@ -50,11 +50,11 @@ Dos modos, **visitante** y **aula**, con el conmutador de la cabecera o con `?mo
 
 Es lo que distingue a este proyecto y lo que ordena el código. Una pieza no se pinta solo donde se recogió: tiene **anclajes**, y cada anclaje une la pieza a un lugar con una relación (bloques E y F de la ficha de análisis):
 
-| Relación | En el código | Quién la anota | Marca |
-| --- | --- | --- | --- |
-| Lugar de recogida | `collected` | DIDEROT | círculo |
-| Lugar mencionado en el texto | `mentioned` | LEA | rombo |
-| Lugar de práctica o recepción | `performed` | ambos | anillo |
+| Relación | En el código | Marca |
+| --- | --- | --- |
+| Lugar de recogida | `collected` | círculo |
+| Lugar mencionado en el texto | `mentioned` | rombo |
+| Lugar de práctica o recepción | `performed` | anillo |
 
 Cada anclaje lleva además la forma exacta en que el texto nombra el lugar, el grado de certeza y la justificación. Uno, y solo uno, es el anclaje principal: donde se pinta la pieza cuando solo cabe en un sitio.
 
@@ -103,7 +103,10 @@ Identidad propia, con [DigiFolk](https://digifolk.usal.es) como referencia de gu
 - **Forma de onda** bajo los títulos y en el reproductor.
 - **Marcas de leyenda** (círculo, rombo, anillo) para las tres relaciones, siempre las mismas en el mapa, las listas y las fichas.
 - **Colores del territorio**, uno por sección: encina (portada), Tormes (mapa), vítor (cancionero), piedra dorada (ruta), brezo (aula), pizarra (proyecto).
-- Tipografías Newsreader, Instrument Sans e IBM Plex Mono, servidas desde la propia web.
+- Dos tipografías, servidas desde la propia web: Newsreader (títulos y, en cursiva, los rótulos pequeños) e Instrument Sans (texto y controles). Ninguna monoespaciada.
+- **Sin cápsulas ni mayúsculas espaciadas**: las pestañas, los filtros y el conmutador de modo son palabras con una línea debajo de la que está activa; los estados («Por definir», «Anclaje principal») son notas en cursiva; un único radio pequeño (`--radius`) para todo lo que tiene esquinas. Solo son redondos los puntos: marcas, paradas numeradas y el botón de escuchar.
+- **Sin punto medio «·»** para unir datos: comas, paréntesis o maquetación. Los títulos de pestaña van como en la web de DIDEROT («Mapa | Cartografía sonora»).
+- **Tema claro y oscuro**, el mismo que se haya elegido en la web de DIDEROT (comparten la clave `diderot-theme` del navegador; `src/utils/theme.js`). Cada color del territorio tiene dos variables: la de escribir (`--holm`, más clara de noche) y la de pintar superficies (`--holm-fill`, igual en los dos temas); lo que se escribe sobre una superficie pintada es `--on-fill`.
 
 Sin biblioteca de componentes: la página que abre un QR tiene que cargar rápido con poca cobertura.
 

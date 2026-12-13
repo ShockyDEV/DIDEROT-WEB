@@ -138,10 +138,12 @@ defineExpose({ fit })
 /* The base map turns into warm grey paper, so that it is the pieces that
    carry the colour and not the roads. */
 .cs-map .leaflet-tile-pane { filter: grayscale(1) sepia(0.32) contrast(0.9) brightness(1.03); }
+/* at night, the same paper seen in the dark */
+:root[data-theme='dark'] .cs-map .leaflet-tile-pane { filter: grayscale(1) invert(1) sepia(0.22) contrast(0.82) brightness(0.92); }
 .cs-map--still { cursor: default; }
-.cs-map .leaflet-control-attribution { background: rgba(246, 241, 230, 0.85); color: var(--muted); font: 11px var(--sans); }
+.cs-map .leaflet-control-attribution { background: color-mix(in srgb, var(--paper) 85%, transparent); color: var(--muted); font: 11px var(--sans); }
 .cs-map .leaflet-control-attribution a { color: var(--ink); }
-.cs-map .leaflet-bar { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 6px 16px rgba(33, 28, 23, 0.12); }
+.cs-map .leaflet-bar { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 6px 16px var(--shadow); }
 .cs-map .leaflet-bar a { width: 38px; height: 38px; line-height: 38px; background: var(--surface); color: var(--ink); border-color: var(--line); }
 .cs-map .leaflet-bar a:hover { background: var(--soft); }
 
@@ -149,7 +151,7 @@ defineExpose({ fit })
 .cs-pin {
   position: absolute; left: 0; top: 0;
   display: inline-flex; align-items: center; gap: 4px;
-  padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 999px;
+  padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 5px;
   background: var(--surface); color: var(--ink); white-space: nowrap;
   box-shadow: 0 3px 8px rgba(33, 28, 23, 0.22);
   transform: translate(-50%, -50%);
@@ -159,26 +161,26 @@ defineExpose({ fit })
 /* The pin hangs from a marker with no size, so "100%" is 0 here: without
    this the base rule (svg { max-width: 100% }) squeezes the marks to nothing. */
 .cs-pin svg { display: block; flex: none; max-width: none; }
-.cs-pin b { font: 600 12px/1 var(--mono); }
+.cs-pin b { font: 700 12px/1 var(--sans); font-variant-numeric: tabular-nums; }
 .cs-pin__stop { margin-left: 2px; padding-left: 6px; border-left: 1px solid var(--line); }
-.cs-pin--number { min-width: 30px; height: 30px; justify-content: center; padding: 0 8px; background: var(--ink); color: var(--paper); }
+.cs-pin--number { min-width: 30px; height: 30px; justify-content: center; padding: 0 8px; border-radius: 15px; background: var(--ink); color: var(--paper); }
 .cs-pin--number b { font-size: 13px; }
 .leaflet-marker-icon:hover .cs-pin, .leaflet-marker-icon:focus-visible .cs-pin { transform: translate(-50%, -50%) scale(1.14); }
 .cs-pin.is-selected { background: var(--ink); border-color: var(--ink); transform: translate(-50%, -50%) scale(1.22); }
 .cs-pin.is-selected b { color: var(--paper); }
-.cs-pin.is-selected .cs-pin__stop { border-color: rgba(246, 241, 230, 0.3); }
-.cs-pin--number.is-selected { background: var(--stone); color: var(--ink); }
-.cs-pin--number.is-selected b { color: var(--ink); }
+.cs-pin.is-selected .cs-pin__stop { border-color: color-mix(in srgb, var(--paper) 35%, transparent); }
+.cs-pin--number.is-selected { background: var(--stone-fill); border-color: var(--on-fill-dark); color: var(--on-fill-dark); }
+.cs-pin--number.is-selected b { color: var(--on-fill-dark); }
 .cs-pin.is-dim { opacity: 0.38; }
 .cs-map--far .cs-pin:not(.cs-pin--number):not(.is-selected) { gap: 0; justify-content: center; min-width: 24px; height: 24px; padding: 0 5px; }
 .cs-map--far .cs-pin:not(.cs-pin--number):not(.is-selected) svg + svg,
 .cs-map--far .cs-pin:not(.cs-pin--number):not(.is-selected):has(.cs-pin__stop) svg { display: none; }
 .cs-map--far .cs-pin:not(.cs-pin--number):not(.is-selected) .cs-pin__stop { margin: 0; padding: 0; border: none; font-size: 11px; }
-.cs-pin__ping { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 2px solid var(--ink); border-radius: 999px; pointer-events: none; animation: cs-ping 1.8s var(--ease) infinite; }
+.cs-pin__ping { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 2px solid var(--ink); border-radius: 50%; pointer-events: none; animation: cs-ping 1.8s var(--ease) infinite; }
 .leaflet-marker-icon:focus-visible { outline: none; }
 .leaflet-marker-icon:focus-visible .cs-pin { outline: 3px solid var(--river); outline-offset: 2px; }
 
-.cs-tip { padding: 5px 10px; border: none; border-radius: 8px; background: var(--ink); color: var(--paper); font: 600 13px var(--sans); box-shadow: 0 6px 14px rgba(33, 28, 23, 0.25); }
+.cs-tip { padding: 5px 10px; border: none; border-radius: 4px; background: var(--ink); color: var(--paper); font: 600 13px var(--sans); box-shadow: 0 6px 14px rgba(33, 28, 23, 0.25); }
 .cs-tip::before { border-top-color: var(--ink) !important; }
 
 .cs-map__path { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }

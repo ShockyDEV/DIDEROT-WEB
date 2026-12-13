@@ -17,6 +17,9 @@ export default defineConfig({
     outDir: '../public/proyecto-alfa',
     emptyOutDir: true,
   },
+  // This web has no PostCSS of its own. Said here so that Vite does not go up
+  // the folders looking for one and find the DIDEROT site's (Tailwind).
+  css: { postcss: { plugins: [] } },
   server: { port: 8090, strictPort: true },
   test: { include: ['tests/**/*.test.js'] },
 })

@@ -1,16 +1,19 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { mdiClose, mdiMenu } from '@mdi/js'
+import { mdiClose, mdiMenu, mdiWeatherNight, mdiWhiteBalanceSunny } from '@mdi/js'
 import AppIcon from './AppIcon.vue'
 import BrandMark from './BrandMark.vue'
 import ModeSwitch from './ModeSwitch.vue'
 import WaveRule from './WaveRule.vue'
 import { SECTIONS, sectionOf } from '@/utils/sections'
+import { useTheme } from '@/utils/theme'
 
 const route = useRoute()
 const open = ref(false)
 const section = computed(() => sectionOf(route))
+const { theme, toggle: toggleTheme } = useTheme()
+const themeLabel = computed(() => (theme.value === 'dark' ? 'Cambiar al tema claro' : 'Cambiar al tema oscuro'))
 
 const items = [
   { key: 'map', label: 'Mapa', to: { name: 'map' } },
@@ -40,7 +43,10 @@ watch(() => route.fullPath, () => { open.value = false })
 
       <div class="header__actions">
         <ModeSwitch class="header__mode" />
-        <button type="button" class="menu-toggle" :aria-expanded="String(open)" aria-controls="mobile-menu" @click="open = !open">
+        <button type="button" class="icon-button header__theme" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
+          <AppIcon :path="theme === 'dark' ? mdiWhiteBalanceSunny : mdiWeatherNight" :size="20" />
+        </button>
+        <button type="button" class="icon-button menu-toggle" :aria-expanded="String(open)" aria-controls="mobile-menu" @click="open = !open">
           <AppIcon :path="open ? mdiClose : mdiMenu" :size="24" />
           <span class="cs-sr">Menú</span>
         </button>
@@ -51,7 +57,10 @@ watch(() => route.fullPath, () => { open.value = false })
       <router-link v-for="item in items" :key="item.key" :to="item.to" class="mobile__link" :class="{ 'is-active': section === item.key }" :style="{ '--c': item.color }">
         <i class="nav__ring" aria-hidden="true"></i>{{ item.label }}
       </router-link>
-      <div class="mobile__mode"><span class="cs-mono">Modo</span><ModeSwitch /></div>
+      <div class="mobile__mode"><span class="cs-label">Modo</span><ModeSwitch /></div>
+      <button type="button" class="mobile__theme" @click="toggleTheme">
+        <AppIcon :path="theme === 'dark' ? mdiWhiteBalanceSunny : mdiWeatherNight" :size="20" />{{ themeLabel }}
+      </button>
     </div>
   </header>
 </template>
@@ -69,19 +78,22 @@ watch(() => route.fullPath, () => { open.value = false })
 .nav__link { display: flex; flex-direction: column; gap: 3px; color: var(--ink); font-size: 15.5px; font-weight: 500; text-decoration: none; }
 .nav__label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 /* an empty ring that fills when its section is the one open: a place on the map, visited */
-.nav__ring { display: inline-block; flex-shrink: 0; width: 10px; height: 10px; border: 2px solid var(--c); border-radius: 999px; transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+.nav__ring { display: inline-block; flex-shrink: 0; width: 10px; height: 10px; border: 2px solid var(--c); border-radius: 50%; transition: background-color 0.25s var(--ease), box-shadow 0.25s var(--ease); }
 .nav__link:hover .nav__ring, .is-active .nav__ring { background: var(--c); }
 .is-active .nav__ring { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
 .nav__link.is-active { font-weight: 700; }
 
 .header__actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.menu-toggle { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: none; border-radius: 999px; background: transparent; color: var(--ink); cursor: pointer; }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: none; border-radius: var(--radius); background: transparent; color: var(--ink); cursor: pointer; transition: background-color 0.2s var(--ease); }
+.icon-button:hover { background: var(--soft); }
+.menu-toggle { display: none; }
 .mobile { display: flex; flex-direction: column; gap: 2px; padding: 8px var(--gutter) 20px; border-top: 1px solid var(--line); }
 .mobile__link { display: flex; align-items: center; gap: 12px; padding: 13px 4px; color: var(--ink); font: 600 18px var(--sans); text-decoration: none; }
 .mobile__mode { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); }
+.mobile__theme { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 0; border: none; background: none; color: var(--ink); font: 500 16px var(--sans); cursor: pointer; }
 
 @media (max-width: 1040px) {
-  .nav, .header__mode { display: none; }
+  .nav, .header__mode, .header__theme { display: none; }
   .menu-toggle { display: inline-flex; }
 }
 @media (min-width: 1041px) {
