@@ -333,7 +333,7 @@ export default async function HomePage() {
                   <Reveal from="right" delay={i * 110} className="h-full">
                     <Link
                       href={href(c.enlace)}
-                      className="group flex h-full flex-col border-l-2 border-diderot-gold pl-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diderot-violet lg:w-[150px]"
+                      className="group flex h-full flex-col border-l-2 border-diderot-gold pl-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diderot-violet"
                     >
                       {/* CountUp arranca en 0 y anima en el cliente: el
                           lector de pantalla recibe la cifra real, fija. */}
