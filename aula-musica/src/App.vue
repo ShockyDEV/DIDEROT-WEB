@@ -14,7 +14,7 @@ const ENLACES = [
   { a: '/practica', texto: 'Práctica', activa: ['practica', 'ejercicio'] },
   { a: '/analisis', texto: 'Análisis', activa: ['analisis', 'pieza'] },
   { a: '/historia', texto: 'Historia', activa: ['historia', 'epoca'] },
-  { a: '/diagnostico', texto: 'Diagnóstico', activa: ['diagnostico'] },
+  ...(__DIAGNOSTICO__ ? [{ a: '/diagnostico', texto: 'Diagnóstico', activa: ['diagnostico'] }] : []),
 ]
 // Al cambiar de página se cierra el menú y se calla lo que estuviera sonando.
 watch(() => ruta.fullPath, () => { menu.value = false; callar() })

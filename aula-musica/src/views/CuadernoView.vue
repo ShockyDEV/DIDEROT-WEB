@@ -17,11 +17,11 @@ const opciones = CATALOGO.map((c) => ({
   niveles: c.ejercicios.flatMap((id) => GENERADORES[id].niveles.filter((n) => !deOido(GENERADORES[id], n.id) && !['escribir-intervalo', 'escribir-triada', 'resoluciones'].includes(id)).map((n) => ({ clave: id + ':' + n.id, titulo: GENERADORES[id].titulo, nivel: GENERADORES[id].niveles.length > 1 ? n.nombre : '' }))),
 })).filter((c) => c.niveles.length)
 
-// Si hay diagnóstico, se proponen los ejercicios de los bloques más flojos.
+// Con el diagnóstico encendido (vite.config.mjs), se proponen los ejercicios de los bloques más flojos.
 const sugeridos = () => {
-  const d = progreso.diagnostico?.ultimo
+  const d = __DIAGNOSTICO__ ? progreso.diagnostico?.ultimo : null
   const validos = new Set(opciones.flatMap((c) => c.niveles.map((n) => n.clave)))
-  const lista = d ? BLOQUES.filter((b) => nivelDe(d.porBloque[b.id]).id !== 'consolidado').flatMap((b) => [...b.practica, ...b.preguntas.slice(0, 3)].map((p) => p.join(':'))) : []
+  const lista = __DIAGNOSTICO__ && d ? BLOQUES.filter((b) => nivelDe(d.porBloque[b.id]).id !== 'consolidado').flatMap((b) => [...b.practica, ...b.preguntas.slice(0, 3)].map((p) => p.join(':'))) : []
   const s = [...new Set(lista)].filter((c) => validos.has(c)).slice(0, 5)
   return s.length ? s : ['leer-notas:sol', 'intervalos:especie', 'triadas:especie', 'cifrar:mayor']
 }

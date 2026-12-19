@@ -113,7 +113,7 @@ La web anterior del grupo era un WordPress sin mantenimiento que acabó **compro
 - **Publicaciones**: la producción científica agrupada por año, con filtros por tipo y año, buscador sin tildes, paginación, DOI, acceso abierto y resumen desplegable.
 - **Transferencia**, **Formación** (doctorado, tesis dirigidas, Seminario Internacional), **Eventos** (con carteles), **Noticias** (con detalle y RSS), **Contacto** (correo de la coordinación, redes sociales y mapa bajo demanda; sin formularios) y páginas legales.
 - **Proyecto ALFA** (`/proyecto-alfa`): la web «Cartografía sonora» del proyecto, integrada como una sección más. Es una aplicación aparte (Vue, carpeta [`proyecto-alfa/`](proyecto-alfa/README.md)) que se compila y se publica con esta.
-- **Recursos** (`/recursos`): presenta el **Aula de música** (`/recursos/aula-de-musica`), con lecciones de lenguaje musical, armonía y forma, ejercicios autogenerados, piezas para analizar, historia y diagnóstico. También es una aplicación aparte (Vue, carpeta [`aula-musica/`](aula-musica/README.md)).
+- **Recursos** (`/recursos`): presenta el **Aula de música** (`/recursos/aula-de-musica`), con lecciones de lenguaje musical, armonía y forma, ejercicios autogenerados, piezas para analizar e historia de la música. También es una aplicación aparte (Vue, carpeta [`aula-musica/`](aula-musica/README.md)).
 - Modo claro/oscuro, animaciones de aparición y contadores, firma visual propia (ondas sonoras y pentagrama) y SEO: metadatos, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt` y `feed.xml`.
 
 **Panel de administración** (`/backstage`)

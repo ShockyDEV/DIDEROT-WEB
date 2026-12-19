@@ -7,7 +7,7 @@ const vacio = () => ({
   lecciones: {},     // id → { vista, hecha, practica: { gen: mejor % } }
   ejercicios: {},    // id de generador → { rondas, mejor, ultima, aciertos, preguntas }
   analisis: {},      // id de pieza → { mejor, fecha, intentos }
-  diagnostico: null, // { primero, ultimo }
+  ...(__DIAGNOSTICO__ ? { diagnostico: null } : {}), // { primero, ultimo }; apagado en vite.config.mjs
   historia: {},      // id de época → { test: mejor % }
   racha: { dias: 0, ultimo: '' },
   ajustes: { timbre: 'piano' },

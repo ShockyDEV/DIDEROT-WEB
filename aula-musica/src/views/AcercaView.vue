@@ -8,16 +8,16 @@ import { SITIO } from '@/config.js'
     <div class="contenedor">
       <p class="antetitulo">créditos y fuentes</p>
       <h1 class="titulo-l">Quién hace <em>esta web</em></h1>
-      <p class="entrada">{{ SITIO.nombre }} es un recurso educativo del grupo de investigación <a :href="SITIO.webGrupo" rel="noopener">DIDEROT</a>, de la {{ SITIO.universidad }}. Nace de dos aplicaciones anteriores de Javier F. Merchán Sánchez-Jara: el diagnóstico inicial con curso cero y Music Teachers Trainer.</p>
+      <p class="entrada">{{ SITIO.nombre }} es un recurso educativo del grupo de investigación <a :href="SITIO.webGrupo" rel="noopener">DIDEROT</a>, de la {{ SITIO.universidad }}. Nace de dos aplicaciones anteriores de Javier F. Merchán Sánchez-Jara: su curso cero de música y Music Teachers Trainer.</p>
     </div>
   </section>
   <div class="contenedor acerca">
     <section class="prosa">
       <h2>Cómo usarla en clase</h2>
       <ul>
-        <li>La primera semana, el grupo hace el <RouterLink to="/diagnostico">diagnóstico</RouterLink> y entrega el informe.</li>
-        <li>Cada estudiante sigue su plan durante unas semanas: lecciones, práctica y análisis.</li>
-        <li>Al final se repite el diagnóstico. El informe compara los dos resultados.</li>
+        <li>Como curso cero: cada estudiante sigue el <RouterLink to="/itinerario">itinerario</RouterLink> a su ritmo, desde la lección que necesite.</li>
+        <li>Como apoyo a una clase: cada lección, cada ejercicio y cada pieza tiene su propia dirección, que se puede compartir.</li>
+        <li>En la pizarra digital: las partituras suenan y señalan lo que se oye, y las <RouterLink to="/analisis">piezas</RouterLink> se pueden analizar entre todos.</li>
         <li>Para trabajar en papel, el <RouterLink to="/cuaderno">cuaderno de ejercicios</RouterLink> genera hojas distintas cada vez, con sus soluciones aparte.</li>
       </ul>
       <h2>Privacidad</h2>

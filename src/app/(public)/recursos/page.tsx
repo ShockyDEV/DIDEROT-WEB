@@ -36,7 +36,7 @@ const T = {
     aulaEyebrow: "Curso en línea",
     aulaTitulo: "Aula de música",
     abrir: "Abrir el Aula de música",
-    diagnostico: "Averigua tu nivel",
+    itinerario: "Ver las lecciones",
     altImagen:
       "Partitura de «Los peces en el río» en el Aula de música: algunos acordes ya están cifrados y otros son huecos por rellenar",
     claseTitulo: "En clase",
@@ -50,7 +50,7 @@ const T = {
     aulaEyebrow: "Online course, in Spanish",
     aulaTitulo: "Aula de música",
     abrir: "Open Aula de música",
-    diagnostico: "Find out your level",
+    itinerario: "See the lessons",
     altImagen:
       "Score of the carol “Los peces en el río” in Aula de música: some chords are already labelled and others are gaps to fill in",
     claseTitulo: "In the classroom",
@@ -105,8 +105,8 @@ export default async function RecursosPage() {
                 {t.abrir}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a href={`${AULA_MUSICA}#/diagnostico`} className="link-sub text-[15px] font-medium">
-                {t.diagnostico}
+              <a href={`${AULA_MUSICA}#/itinerario`} className="link-sub text-[15px] font-medium">
+                {t.itinerario}
               </a>
             </div>
           </Reveal>

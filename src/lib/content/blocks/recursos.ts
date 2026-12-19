@@ -25,14 +25,14 @@ export const content: PageContentModule = {
         blockKey: "aula-texto",
         title: "Aula de música: descripción",
         defaultContent: `<p>Un curso completo, desde leer la primera nota hasta analizar una modulación. Las partituras suenan, los ejercicios se generan y se corrigen al momento, y las piezas tienen huecos para poner los acordes, las cadencias y las frases.</p>
-<p>Nace del diagnóstico inicial y del curso cero que Javier F. Merchán Sánchez-Jara creó para sus estudiantes del Grado en Maestro.</p>`,
+<p>Nace del curso cero que Javier F. Merchán Sánchez-Jara creó para sus estudiantes del Grado en Maestro.</p>`,
       },
       {
         blockKey: "clase",
         title: "Aula de música: cómo usarla en clase",
-        defaultContent: `<p><strong>Al empezar el curso</strong>, cada estudiante hace el diagnóstico y entrega el informe, que puede copiar o guardar en PDF.</p>
-<p><strong>Durante unas semanas</strong> sigue su plan: las lecciones y los ejercicios que el diagnóstico le recomienda.</p>
-<p><strong>Al terminar</strong>, lo repite. El informe compara el primer resultado con el último.</p>`,
+        defaultContent: `<p><strong>Como curso cero</strong>, cada estudiante sigue el itinerario a su ritmo, desde la lección que necesite.</p>
+<p><strong>Como apoyo a una clase</strong>, basta con compartir una dirección: cada lección, cada ejercicio y cada pieza tiene la suya.</p>
+<p><strong>En la pizarra digital</strong>, las partituras suenan y señalan lo que se oye, y las piezas se pueden analizar entre todos.</p>`,
       },
     ],
   },
@@ -69,9 +69,9 @@ export const content: PageContentModule = {
           enlace: `${AULA}#/historia`,
         },
         {
-          titulo: "Diagnóstico",
-          texto: "Veinticinco preguntas para saber por dónde empezar, con un plan personal y un informe.",
-          enlace: `${AULA}#/diagnostico`,
+          titulo: "Glosario",
+          texto: "Más de doscientos términos explicados en claro y enlazados con las lecciones.",
+          enlace: `${AULA}#/glosario`,
         },
         {
           titulo: "Cuaderno imprimible",
@@ -96,10 +96,10 @@ export const content: PageContentModule = {
   blocksEn: {
     "recursos:intro": `<p>Materials by the group for learning and teaching music, openly available and with no sign-up.</p>`,
     "recursos:aula-texto": `<p>A complete course, from reading your first note to analysing a modulation. The scores play, the exercises are generated and marked on the spot, and the pieces have gaps to fill in with chords, cadences and phrases. It is in Spanish.</p>
-<p>It grew out of the initial diagnostic test and foundation course that Javier F. Merchán Sánchez-Jara created for his students on the Primary Education degree.</p>`,
-    "recursos:clase": `<p><strong>At the start of the course</strong>, each student takes the diagnostic test and hands in the report, which can be copied or saved as a PDF.</p>
-<p><strong>Over a few weeks</strong> they follow their plan: the lessons and exercises the test recommends.</p>
-<p><strong>At the end</strong>, they take it again. The report compares the first result with the latest one.</p>`,
+<p>It grew out of the foundation course that Javier F. Merchán Sánchez-Jara created for his students on the Primary Education degree.</p>`,
+    "recursos:clase": `<p><strong>As a foundation course</strong>, each student works through the lessons at their own pace, starting wherever they need to.</p>
+<p><strong>To support a class</strong>, just share a link: every lesson, exercise and piece has its own address.</p>
+<p><strong>On the interactive whiteboard</strong>, the scores play and highlight what is sounding, and the whole class can analyse the pieces together.</p>`,
   },
   listsEn: {
     "recursos:list:aula": [
@@ -124,9 +124,9 @@ export const content: PageContentModule = {
         enlace: `${AULA}#/historia`,
       },
       {
-        titulo: "Diagnostic test",
-        texto: "Twenty-five questions to find out where to start, with a personal plan and a report.",
-        enlace: `${AULA}#/diagnostico`,
+        titulo: "Glossary",
+        texto: "Over two hundred terms explained in plain language and linked to the lessons.",
+        enlace: `${AULA}#/glosario`,
       },
       {
         titulo: "Printable workbook",

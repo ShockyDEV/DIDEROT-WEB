@@ -10,7 +10,7 @@ import { progreso } from '@/store/progreso.js'
     <div class="contenedor">
       <p class="antetitulo">historia de la música</p>
       <h1 class="titulo-l">Cómo ha cambiado <em>lo que suena</em></h1>
-      <p class="entrada">{{ EPOCAS.length }} capítulos: el mundo en que nació cada música, sus rasgos, sus géneros y sus compositores, qué pasaba en España y qué escuchar para reconocerla. Cada uno termina con un test.</p>
+      <p class="entrada">{{ EPOCAS.length }} capítulos: el mundo en que nació cada música, sus rasgos, sus géneros y sus compositores, qué pasaba en España y qué escuchar para reconocerla. Cada uno termina con unas preguntas de repaso.</p>
     </div>
   </section>
   <div class="contenedor">
@@ -24,7 +24,7 @@ import { progreso } from '@/store/progreso.js'
             <span class="nota-menor">{{ e.compositores.slice(0, 4).map((c) => c.nombre).join(', ') }}</span>
           </span>
           <span class="epocas__lado">
-            <span v-if="progreso.historia[e.id]" class="estado" :class="progreso.historia[e.id].test >= 70 ? 'bien' : 'regular'">test, {{ progreso.historia[e.id].test }} %</span>
+            <span v-if="progreso.historia[e.id]" class="estado" :class="progreso.historia[e.id].test >= 70 ? 'bien' : 'regular'">repaso, {{ progreso.historia[e.id].test }} %</span>
             <Icono n="flecha" />
           </span>
         </RouterLink>

@@ -8,8 +8,16 @@ import vue from '@vitejs/plugin-vue'
 // carpeta de arriba.
 const DIRECCION = '/recursos/aula-de-musica/'
 
+// El diagnóstico (25 preguntas, plan personal e informe) está hecho pero
+// APAGADO: se unirá más adelante. Es un interruptor de compilación para que,
+// mientras esté en `false`, no haya página ni enlaces y su código tampoco viaje
+// en los archivos publicados. Al encenderlo, revisar los textos de /recursos
+// (web de DIDEROT) y de «Créditos y fuentes».
+const DIAGNOSTICO = false
+
 export default defineConfig(({ command, mode }) => ({
   plugins: [vue()],
+  define: { __DIAGNOSTICO__: JSON.stringify(DIAGNOSTICO) },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

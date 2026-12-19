@@ -2,7 +2,7 @@
 
 Recurso educativo del grupo de investigación DIDEROT (Universidad de Salamanca): lenguaje musical, armonía, análisis e historia de la música, con partituras que suenan y ejercicios que se generan y se corrigen solos.
 
-Nace de dos aplicaciones anteriores de Javier F. Merchán Sánchez-Jara: el diagnóstico inicial con curso cero y Music Teachers Trainer.
+Nace de dos aplicaciones anteriores de Javier F. Merchán Sánchez-Jara: el curso cero de música y Music Teachers Trainer.
 
 ## Qué tiene
 
@@ -11,10 +11,11 @@ Nace de dos aplicaciones anteriores de Javier F. Merchán Sánchez-Jara: el diag
 | Itinerario | Cuatro cursos encadenados: Lenguaje musical, Armonía I, Armonía II, y Frase, forma y análisis |
 | Práctica | Ejercicios autogenerados por niveles: lectura, oído, escritura en el pentagrama, cifrado, cadencias, errores de conducción de voces, dominantes secundarias, modulación, acordes cromáticos |
 | Análisis | Piezas con los acordes, las cadencias y las frases en blanco, pistas graduales y comentario final |
-| Historia | Diez capítulos con contexto, rasgos, compositores, música en España, qué escuchar y un test |
-| Diagnóstico | 25 preguntas en cinco bloques, plan personalizado e informe que compara la primera vez con la última |
+| Historia | Diez capítulos con contexto, rasgos, compositores, música en España, qué escuchar y preguntas de repaso |
 | Cuaderno | Hojas de ejercicios imprimibles, distintas cada vez, con soluciones aparte |
 | Glosario y Mi progreso | Términos enlazados con las lecciones; todo lo hecho se guarda solo en el navegador |
+
+El **diagnóstico** (25 preguntas, plan personal e informe) está programado pero apagado: se unirá más adelante. Se enciende con `DIAGNOSTICO` en `vite.config.mjs`; mientras esté en `false` no hay página ni enlaces, y no viaja en los archivos publicados.
 
 ## Cómo se trabaja
 

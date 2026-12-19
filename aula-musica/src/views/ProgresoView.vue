@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import Icono from '@/components/Icono.vue'
-import { CURSOS, leccion } from '@/content/itinerario/index.js'
+import { CURSOS, LECCIONES, leccion } from '@/content/itinerario/index.js'
 import { CATALOGO, GENERADORES } from '@/exercises/index.js'
 import { PIEZAS } from '@/content/analisis/index.js'
 import { EPOCAS } from '@/content/historia/index.js'
@@ -15,7 +15,7 @@ const ejercicios = computed(() => CATALOGO.flatMap((g) => g.ejercicios).filter((
 const respondidas = computed(() => ejercicios.value.reduce((a, e) => a + e.preguntas, 0))
 const piezas = computed(() => PIEZAS.filter((p) => progreso.analisis[p.id]).map((p) => ({ ...p, ...progreso.analisis[p.id] })))
 const epocas = computed(() => EPOCAS.filter((e) => progreso.historia[e.id]).map((e) => ({ ...e, ...progreso.historia[e.id] })))
-const nada = computed(() => !Object.keys(progreso.lecciones).length && !ejercicios.value.length && !piezas.value.length && !epocas.value.length && !progreso.diagnostico)
+const nada = computed(() => !Object.keys(progreso.lecciones).length && !ejercicios.value.length && !piezas.value.length && !epocas.value.length)
 const flojos = computed(() => ejercicios.value.filter((e) => e.preguntas >= 5 && e.aciertos / e.preguntas < 0.7).sort((a, b) => a.aciertos / a.preguntas - b.aciertos / b.preguntas).slice(0, 3))
 const confirmar = ref(false)
 function borrar() { borrarTodo(); confirmar.value = false }
@@ -27,7 +27,7 @@ function borrar() { borrarTodo(); confirmar.value = false }
       <p class="antetitulo">mi progreso</p>
       <h1 class="titulo-l">{{ nada ? 'Aquí verás' : 'Lo que llevas' }} <em>{{ nada ? 'lo que vayas haciendo' : 'hecho' }}</em></h1>
       <p v-if="nada" class="entrada">Cuando termines una lección, una ronda de ejercicios o el análisis de una pieza, quedará anotado en esta página. Todo se guarda solo en este dispositivo.</p>
-      <p v-if="nada"><RouterLink class="boton" to="/diagnostico"><span>Empezar por el diagnóstico</span><Icono n="flecha" /></RouterLink></p>
+      <p v-if="nada"><RouterLink class="boton" :to="`/leccion/${LECCIONES[0].id}`"><span>Empezar por la primera lección</span><Icono n="flecha" /></RouterLink></p>
       <dl v-else class="cifras">
         <div><dt>lecciones hechas</dt><dd>{{ cursos.reduce((a, c) => a + c.hechas, 0) }}</dd></div>
         <div><dt>preguntas respondidas</dt><dd>{{ respondidas }}</dd></div>
@@ -74,15 +74,14 @@ function borrar() { borrarTodo(); confirmar.value = false }
         <ul class="lista-simple"><li v-for="p in piezas" :key="p.id"><RouterLink :to="`/analisis/${p.id}`">{{ p.titulo }}</RouterLink><span class="nota-menor">{{ p.mejor }} %</span></li></ul>
       </div>
       <div v-if="epocas.length">
-        <h2 class="titulo-m">Tests de historia</h2>
+        <h2 class="titulo-m">Repasos de historia</h2>
         <ul class="lista-simple"><li v-for="e in epocas" :key="e.id"><RouterLink :to="`/historia/${e.id}`">{{ e.nombre }}</RouterLink><span class="nota-menor">{{ e.test }} %</span></li></ul>
       </div>
     </section>
 
     <section class="progreso__final">
-      <p v-if="progreso.diagnostico">Tu último diagnóstico dio un {{ progreso.diagnostico.ultimo.media }} %. <RouterLink class="enlace-sub" to="/diagnostico">Ver el plan</RouterLink></p>
       <p v-if="!confirmar" class="nota-menor">Estos datos están solo en este dispositivo. <button type="button" class="enlace-sub" @click="confirmar = true">Borrarlos</button></p>
-      <p v-else role="alert">Se borrarán las lecciones, las rondas, los análisis y el diagnóstico, y no se podrán recuperar. <button type="button" class="boton peque" @click="borrar">Borrar todo</button> <button type="button" class="enlace-sub" @click="confirmar = false">Cancelar</button></p>
+      <p v-else role="alert">Se borrará todo lo anotado: lecciones, rondas, análisis y repasos. No se podrá recuperar. <button type="button" class="boton peque" @click="borrar">Borrar todo</button> <button type="button" class="enlace-sub" @click="confirmar = false">Cancelar</button></p>
     </section>
   </div>
 </template>

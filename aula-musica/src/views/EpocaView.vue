@@ -17,11 +17,11 @@ const siguiente = computed(() => EPOCAS[i.value + 1] ?? null)
 const test = ref(false)
 const cuerpo = ref(null)
 
-// El test usa el mismo componente que la práctica, con preguntas fijas barajadas.
+// El repaso usa el mismo componente que la práctica, con preguntas fijas barajadas.
 let cola = []
 const gen = computed(() => ({
   id: 'historia-' + props.id,
-  titulo: 'Test de ' + e.value.nombre,
+  titulo: 'Repaso de ' + e.value.nombre,
   niveles: [],
   crear() {
     if (!cola.length) cola = barajar(e.value.test)
@@ -29,7 +29,7 @@ const gen = computed(() => ({
     return { tipo: 'opciones', ...q, opciones: barajar(q.opciones).map((o) => ({ id: o, texto: o })) }
   },
 }))
-const SECCIONES = ['Contexto', 'Rasgos', 'Géneros', 'Compositores', 'En España', 'Para escuchar', 'Fechas', 'Test']
+const SECCIONES = ['Contexto', 'Rasgos', 'Géneros', 'Compositores', 'En España', 'Para escuchar', 'Fechas', 'Repaso']
 const rotulos = computed(() => (props.id === 'musica-tradicional-espanola' ? SECCIONES.map((s) => (s === 'Compositores' ? 'Recopiladores e intérpretes' : s === 'En España' ? 'En Salamanca' : s)) : SECCIONES))
 const irA = (k) => cuerpo.value?.querySelectorAll('section')[k]?.scrollIntoView({ behavior: 'smooth' })
 onMounted(() => { if (e.value) ponerTitulo(e.value.nombre) })
@@ -97,7 +97,7 @@ onMounted(() => { if (e.value) ponerTitulo(e.value.nombre) })
           <h2>{{ rotulos[7] }}</h2>
           <template v-if="!test">
             <p>{{ e.test.length }} preguntas sobre este capítulo, con explicación en cada una.<template v-if="progreso.historia[e.id]"> Tu mejor resultado: {{ progreso.historia[e.id].test }} %.</template></p>
-            <button type="button" class="boton" @click="test = true"><Icono n="play" /><span>Empezar el test</span></button>
+            <button type="button" class="boton" @click="test = true"><Icono n="play" /><span>Empezar el repaso</span></button>
           </template>
           <Ronda v-else :gen="gen" :n="e.test.length" @fin="(r) => anotarHistoria(e.id, r.pct)" @salir="test = false" />
         </section>

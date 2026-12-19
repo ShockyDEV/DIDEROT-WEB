@@ -55,7 +55,7 @@ const siglo = (n) => (n < 0 ? `${-n} a. C.` : n)
         <p class="entrada">De leer la primera nota a analizar una modulación. Lecciones con partituras que suenan, ejercicios que se generan y se corrigen solos, piezas para analizar e historia de la música.</p>
         <div class="portada__botones">
           <RouterLink v-if="continuar" class="boton" :to="`/leccion/${continuar.id}`"><span>Seguir: {{ continuar.titulo }}</span><Icono n="flecha" /></RouterLink>
-          <RouterLink v-else class="boton" to="/diagnostico"><span>Averigua tu nivel</span><Icono n="flecha" /></RouterLink>
+          <RouterLink v-else class="boton" :to="`/leccion/${LECCIONES[0].id}`"><span>Empezar desde cero</span><Icono n="flecha" /></RouterLink>
           <RouterLink class="boton claro" to="/itinerario">Ver el itinerario</RouterLink>
         </div>
       </div>
