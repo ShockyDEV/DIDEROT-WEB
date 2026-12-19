@@ -117,8 +117,8 @@ sh deploy/desplegar-desde-local.sh --migrate   # si cambió prisma/schema.prisma
                                                # o los datos de la semilla
 ```
 
-El script compila la imagen (con la web del Proyecto ALFA, que tiene su propia
-etapa en el `Dockerfile`), hace la copia de seguridad y el `git pull` en la
+El script compila la imagen (con la web del Proyecto ALFA y el Aula de música,
+cada una en su propia etapa del `Dockerfile`), hace la copia de seguridad y el `git pull` en la
 VM, envía la imagen (`docker save | ssh … docker load`) y arranca la web
 nueva. La imagen anterior queda como `diderot-web:anterior` para volver atrás
 (ver la cabecera del script).

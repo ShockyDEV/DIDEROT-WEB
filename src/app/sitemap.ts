@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPublishedNews } from "@/lib/news-service";
 import { getHiddenPaths } from "@/lib/page-visibility";
+import { AULA_MUSICA } from "@/lib/apps";
 import { SITE_URL as BASE } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -12,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/publicaciones`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE}/transferencia`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/formacion`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/recursos`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE}/eventos`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE}/noticias`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE}/contacto`, changeFrequency: "yearly", priority: 0.5 },
@@ -40,5 +42,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: (r.priority ?? 0.5) * 0.8,
   }));
 
-  return [...staticRoutes, ...enRoutes, ...newsRoutes];
+  // El Aula de música solo existe en español.
+  const aula: MetadataRoute.Sitemap = hiddenPaths.includes("/recursos")
+    ? []
+    : [{ url: `${BASE}${AULA_MUSICA}`, changeFrequency: "monthly", priority: 0.8 }];
+
+  return [...staticRoutes, ...aula, ...enRoutes, ...newsRoutes];
 }

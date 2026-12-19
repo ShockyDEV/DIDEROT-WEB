@@ -14,6 +14,7 @@ import {
   getListBlock,
 } from "@/lib/content-blocks-service";
 import { prisma } from "@/lib/prisma";
+import { isAppPath } from "@/lib/apps";
 import { cn } from "@/lib/cn";
 import { columnasSinHuecos } from "@/lib/grid";
 import { withLocale } from "@/lib/locale";
@@ -105,8 +106,8 @@ export default async function TransferenciaPage() {
   const linkFor = (value: unknown): string | null => {
     const url = safeHref(value);
     if (!url) return null;
-    // La web del Proyecto ALFA no tiene versión en inglés: sin prefijo.
-    if (url.startsWith("/proyecto-alfa")) return url;
+    // Las webs que viven dentro de esta no tienen versión en inglés: sin prefijo.
+    if (isAppPath(url)) return url;
     return url.startsWith("/") ? href(url) : url;
   };
 

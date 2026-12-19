@@ -24,4 +24,8 @@ docker-compose*.yml
 # Proyecto ALFA: la imagen lo compila en su propia etapa (ver Dockerfile)
 /proyecto-alfa/node_modules
 /public/proyecto-alfa
+# Aula de música: ídem
+/aula-musica/node_modules
+/aula-musica/dist
+/public/recursos/aula-de-musica
 tsconfig.tsbuildinfo

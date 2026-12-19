@@ -18,6 +18,10 @@
     "alfa:dev": "npm --prefix proyecto-alfa run dev",
     "alfa:test": "npm --prefix proyecto-alfa test",
     "alfa:build": "npm --prefix proyecto-alfa run build",
+    "aula:install": "npm --prefix aula-musica ci",
+    "aula:dev": "npm --prefix aula-musica run dev",
+    "aula:test": "npm --prefix aula-musica test",
+    "aula:build": "npm --prefix aula-musica run build",
     "postinstall": "prisma generate"
   },
   "prisma": {

@@ -62,6 +62,9 @@ prisma/migrations/dev.db*
 # Web del Proyecto ALFA ya compilada (sale de proyecto-alfa/: npm run alfa:build)
 /public/proyecto-alfa/
 
+# Aula de música ya compilada (sale de aula-musica/: npm run aula:build)
+/public/recursos/aula-de-musica/
+
 # Logs
 logs
 *.log

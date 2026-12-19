@@ -14,6 +14,12 @@
       "port": 8090
     },
     {
+      "name": "aula-musica",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "aula-musica", "run", "dev"],
+      "port": 8091
+    },
+    {
       "name": "iuce-referencia",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "C:/Users/USUARIO/Desktop/IUCE/iuce-web", "run", "dev", "--", "-p", "3100"],

@@ -100,7 +100,8 @@ export default function middleware(request: NextRequest, event: NextFetchEvent) 
 export const config = {
   matcher: [
     // Todo salvo los estáticos (no llevan idioma ni necesitan sesión); entre
-    // ellos, los archivos de la web del Proyecto ALFA (public/proyecto-alfa).
-    "/((?!_next/static|_next/image|images/|uploads/|proyecto-alfa/|favicon.ico|icon.png|apple-icon.png|opengraph-image.png).*)",
+    // ellos, los archivos de las webs que viven dentro de esta: el Proyecto
+    // ALFA (public/proyecto-alfa) y el Aula de música (public/recursos).
+    "/((?!_next/static|_next/image|images/|uploads/|proyecto-alfa/|recursos/aula-de-musica/|favicon.ico|icon.png|apple-icon.png|opengraph-image.png).*)",
   ],
 };

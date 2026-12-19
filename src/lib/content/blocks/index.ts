@@ -10,6 +10,7 @@ import { content as investigacion } from "./investigacion";
 import { content as publicaciones } from "./publicaciones";
 import { content as transferencia } from "./transferencia";
 import { content as formacion } from "./formacion";
+import { content as recursos } from "./recursos";
 import { content as eventos } from "./eventos";
 import { content as noticias } from "./noticias";
 import { content as contacto } from "./contacto";
@@ -22,6 +23,7 @@ export const PAGE_MODULES: PageContentModule[] = [
   publicaciones,
   transferencia,
   formacion,
+  recursos,
   eventos,
   noticias,
   contacto,

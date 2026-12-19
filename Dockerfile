@@ -4,6 +4,7 @@
 #
 #   deps     → dependencias (npm ci) con el cliente Prisma generado
 #   alfa     → web del Proyecto ALFA (Vue), compilada a public/proyecto-alfa
+#   aula     → Aula de música (Vue), compilada a public/recursos/aula-de-musica
 #   builder  → compila la app; también sirve para tareas puntuales (esquema
 #              de BD y semilla) mediante el servicio «migrate» del compose
 #   runner   → imagen final mínima: solo server.js + estáticos, usuario sin
@@ -13,7 +14,8 @@
 # funcionan sin sorpresas.
 
 ARG NODE_VERSION=20
-# La web del Proyecto ALFA pide Node 22 (lo exigen sus herramientas de test).
+# Las webs en Vue (Proyecto ALFA y Aula de música) piden Node 22: lo exigen sus
+# herramientas de test.
 ARG ALFA_NODE_VERSION=22
 
 FROM node:${NODE_VERSION}-bookworm-slim AS base
@@ -40,11 +42,22 @@ RUN npm ci --no-audit --no-fund
 COPY proyecto-alfa/ ./
 RUN npm test && npm run build
 
+# ── Aula de música ──────────────────────────────────────────────────────────
+# Igual que la anterior. Sus tests revisan también el contenido: ejemplos sin
+# faltas de conducción de voces, cifrados que coinciden con lo que suena…
+FROM node:${ALFA_NODE_VERSION}-bookworm-slim AS aula
+WORKDIR /app/aula-musica
+COPY aula-musica/package.json aula-musica/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY aula-musica/ ./
+RUN npm test && npm run build
+
 # ── Compilación (y herramientas de BD) ──────────────────────────────────────
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 COPY --from=alfa /app/public/proyecto-alfa ./public/proyecto-alfa
+COPY --from=aula /app/public/recursos/aula-de-musica ./public/recursos/aula-de-musica
 RUN npx prisma generate && npm run build
 
 # ── Imagen final ────────────────────────────────────────────────────────────

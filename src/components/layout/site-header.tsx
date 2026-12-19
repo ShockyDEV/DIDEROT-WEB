@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ExternalLink, Menu, X } from "lucide-react";
+import { PROYECTO_ALFA } from "@/lib/apps";
 import { cn } from "@/lib/cn";
 import {
   pathLocale,
@@ -81,8 +82,15 @@ const DESKTOP_HIDDEN = new Set(["/"]);
 const ALFA = {
   label: "Proyecto ALFA",
   labelEn: "ALFA Project",
-  href: "/proyecto-alfa",
+  href: PROYECTO_ALFA,
 };
+
+/**
+ * Página de Recursos. En el menú de escritorio no cabe otra entrada a ninguna
+ * anchura, así que va en el desplegable de Investigación (que se marca como
+ * activo también en ella); en móvil tiene su propia línea.
+ */
+const RECURSOS = { label: "Recursos", labelEn: "Resources", href: "/recursos" };
 
 function isActive(basePath: string, href: string) {
   if (href === "/") return basePath === "/";
@@ -171,6 +179,9 @@ export function SiteHeader({
   const nav = NAV.filter((item) => !hiddenPaths.includes(item.href));
   const localizedHref = (href: string) => withLocale(href, locale);
   const alfaLabel = pick(locale, ALFA.label, ALFA.labelEn);
+  const recursosLabel = pick(locale, RECURSOS.label, RECURSOS.labelEn);
+  const mostrarRecursos = !hiddenPaths.includes(RECURSOS.href);
+  const enRecursos = isActive(basePath, RECURSOS.href);
 
   // Cierra el menú móvil al navegar a otra página.
   useEffect(() => {
@@ -250,7 +261,7 @@ export function SiteHeader({
                     key={item.href}
                     label={label}
                     href={localizedHref(item.href)}
-                    active={active}
+                    active={active || (item.href === "/investigacion" && enRecursos)}
                     toggleLabel={pick(
                       locale,
                       `Apartados de ${label}`,
@@ -272,9 +283,17 @@ export function SiteHeader({
                             `${localizedHref(item.href)}#${s.hash}`,
                           external: Boolean(s.externalHref),
                         })),
-                      // El Proyecto ALFA, aquí mientras no cabe en el menú.
+                      // Recursos y, mientras no cabe en el menú, el Proyecto ALFA.
                       ...(item.href === "/investigacion"
                         ? [
+                            ...(mostrarRecursos
+                              ? [
+                                  {
+                                    label: recursosLabel,
+                                    href: localizedHref(RECURSOS.href),
+                                  },
+                                ]
+                              : []),
                             {
                               label: alfaLabel,
                               href: ALFA.href,
@@ -434,6 +453,20 @@ export function SiteHeader({
                   </div>
                 );
               })}
+              {mostrarRecursos ? (
+                <Link
+                  href={localizedHref(RECURSOS.href)}
+                  aria-current={enRecursos ? "page" : undefined}
+                  className={cn(
+                    "block border-l-2 py-3 pl-3 text-sm font-medium transition-colors",
+                    enRecursos
+                      ? "border-diderot-amber text-ink"
+                      : "border-transparent text-gray-600 hover:text-gray-900",
+                  )}
+                >
+                  {recursosLabel}
+                </Link>
+              ) : null}
               <a
                 href={ALFA.href}
                 className="block border-l-2 border-transparent py-3 pl-3 text-sm font-semibold text-diderot-amber transition-colors hover:text-ink"

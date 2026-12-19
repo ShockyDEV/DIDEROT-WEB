@@ -15,6 +15,7 @@ import {
   getBlockText,
   getListBlock,
 } from "@/lib/content-blocks-service";
+import { AULA_MUSICA } from "@/lib/apps";
 import { cn } from "@/lib/cn";
 import { withLocale } from "@/lib/locale";
 import { getLocale } from "@/lib/locale-server";
@@ -52,6 +53,12 @@ const T = {
     destacadas: "Publicaciones destacadas",
     verPublicaciones: "Todas las publicaciones",
     accesos: "Secciones de la web",
+    recursosEyebrow: "Recurso en abierto",
+    recursosTitulo: "Aula de música",
+    recursosTexto:
+      "Lecciones con partituras que suenan, ejercicios que se corrigen al momento, piezas para analizar e historia de la música. De la primera nota a la armonía cromática, sin registro.",
+    recursosAbrir: "Entrar en el Aula",
+    recursosMas: "Qué es y cómo usarla en clase",
     afiliacion: "Afiliación institucional",
     usal: "Universidad de Salamanca",
     iuce: "Instituto Universitario de Ciencias de la Educación (IUCE)",
@@ -74,6 +81,12 @@ const T = {
     destacadas: "Featured publications",
     verPublicaciones: "All publications",
     accesos: "Sections of the website",
+    recursosEyebrow: "Open resource, in Spanish",
+    recursosTitulo: "Aula de música",
+    recursosTexto:
+      "Lessons with scores that play, exercises marked on the spot, pieces to analyse and history of music. From your first note to chromatic harmony, with no sign-up.",
+    recursosAbrir: "Enter the Aula",
+    recursosMas: "What it is and how to use it in class",
     afiliacion: "Institutional affiliation",
     usal: "University of Salamanca",
     iuce: "University Institute of Education Sciences (IUCE)",
@@ -147,6 +160,7 @@ export default async function HomePage() {
     eventos,
     hiddenPaths,
     mostrarAccesos,
+    franjaRecursos,
   ] = await Promise.all([
     getBlockText("inicio", "hero-eyebrow"),
     getBlockText("inicio", "hero-titulo"),
@@ -171,6 +185,7 @@ export default async function HomePage() {
     // Accesos rápidos: ocultos por defecto (repetían el menú); se pueden
     // volver a mostrar desde el panel → Visualización.
     isSectionVisible("inicio-accesos"),
+    isSectionVisible("inicio-recursos"),
   ]);
 
   // Una página (o sección con ancla) oculta desde el panel → Visualización
@@ -206,6 +221,7 @@ export default async function HomePage() {
 
   const mostrarNoticias = latestNews.length > 0 && !oculto("/noticias");
   const mostrarDestacadas = destacadas.length > 0 && !oculto("/publicaciones");
+  const mostrarRecursos = franjaRecursos && !oculto("/recursos");
 
   return (
     <>
@@ -375,6 +391,50 @@ export default async function HomePage() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Aula de música: el recurso principal del grupo */}
+      {mostrarRecursos ? (
+        <section id="recursos" className="scroll-mt-20 bg-diderot-indigo text-white">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+            <Reveal>
+              <p className="mb-3 inline-flex items-center gap-2 font-serif text-lg italic text-diderot-gold">
+                <Gota />
+                {t.recursosEyebrow}
+              </p>
+              <h2 className="mb-4 text-3xl font-semibold tracking-tight sm:text-[36px]">
+                {t.recursosTitulo}
+              </h2>
+              <p className="max-w-[52ch] text-[17px] leading-relaxed text-white/85">{t.recursosTexto}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href={AULA_MUSICA}
+                  className="btn-gota inline-flex h-12 items-center gap-2 bg-white px-6 text-base font-medium text-[#29235c] transition-colors hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-diderot-gold focus-visible:ring-offset-2 focus-visible:ring-offset-diderot-indigo"
+                >
+                  {t.recursosAbrir}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <Link
+                  href={href("/recursos")}
+                  className="text-[15px] font-medium text-white underline decoration-white/50 underline-offset-4 transition-colors hover:decoration-white"
+                >
+                  {t.recursosMas}
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal delay={120}>
+              {/* Decorativa: el texto de al lado ya dice lo que es. */}
+              <Image
+                src="/images/recursos/aula-de-musica.webp"
+                alt=""
+                width={1400}
+                height={875}
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="h-auto w-full rounded bg-white"
+              />
+            </Reveal>
           </div>
         </section>
       ) : null}

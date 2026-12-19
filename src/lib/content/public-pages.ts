@@ -62,6 +62,13 @@ export const PUBLIC_SECTIONS: PublicSectionDef[] = [
     defaultHidden: true,
   },
   {
+    slug: "inicio-recursos",
+    label: "Inicio (franja del Aula de música)",
+    path: "/#recursos",
+    hint: "Presenta el recurso principal del grupo y enlaza con Recursos",
+    defaultHidden: false,
+  },
+  {
     slug: "grupo-objetivos",
     label: "El grupo (Objetivos)",
     path: "/grupo#objetivos",
@@ -156,6 +163,12 @@ export const PUBLIC_PAGES: PublicPageDef[] = [
     label: "Formación",
     path: "/formacion",
     hint: "Doctorado, seminarios, estancias y formación del profesorado",
+  },
+  {
+    slug: "recursos",
+    label: "Recursos",
+    path: "/recursos",
+    hint: "Aula de música y otros materiales del grupo",
   },
   {
     slug: "eventos",

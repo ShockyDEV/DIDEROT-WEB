@@ -78,6 +78,13 @@ const nextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
+      // Aula de música: lo mismo.
+      {
+        source: "/recursos/aula-de-musica/assets/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
     ];
   },
   async rewrites() {
@@ -88,6 +95,12 @@ const nextConfig = {
       // direcciones internas van tras la almohadilla (/proyecto-alfa#/mapa),
       // así que basta con esta.
       { source: "/proyecto-alfa", destination: "/proyecto-alfa/index.html" },
+      // Aula de música: otra web estática en Vue (carpeta aula-musica/), que
+      // se compila a public/recursos/aula-de-musica. La presenta /recursos.
+      {
+        source: "/recursos/aula-de-musica",
+        destination: "/recursos/aula-de-musica/index.html",
+      },
     ];
   },
   async redirects() {
