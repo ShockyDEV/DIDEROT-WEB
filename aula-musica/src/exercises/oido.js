@@ -45,7 +45,7 @@ export const intervalosOido = {
     return {
       tipo: 'opciones',
       enunciado: nivel === 'descendentes' ? 'Escucha las dos notas: la segunda es más grave. ¿Qué intervalo forman?' : 'Escucha las dos notas. ¿Qué intervalo forman?',
-      escucha: { eventos: [{ t: 0, notas: [a], dur: 0.8 }, { t: 0.85, notas: [b], dur: 0.9 }, { t: 2.1, notas: [a, b], dur: 1.6 }] },
+      escucha: { eventos: [{ t: 0, notas: [a], dur: 0.55 }, { t: 0.6, notas: [b], dur: 0.6 }, { t: 1.35, notas: [a, b], dur: 1.3 }] },
       opciones: textos(lista.map((c) => capital(nombreIntervalo(c)))),
       correcta: buena,
       explicacion: `Era una <strong>${nombreIntervalo(cod)}</strong> (${intervalo(cod).semis} semitonos).${nivel === 'descendentes' ? '' : ` Para recordarla hacia arriba: ${PISTA[cod]}.`}`,
@@ -97,7 +97,7 @@ export const progresionesOido = {
       return {
         tipo: 'opciones',
         enunciado: 'Escucha los cuatro acordes. ¿Qué progresión es?',
-        escucha: { eventos: sonidoRealizacion(r.voces, 1.15) },
+        escucha: { eventos: sonidoRealizacion(r.voces) },
         opciones: opciones.map((x) => ({ id: x, texto: bonito(x) })),
         correcta: p,
         explicacion: `Era <strong>${bonito(p)}</strong>, en ${nombreTono(t)}. ${COMENTARIO[p] ?? ''}`,

@@ -6,7 +6,7 @@ export default {
   nivel: 3,
   tono: 'Am',
   compas: '4/4',
-  tempo: 60,
+  tempo: 112,
   intro: '<p>Todo el repertorio de Armonía II en ocho compases. Fíjate en las notas alteradas: el Si♭ delata la napolitana; el Re♯ junto a un Fa en el bajo, una sexta aumentada.</p>',
   distractores: ['Fr+6', 'iiø65', 'V65'],
   cadencias: ['SC', 'CA', 'CAP', 'CP', 'CR'],

@@ -6,7 +6,7 @@ export default {
   nivel: 3,
   tono: 'C',
   compas: '4/4',
-  tempo: 66,
+  tempo: 126,
   intro: '<p>Seguimos en Do mayor de principio a fin, pero aparecen notas alteradas. Cada una es la pista de una dominante secundaria: pregúntate de qué nota es sensible y tendrás el destino.</p>',
   distractores: ['V7', 'V65/ii', 'ii'],
   cadencias: ['SC', 'CAP', 'CP', 'CR'],

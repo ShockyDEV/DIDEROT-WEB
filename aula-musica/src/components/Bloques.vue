@@ -13,6 +13,7 @@ import { acorde, textoCifrado } from '@/music/chords.js'
 import { escala as hacerEscala, tono as leerTono } from '@/music/keys.js'
 import { notas as leerNotas, nota as leerNota } from '@/music/pitch.js'
 import { lineaAbc } from '@/music/abc.js'
+import { tempoSuelto } from '@/music/tempos.js'
 import { apilar, abcAcordes, porEncima } from '@/exercises/ayudas.js'
 import { generador } from '@/exercises/index.js'
 import { prosa } from '@/music/prosa.js'
@@ -52,7 +53,7 @@ function abcDe(b) {
       elementos.push({ n, d: b.d?.[i] ?? b.dur ?? 1, bajo: b.etiquetas?.[i] ? 't:' + b.etiquetas[i] : null })
       i++
     }
-    return lineaAbc({ t: b.tono ?? 'C', clave: b.clave ?? 'sol', sinCompas: !b.compas, compas: b.compas ?? '4/4', armaduraVisible: !!b.armadura, elementos })
+    return lineaAbc({ tempo: b.compas ? 80 : tempoSuelto(b.dur ?? 1), t: b.tono ?? 'C', clave: b.clave ?? 'sol', sinCompas: !b.compas, compas: b.compas ?? '4/4', armaduraVisible: !!b.armadura, elementos })
   }
   return b.abc
 }

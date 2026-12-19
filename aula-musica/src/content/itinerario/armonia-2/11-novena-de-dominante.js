@@ -50,7 +50,7 @@ export default {
 
     { t: 'h3', h: 'Las inversiones' },
     { t: 'p', h: 'Son poco frecuentes. Se usan la primera, con la sensible en el bajo, y la tercera, con la séptima. La fundamental pasa a una voz interior y sigue siempre por debajo de la novena, a una novena de distancia. Al resolver, esa fundamental se queda quieta, porque también pertenece a la tónica. La cuarta inversión no se emplea, ya que pondría la novena por debajo de la fundamental.' },
-    { t: 'partitura', abc: 'X:1\nM:4/4\nL:1/8\n% tempo=60\n%%score {1 | 2}\nV:1 clef=treble\nV:2 clef=bass\nK:C\n[V:1] [FA]4 [EG]4 | [B,A]4 [CG]4 |]\n[V:2] "_~t:1.ª inversión"[B,,G,]4 "_~I"[C,G,]4 | "_~t:3.ª inversión"[F,,G,]4 "_~I6"[E,,G,]4 |]', pie: 'La novena de dominante de Do mayor en primera y en tercera inversión. El tenor sostiene Sol en todos los acordes.' },
+    { t: 'partitura', abc: 'X:1\nM:4/4\nL:1/8\n% tempo=126\n%%score {1 | 2}\nV:1 clef=treble\nV:2 clef=bass\nK:C\n[V:1] [FA]4 [EG]4 | [B,A]4 [CG]4 |]\n[V:2] "_~t:1.ª inversión"[B,,G,]4 "_~I"[C,G,]4 | "_~t:3.ª inversión"[F,,G,]4 "_~I6"[E,,G,]4 |]', pie: 'La novena de dominante de Do mayor en primera y en tercera inversión. El tenor sostiene Sol en todos los acordes.' },
 
     { t: 'h2', h: 'Efecto y cadencia' },
     { t: 'p', h: 'Con la novena en el soprano, la tónica llega con la quinta arriba, así que la cadencia es imperfecta: más abierta, más lírica. Para un cierre rotundo conviene resolver antes la novena y terminar con {V7}. Al armonizar una melodía, el lugar ideal es un 6.º grado que baja al 5.º cuando el momento pide dominante.' },

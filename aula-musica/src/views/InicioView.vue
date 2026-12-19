@@ -26,7 +26,7 @@ const version = ref(VERSIONES[0])
 const abc = computed(() => {
   const s = version.value.prog.split(' ')
   const r = realizar('C', s, { soprano: notas('C5 C5 B4 C5') })
-  return satbAbc({ t: 'C', voces: r.voces, marcas: s, tempo: 66 })
+  return satbAbc({ t: 'C', voces: r.voces, marcas: s })
 })
 const partitura = ref(null)
 function elegir(v) {

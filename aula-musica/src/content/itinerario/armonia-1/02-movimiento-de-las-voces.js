@@ -16,7 +16,7 @@ export default {
     { t: 'partitura', abc: `X:1
 M:4/4
 L:1/4
-% tempo=72
+% tempo=126
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass
@@ -32,7 +32,7 @@ K:C
     { t: 'partitura', ancho: 460, abc: `X:1
 M:4/4
 L:1/4
-% tempo=60
+% tempo=126
 %%score {(S A) | (T B)}
 V:S clef=treble stem=up
 V:A clef=treble stem=down
@@ -64,7 +64,7 @@ K:C
     { t: 'partitura', abc: `X:1
 M:4/4
 L:1/4
-% tempo=66
+% tempo=126
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass
@@ -83,7 +83,7 @@ K:C
     { t: 'partitura', abc: `X:1
 M:4/4
 L:1/4
-% tempo=72
+% tempo=126
 K:C clef=treble
 "^~t:4.ª aumentada: no"F2 B2 | "^~t:5.ª disminuida: sí"F2 B,2 | C4 | "^~t:7.ª: no"C2 B2 | "^~t:8.ª: sí"C2 c2 |]`, pie: 'De Fa a Si hacia arriba hay una cuarta aumentada. Hacia abajo, el mismo par de notas forma una quinta disminuida, y al volver a Do la voz queda en su sitio.' },
     { t: 'nota', tipo: 'resumen', h: '<p>Dos voces pueden moverse por movimiento directo, contrario u oblicuo; los dos últimos las hacen más independientes. Se evitan las quintas y octavas paralelas entre todas las voces, y las directas entre bajo y soprano cuando este salta. Cada voz prefiere los grados conjuntos y no hace saltos aumentados ni de séptima.</p>' },

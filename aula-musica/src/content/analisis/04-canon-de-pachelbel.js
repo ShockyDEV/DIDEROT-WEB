@@ -6,14 +6,14 @@ export default {
   nivel: 2,
   tono: 'D',
   compas: '4/4',
-  tempo: 60,
+  tempo: 112,
   intro: '<p>Ocho acordes que se repiten de principio a fin. Cifra cada uno y fíjate en el dibujo del bajo: baja una cuarta, sube un grado, baja una cuarta, sube un grado… Es una secuencia.</p>',
   distractores: ['ii', 'V7'],
   cadencias: ['SC', 'CAP', 'CP', 'CR'],
   abc: `X:1
 M:4/4
 L:1/4
-% tempo=60
+% tempo=112
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass

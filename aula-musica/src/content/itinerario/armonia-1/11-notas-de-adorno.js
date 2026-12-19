@@ -41,7 +41,7 @@ K:C
     { t: 'partitura', abc: `X:1
 M:4/4
 L:1/4
-% tempo=72
+% tempo=112
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass
@@ -53,7 +53,7 @@ K:C
     { t: 'partitura', abc: `X:1
 M:4/4
 L:1/4
-% tempo=72
+% tempo=112
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass
@@ -68,7 +68,7 @@ K:C
     { t: 'partitura', ancho: 620, abc: `X:1
 M:4/4
 L:1/4
-% tempo=80
+% tempo=112
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass
@@ -99,7 +99,7 @@ K:C
     { t: 'partitura', abc: `X:1
 M:4/4
 L:1/4
-% tempo=80
+% tempo=180
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass

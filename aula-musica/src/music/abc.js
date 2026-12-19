@@ -5,6 +5,7 @@
 // por una etiqueta compuesta o por un hueco para rellenar.
 
 import { tono, codigoTono, armadura, alteracionesArmadura } from './keys.js'
+import { TEMPO_VOCES } from './tempos.js'
 
 const LETRA = ['C', 'D', 'E', 'F', 'G', 'A', 'B']
 
@@ -65,7 +66,7 @@ const pulsosDe = (compas) => {
  * abajo). `voces` es una lista de disposiciones [B, T, A, S]; `duraciones`,
  * en negras (por defecto, blancas); `marcas`, el texto bajo cada acorde.
  */
-export function satbAbc({ t, compas = '4/4', voces, duraciones = null, marcas = null, tempo = 72, anacrusa = 0, barraFinal = true, debajo = null, encima = null }) {
+export function satbAbc({ t, compas = '4/4', voces, duraciones = null, marcas = null, tempo = TEMPO_VOCES, anacrusa = 0, barraFinal = true, debajo = null, encima = null }) {
   t = tono(t)
   const dur = duraciones ?? voces.map(() => 2)
   const porCompas = pulsosDe(compas)

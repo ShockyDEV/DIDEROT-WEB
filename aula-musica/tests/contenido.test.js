@@ -10,6 +10,7 @@ import { construirProgresion } from '../src/music/progresion.js'
 import { notas } from '../src/music/pitch.js'
 import { tono } from '../src/music/keys.js'
 import { compasesMalMedidos } from '../src/music/compases.js'
+import { TEMPO_VOCES, PASO_ACORDE, tempoSuelto } from '../src/music/tempos.js'
 
 const TIPOS = ['p', 'h2', 'h3', 'lista', 'nota', 'tabla', 'definiciones', 'ejemplo', 'acordes', 'escala', 'notas', 'partitura', 'teclado', 'pregunta', 'practica', 'cita']
 const NOTAS = ['clave', 'ojo', 'historia', 'truco', 'ejemplo', 'resumen']
@@ -21,6 +22,29 @@ const textos = (x) => (typeof x === 'string' ? x : x && typeof x === 'object' ? 
 function cifradosEnTexto(s) {
   return [...(s ?? '').matchAll(/\{([^{}\s]+)\}/g)].map((m) => m[1])
 }
+
+/** Segundos (mediana) entre un ataque y el siguiente de una partitura. */
+function separacion(abc) {
+  const seq = abcjs.parseOnly(abc)[0].setUpAudio()
+  const ini = [...new Set(seq.tracks.flat().filter((e) => e.cmd === 'note').map((e) => Number(e.start.toFixed(4))))].sort((a, b) => a - b)
+  const bpm = Number(/^%\s*tempo=(\d+)/m.exec(abc)?.[1] ?? 80)
+  const d = ini.slice(1).map((x, i) => ((x - ini[i]) * 240) / bpm).sort((a, b) => a - b)
+  return d[Math.floor(d.length / 2)] ?? 0
+}
+
+describe('velocidad de los ejemplos', () => {
+  it('los acordes van a un segundo, más o menos', () => {
+    expect((2 * 60) / TEMPO_VOCES).toBeLessThan(1.1)
+    expect(PASO_ACORDE).toBeLessThan(1)
+    for (const d of [2, 4]) expect((d * 60) / tempoSuelto(d)).toBeLessThan(1.1)
+  })
+  // En Lenguaje musical hay partituras de ritmo y de tempo: allí la velocidad
+  // es parte de la explicación.
+  it('las partituras de armonía y de forma no se hacen pesadas', () => {
+    const lentas = LECCIONES.filter((l) => l.curso !== 'lenguaje').flatMap((l) => l.bloques.filter((b) => b.t === 'partitura' && separacion(b.abc) > 1.35).map((b) => `${l.id}: ${(b.pie ?? '').slice(0, 50)}`))
+    expect(lentas).toEqual([])
+  })
+})
 
 describe('itinerario', () => {
   it('cada curso tiene lecciones y los identificadores no se repiten', () => {

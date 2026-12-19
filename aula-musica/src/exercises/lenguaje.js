@@ -311,7 +311,7 @@ export const triadas = {
     if (nivel === 'oido') {
       return {
         tipo: 'opciones', enunciado: 'Escucha el acorde. ¿De qué especie es?',
-        escucha: { eventos: [{ t: 0, notas: notas.map(midi), dur: 1.5 }, ...notas.map((n, i) => ({ t: 1.8 + i * 0.45, notas: [midi(n)], dur: 0.5 })), { t: 3.3, notas: notas.map(midi), dur: 1.6 }] },
+        escucha: { eventos: [{ t: 0, notas: notas.map(midi), dur: 1 }, ...notas.map((n, i) => ({ t: 1.1 + i * 0.28, notas: [midi(n)], dur: 0.35 })), { t: 2.05, notas: notas.map(midi), dur: 1.5 }] },
         opciones: op(TRIADAS.map((x) => x.id)), correcta: tipo.id,
         explicacion: `Era ${notas.map((n) => nombre(n)).join(', ')}: tríada <strong>${tipo.id.toLowerCase()}</strong> (${tipo.pista}).`,
         huella: 'o' + tipo.id + midi(notas[0]),

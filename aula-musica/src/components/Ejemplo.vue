@@ -7,6 +7,7 @@ import Partitura from './Partitura.vue'
 import { realizar } from '@/music/satb.js'
 import { satbAbc } from '@/music/abc.js'
 import { notas as leerNotas } from '@/music/pitch.js'
+import { TEMPO_VOCES } from '@/music/tempos.js'
 import { construirProgresion } from '@/music/progresion.js'
 import { alAcercarse } from '@/aparecer.js'
 
@@ -18,7 +19,7 @@ const props = defineProps({
   inicio: { type: String, default: null },
   final: { type: String, default: null },
   soprano: { type: String, default: null },
-  tempo: { type: Number, default: 66 },
+  tempo: { type: Number, default: TEMPO_VOCES },
   sinCifrado: { type: Boolean, default: false },
   timbre: { type: String, default: 'piano' },
 })

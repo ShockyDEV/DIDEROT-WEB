@@ -89,6 +89,8 @@ node scripts/ver.mjs Am "i viio65 | i6 iiø65 | V7 i"
 
 Imprime las cuatro voces y dice «Sin faltas.» o qué falta no se ha podido evitar. Si hay faltas, cambia la progresión (otra inversión, otro acorde intermedio) hasta que salga limpia. Los ejemplos se realizan solos: no describas en el texto qué nota exacta lleva cada voz, salvo que lo hayas comprobado con ese comando.
 
+Los ejemplos de acordes suenan a un segundo por acorde, más o menos (`src/music/tempos.js`): no hace falta indicar el tempo.
+
 ### El bloque `partitura` (ABC)
 
 Para melodías, ritmos y ejemplos que no son acordes a cuatro voces. Usa siempre esta cabecera:
@@ -102,7 +104,7 @@ K:C
 ```
 
 - Notas: `C D E F G A B` (octava central), `c d e` (la de arriba), `C, D,` (la de abajo). Alteraciones delante: `^F` sostenido, `_B` bemol, `=F` becuadro. Duraciones tras la nota: con `L:1/8`, `C2` es una negra, `C4` una blanca, `C` una corchea, `C/2` una semicorchea. Silencios con `z`. Acordes entre corchetes: `[CEG]4`.
-- No pongas `T:` ni `Q:` (el tempo va en el comentario `% tempo=`).
+- No pongas `T:` ni `Q:` (el tempo va en el comentario `% tempo=`). Si la partitura es de acordes en blancas, usa `% tempo=126`: más lento se hace pesado, y quien lo necesite tiene el botón «Despacio».
 - **Marcas** bajo o sobre una nota: se escriben como anotaciones que empiezan por `~`.
   - `"_~V7"` un cifrado bajo la nota.
   - `"_~c:SC"` una cadencia. Claves: `CAP` auténtica perfecta, `CAI` auténtica imperfecta, `SC` semicadencia, `CP` plagal, `CR` rota.

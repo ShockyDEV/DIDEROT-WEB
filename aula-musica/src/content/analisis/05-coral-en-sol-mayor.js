@@ -6,7 +6,7 @@ export default {
   nivel: 2,
   tono: 'G',
   compas: '4/4',
-  tempo: 66,
+  tempo: 126,
   intro: '<p>Cuatro voces que se mueven juntas, como en un himno. Para cifrar un coral mira primero el bajo, reúne las notas de las cuatro voces, ordénalas por terceras y decide qué inversión es.</p>',
   distractores: ['V7', 'IV6', 'I64'],
   cadencias: ['SC', 'CAP', 'CP', 'CR'],

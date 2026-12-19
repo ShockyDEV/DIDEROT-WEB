@@ -3,6 +3,7 @@ import { midi, nombre, cercaDe, enRango, diatonica } from '@/music/pitch.js'
 import { tono, nombreTono } from '@/music/keys.js'
 import { deletrear, describir } from '@/music/chords.js'
 import { lineaAbc, satbAbc } from '@/music/abc.js'
+import { PASO_ACORDE, tempoSuelto } from '@/music/tempos.js'
 
 /** La octava más baja de una clase de nota que queda por encima de `previo`. */
 export function porEncima(clase, previo) {
@@ -24,6 +25,8 @@ export const claveDe = (notas) => (Math.min(...notas.map(midi)) < 55 ? 'fa' : 's
 export function abcAcordes(t, grupos, { marcas = null, armadura = true } = {}) {
   const todas = grupos.flat()
   return lineaAbc({
+    // Un acorde solo se deja sonar algo más que una serie de ellos.
+    tempo: grupos.length > 1 ? tempoSuelto(4) : 150,
     t, clave: claveDe(todas), sinCompas: true, armaduraVisible: armadura,
     elementos: grupos.map((g, i) => ({ n: g, d: 4, bajo: marcas?.[i] })),
   })
@@ -48,7 +51,7 @@ export function abcRealizacion(r, marcas, opciones = {}) {
 }
 
 /** Eventos de sonido de una realización: un acorde tras otro. */
-export function sonidoRealizacion(voces, paso = 1.15) {
+export function sonidoRealizacion(voces, paso = PASO_ACORDE) {
   return voces.map((v, i) => ({ t: i * paso, notas: v.map(midi), dur: paso * (i === voces.length - 1 ? 1.9 : 0.97) }))
 }
 

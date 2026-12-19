@@ -154,8 +154,8 @@ export function faltasEnlace(a1, v1, a2, v2) {
           f.push({
             codigo: plural, grave: true, voces: [i, j],
             texto: contrario
-              ? `${VOCES[i]} y ${VOCES[j]} forman dos ${plural} seguidas por movimiento contrario.`
-              : `${VOCES[i]} y ${VOCES[j]} se mueven en ${plural} paralelas.`,
+              ? `El ${VOCES[i]} y el ${VOCES[j]} forman dos ${plural} seguidas por movimiento contrario.`
+              : `El ${VOCES[i]} y el ${VOCES[j]} se mueven en ${plural} paralelas.`,
           })
         }
       }
@@ -164,8 +164,8 @@ export function faltasEnlace(a1, v1, a2, v2) {
   // Quintas y octavas directas entre las voces extremas.
   if (d[0] !== 0 && d[3] !== 0 && Math.sign(d[0]) === Math.sign(d[3]) && Math.abs(d[3]) > 2) {
     const era = esQuinta(v1[0], v1[3]) || esOctava(v1[0], v1[3])
-    if (!era && esQuinta(v2[0], v2[3])) f.push({ codigo: 'directas', grave: true, voces: [0, 3], texto: 'Bajo y soprano llegan a una quinta por movimiento directo y el soprano lo hace por salto (quinta directa).' })
-    if (!era && esOctava(v2[0], v2[3])) f.push({ codigo: 'directas', grave: true, voces: [0, 3], texto: 'Bajo y soprano llegan a una octava por movimiento directo y el soprano lo hace por salto (octava directa).' })
+    if (!era && esQuinta(v2[0], v2[3])) f.push({ codigo: 'directas', grave: true, voces: [0, 3], texto: 'El bajo y el soprano llegan a una quinta por movimiento directo y el soprano lo hace por salto (quinta directa).' })
+    if (!era && esOctava(v2[0], v2[3])) f.push({ codigo: 'directas', grave: true, voces: [0, 3], texto: 'El bajo y el soprano llegan a una octava por movimiento directo y el soprano lo hace por salto (octava directa).' })
   }
   // Solapamientos: una voz pasa por encima de donde estaba su vecina.
   for (let i = 0; i < 3; i++) {

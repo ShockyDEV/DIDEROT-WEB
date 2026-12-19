@@ -5,6 +5,7 @@
 import { realizar } from './satb.js'
 import { construirProgresion } from './progresion.js'
 import { satbAbc } from './abc.js'
+import { TEMPO_VOCES } from './tempos.js'
 
 export const NOMBRE_CADENCIA = { CAP: 'Auténtica perfecta', CAI: 'Auténtica imperfecta', CA: 'Auténtica', SC: 'Semicadencia', CP: 'Plagal', CR: 'Rota' }
 
@@ -18,7 +19,7 @@ export function abcDePieza(p) {
   for (const [k, f] of Object.entries(p.coral.frases ?? {})) encima[k] = 'f:' + f
   const dadas = new Set(p.coral.dados ?? [])
   return satbAbc({
-    t: p.coral.tono, compas: p.coral.compas ?? '4/4', voces: r.voces, duraciones, tempo: p.tempo ?? 66,
+    t: p.coral.tono, compas: p.coral.compas ?? '4/4', voces: r.voces, duraciones, tempo: p.tempo ?? TEMPO_VOCES,
     marcas: marcas.map((m, k) => (dadas.has(k) ? '=' + m : m)), debajo, encima,
   })
 }

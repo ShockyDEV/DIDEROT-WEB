@@ -48,7 +48,7 @@ export const cifrar = {
     let abc
     if (nivel === 'voces') {
       const d = elegir(disposiciones(ac).filter((x) => x.coste <= 4))
-      abc = satbAbc({ t, voces: [d.v], duraciones: [4], tempo: 60 })
+      abc = satbAbc({ t, voces: [d.v], duraciones: [4] })
     } else abc = abcAcordes(t, [apilar(ac, modo === 'M' ? 60 : 57)])
     const distractores = [...new Set(vocabulario)].filter((s) => s !== sym && !mismoAcorde(acorde(s, t), ac))
     return {
@@ -131,7 +131,7 @@ export const cadencias = {
       let r
       try { r = realizar(t, prog, { final }) } catch { continue }
       if (r.faltas.length) continue
-      const eventos = sonidoRealizacion(r.voces, 1.05)
+      const eventos = sonidoRealizacion(r.voces)
       const base = {
         tipo: 'opciones',
         opciones: textos(Object.values(CADENCIAS).map((c) => c.nombre)),
@@ -143,7 +143,7 @@ export const cadencias = {
       return {
         ...base,
         enunciado: `Frase en <em>${nombreTono(t)}</em>. ¿Con qué cadencia termina?`,
-        partitura: { abc: satbAbc({ t, voces: r.voces, marcas: prog, tempo: 66 }), ocultarMarcas: true, anchoMaximo: 560, descripcion: 'Una frase a cuatro voces' },
+        partitura: { abc: satbAbc({ t, voces: r.voces, marcas: prog }), ocultarMarcas: true, anchoMaximo: 560, descripcion: 'Una frase a cuatro voces' },
       }
     }
     throw new Error('No se pudo generar la cadencia')
@@ -231,7 +231,7 @@ export const errores = {
       return {
         tipo: 'opciones',
         enunciado: `Enlace en <em>${nombreTono(t)}</em>. ¿Tiene alguna falta?`,
-        partitura: { abc: satbAbc({ t, voces, marcas: par, tempo: 60 }), anchoMaximo: 380, descripcion: 'Dos acordes a cuatro voces' },
+        partitura: { abc: satbAbc({ t, voces, marcas: par }), anchoMaximo: 380, descripcion: 'Dos acordes a cuatro voces' },
         opciones: textos(tipos.map((k) => FALTAS[k])),
         correcta: FALTAS[falta],
         explicacion: `<strong>${FALTAS[falta]}.</strong> ${detalle}`,
@@ -274,7 +274,7 @@ export const resoluciones = {
         if (malas.length === 2) break
       }
       if (malas.length < 2) continue
-      const abcDe = (v2) => satbAbc({ t, voces: [r.voces[0], v2], tempo: 60 })
+      const abcDe = (v2) => satbAbc({ t, voces: [r.voces[0], v2] })
       const opciones = barajar([{ id: 'buena', abc: abcDe(r.voces[1]) }, { id: 'mala1', abc: abcDe(malas[0].v) }, { id: 'mala2', abc: abcDe(malas[1].v) }])
       return {
         tipo: 'opciones',
@@ -320,7 +320,7 @@ export const septimas = {
     }
     if (nivel === 'oir') {
       const m = midis(notas)
-      return { ...base, enunciado: 'Escucha el acorde de séptima. ¿De qué especie es?', escucha: { eventos: [{ t: 0, notas: m, dur: 1.6 }, ...m.map((x, i) => ({ t: 1.9 + i * 0.42, notas: [x], dur: 0.5 })), { t: 3.8, notas: m, dur: 1.8 }] } }
+      return { ...base, enunciado: 'Escucha el acorde de séptima. ¿De qué especie es?', escucha: { eventos: [{ t: 0, notas: m, dur: 1 }, ...m.map((x, i) => ({ t: 1.1 + i * 0.28, notas: [x], dur: 0.35 })), { t: 2.35, notas: m, dur: 1.5 }] } }
     }
     return { ...base, enunciado: '¿De qué especie es este acorde de séptima?', partitura: { abc: abcAcordes('C', [notas], { armadura: false }), anchoMaximo: 260, descripcion: 'Un acorde de cuatro notas' } }
   },

@@ -17,7 +17,7 @@ export default {
     { t: 'partitura', abc: `X:1
 M:4/4
 L:1/4
-% tempo=80
+% tempo=150
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass
@@ -43,7 +43,7 @@ K:C
     { t: 'partitura', ancho: 460, abc: `X:1
 M:4/4
 L:1/4
-% tempo=66
+% tempo=210
 %%score {(S A) | (T B)}
 V:S clef=treble stem=up
 V:A clef=treble stem=down
@@ -61,7 +61,7 @@ K:C
     { t: 'partitura', ancho: 460, abc: `X:1
 M:4/4
 L:1/4
-% tempo=66
+% tempo=126
 %%score {(S A) | (T B)}
 V:S clef=treble stem=up
 V:A clef=treble stem=down

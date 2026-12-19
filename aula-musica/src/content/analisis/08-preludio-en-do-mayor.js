@@ -6,7 +6,7 @@ export default {
   nivel: 3,
   tono: 'C',
   compas: '4/4',
-  tempo: 72,
+  tempo: 100,
   anchoCompas: 190,
   intro: '<p>No hay melodía ni acompañamiento: solo acordes deshechos en arpegios, uno por compás. Reúne las cinco notas de cada compás, ordénalas por terceras y mira cuál está en el bajo. En el original cada arpegio suena dos veces.</p>',
   distractores: ['I6', 'V7', 'ii65', 'V'],
@@ -14,7 +14,7 @@ export default {
   abc: `X:1
 M:4/4
 L:1/8
-% tempo=72
+% tempo=100
 %%score {1 | 2}
 V:1 clef=treble
 V:2 clef=bass

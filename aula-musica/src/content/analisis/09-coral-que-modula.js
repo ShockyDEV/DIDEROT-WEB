@@ -6,7 +6,7 @@ export default {
   nivel: 3,
   tono: 'C',
   compas: '4/4',
-  tempo: 66,
+  tempo: 126,
   intro: '<p>La pieza sale de Do mayor, confirma Sol mayor y regresa. Los dos acordes pivote ya están señalados con su doble cifrado: cifra el resto leyendo cada tramo en la tonalidad que le corresponde.</p>',
   distractores: ['vi', 'IV', 'V65', 'iii'],
   cadencias: ['SC', 'CAP', 'CA', 'CP', 'CR'],
