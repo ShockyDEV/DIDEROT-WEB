@@ -38,7 +38,12 @@ RUN npm ci --no-audit --no-fund
 FROM node:${ALFA_NODE_VERSION}-bookworm-slim AS alfa
 WORKDIR /app/proyecto-alfa
 COPY proyecto-alfa/package.json proyecto-alfa/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# El compilador (rolldown) trae su binario como dependencia opcional: si falla
+# su descarga, npm no avisa y la capa quedaría en caché incompleta. Por eso se
+# comprueba que carga y, si no, se reintenta.
+RUN for i in 1 2 3; do \
+    npm ci --no-audit --no-fund && node -e "import('rolldown')" && exit 0; \
+  done; exit 1
 COPY proyecto-alfa/ ./
 RUN npm test && npm run build
 
@@ -48,7 +53,9 @@ RUN npm test && npm run build
 FROM node:${ALFA_NODE_VERSION}-bookworm-slim AS aula
 WORKDIR /app/aula-musica
 COPY aula-musica/package.json aula-musica/package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN for i in 1 2 3; do \
+    npm ci --no-audit --no-fund && node -e "import('rolldown')" && exit 0; \
+  done; exit 1
 COPY aula-musica/ ./
 RUN npm test && npm run build
 
