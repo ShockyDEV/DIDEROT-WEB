@@ -1,0 +1,71 @@
+export default {
+  id: 'septimas-diatonicas',
+  titulo: 'Las demás séptimas diatónicas',
+  resumen: 'Cualquier grado de la escala admite una séptima. Cómo se preparan y se resuelven las de subdominante, la de tónica y las demás, y para qué sirve cada una.',
+  minutos: 30,
+  bloques: [
+    { t: 'p', h: 'La séptima no es un privilegio de la dominante. Sobre cada grado de la escala se puede añadir una tercera más a la tríada y obtener un acorde de cuatro notas. Estas <span class="termino">séptimas diatónicas</span> no tienen la urgencia del {V7}, porque casi todas carecen de tritono: su séptima aporta color, y el acorde conserva la función de su tríada.' },
+    { t: 'acordes', tono: 'C', acordes: ['I7', 'ii7', 'iii7', 'IV7', 'V7', 'vi7', 'viiø7'], pie: 'Las siete séptimas de Do mayor, sin una sola alteración.' },
+    { t: 'tabla', cabecera: ['Especie', 'En modo mayor', 'En modo menor'], filas: [
+      ['Mayor (tríada mayor y 7.ª mayor)', '{I7}, {IV7}', '{III7}, {VI7}'],
+      ['Menor (tríada menor y 7.ª menor)', '{ii7}, {iii7}, {vi7}', '{i7}, {iv7}'],
+      ['De dominante (tríada mayor y 7.ª menor)', '{V7}', '{V7}, {VII7}'],
+      ['Semidisminuida', '{viiø7}', '{iiø7}'],
+      ['Disminuida', 'ninguna', '{viio7}'],
+    ] },
+
+    { t: 'h2', h: 'Preparar y resolver' },
+    { t: 'p', h: 'Fuera de la dominante, la séptima se trata con cuidado, como si fuera un retardo. Tiene tres momentos:' },
+    { t: 'lista', ordenada: true, items: [
+      '<strong>Preparación</strong>: la nota ya suena en el acorde anterior, en la misma voz.',
+      '<strong>Disonancia</strong>: la voz la mantiene mientras las demás cambian y la convierten en séptima.',
+      '<strong>Resolución</strong>: baja por grado en el acorde siguiente.',
+    ] },
+    { t: 'p', h: 'También se admite llegar a ella bajando por grado, como nota de paso. Lo que se evita es el salto.' },
+
+    { t: 'h2', h: 'Las séptimas de subdominante' },
+    { t: 'h3', h: 'Sobre el segundo grado' },
+    { t: 'p', h: 'Es la más usada. En mayor, {ii7} es una séptima menor; en menor, {iiø7} es semidisminuida. Su séptima es la tónica de la escala, que casi siempre sonaba en el acorde anterior, así que se prepara sola y resuelve en la sensible. La primera inversión, {ii65}, pone el 4.º grado en el bajo y es una de las maneras preferidas de anunciar una cadencia.' },
+    { t: 'ejemplo', tono: 'Am', prog: 'i VI | iiø65 V7 | i', pie: 'En {iiø65} la séptima (La) llega preparada desde los dos acordes anteriores y baja a Sol♯ en el {V7}.' },
+
+    { t: 'h3', h: 'Sobre el cuarto grado' },
+    { t: 'p', h: '{IV7} es una séptima mayor; {iv7}, menor. Su séptima es el 3.er grado, que se prepara desde la tónica o desde el {vi}, y baja al 2.º grado cuando llega la dominante.' },
+    { t: 'nota', tipo: 'ojo', h: '<p>Entre la tercera y la séptima de {IV7} hay una quinta justa (La–Mi en Do mayor). Si la tercera está por debajo y las dos bajan por grado al {V}, forman <strong>quintas paralelas</strong> con Sol–Re. Se evitan haciendo saltar a la tercera o colocándola por encima de la séptima.</p>' },
+    { t: 'ejemplo', tono: 'C', prog: 'I vi | IV7 V7 | I', inicio: '3', final: 'R', pie: 'La séptima (Mi) está en el soprano y baja por grado: Mi, Re, Do. La tercera (La, en el contralto) no baja a Sol, salta a Fa, y así no hay quintas.' },
+    { t: 'p', h: 'Cabe además una <span class="termino">resolución anticipada</span>: la séptima baja antes de que cambie la función, y {IV7} se transforma en {ii65} o en {ii6}. Las otras voces apenas se mueven, y la séptima suena entonces casi como un retardo.' },
+    { t: 'ejemplo', tono: 'C', prog: 'I6 IV7 | ii65 V7 | I', pie: 'Al pasar de {IV7} a {ii65} solo se mueve el soprano, de Mi a Re.' },
+    { t: 'p', h: 'En primera inversión, {IV65} lleva el 6.º grado en el bajo. Su salida natural es {V65}: el bajo sube por el 6.º y el 7.º grado hasta la tónica.' },
+    { t: 'ejemplo', tono: 'F', prog: 'I vi | IV65 V65 | I', pie: 'En Fa mayor, el bajo sube Re, Mi, Fa.' },
+    { t: 'pregunta', q: {
+      enunciado: 'En Sol mayor, el acorde {IV7} va seguido de {V7}. ¿Cuál es su séptima y adónde resuelve?',
+      opciones: ['Si, que baja a La', 'Si♭, que baja a La', 'Si, que sube a Do', 'Sol, que baja a Fa♯'],
+      correcta: 'Si, que baja a La',
+      explicacion: 'El {IV7} de Sol mayor es Do, Mi, Sol, Si. La séptima es Si, el 3.er grado de la escala, y baja por grado a La, la quinta del {V7}.',
+    } },
+
+    { t: 'h2', h: 'La séptima de tónica' },
+    { t: 'p', h: 'Una tónica con séptima deja de ser un reposo completo. Por eso aparece poco en la música clásica y casi siempre de camino hacia otro acorde. En cada modo tiene un uso característico.' },
+    { t: 'h3', h: 'En modo mayor' },
+    { t: 'p', h: 'La séptima de {I7} es la sensible. Si viene de un {V7}, ya está preparada: en lugar de subir a la tónica se queda quieta, y después baja al 6.º grado, la tercera del {IV}.' },
+    { t: 'ejemplo', tono: 'C', prog: 'I V7 | I7 IV | V7 I', pie: 'El contralto mantiene Si durante {V7} e {I7} y luego baja a La.' },
+    { t: 'nota', tipo: 'ejemplo', h: '<p>En el jazz y en la canción del siglo XX, {I7} es un acorde estable: muchas piezas terminan con {ii7}, {V7}, {I7} y dejan la séptima sin resolver, como color del reposo final.</p>' },
+    { t: 'h3', h: 'En modo menor' },
+    { t: 'p', h: 'Aquí se usa con el 7.º grado natural y sobre todo en tercera inversión, {i42}. No necesita preparación: el bajo sale de la tónica y baja por grado, y la séptima es una nota de paso que pone en marcha la frase.' },
+    { t: 'ejemplo', tono: 'Am', prog: 'i i42 | iv6 V', pie: 'El bajo desciende La, Sol, Fa, Mi. Es el tetracordio del lamento, muy frecuente en el Barroco.' },
+
+    { t: 'h2', h: 'Las séptimas del 3.er y del 6.º grado' },
+    { t: 'p', h: 'Rara vez aparecen solas. {vi7} alarga a veces el camino hacia el {ii7}, y {iii7} casi siempre forma parte de una cadena de quintas descendentes. En ella, la séptima de un acorde se prepara en el anterior y resuelve en el siguiente. La próxima lección trata de esas cadenas.' },
+    { t: 'ejemplo', tono: 'C', prog: 'I iii7 | vi7 ii7 | V7 I', pie: 'Cuatro séptimas encadenadas por quintas descendentes: Mi, La, Re, Sol.' },
+
+    { t: 'h2', h: 'Al armonizar una melodía' },
+    { t: 'p', h: 'Estos acordes amplían las opciones de cada nota. El 3.er grado, por ejemplo, ya no pide solo {I} o {vi}: si se repite o dura lo bastante para quedar preparado, y después baja al 2.º, admite un {IV7}. Del mismo modo, una tónica larga que baja a la sensible es el lugar ideal para un {ii7}.' },
+    { t: 'practica', gen: 'septimas', nivel: 'ver', n: 5, titulo: 'Reconoce la especie de séptima' },
+    { t: 'nota', tipo: 'resumen', h: '<p>Todos los grados admiten séptima y conservan su función. La séptima se prepara en la misma voz y baja por grado. {ii7} y {IV7} preparan la dominante, y el segundo pide cuidado con las quintas; {I7} es paso o color final; {i42} abre un bajo descendente; {iii7} y {vi7} viven en las secuencias.</p>' },
+  ],
+  practica: [
+    { gen: 'septimas', nivel: 'ver' },
+    { gen: 'septimas', nivel: 'oir' },
+    { gen: 'cifrar', nivel: 'septimas' },
+    { gen: 'errores', nivel: 'todas' },
+  ],
+}

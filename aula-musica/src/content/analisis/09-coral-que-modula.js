@@ -1,0 +1,25 @@
+export default {
+  id: 'coral-que-modula',
+  titulo: 'Coral que modula a la dominante',
+  autor: 'Ejercicio original',
+  detalle: 'Ocho compases a cuatro voces: de Do mayor a Sol mayor y vuelta. Escrito para esta web.',
+  nivel: 3,
+  tono: 'C',
+  compas: '4/4',
+  tempo: 66,
+  intro: '<p>La pieza sale de Do mayor, confirma Sol mayor y regresa. Los dos acordes pivote ya están señalados con su doble cifrado: cifra el resto leyendo cada tramo en la tonalidad que le corresponde.</p>',
+  distractores: ['vi', 'IV', 'V65', 'iii'],
+  cadencias: ['SC', 'CAP', 'CA', 'CP', 'CR'],
+  frases: ['a', 'b', "a'"],
+  coral: { tono: 'C', prog: 'I V6 | I vi=[G]ii | V7 I | ii65 V7 | I=[C]V V42 | I6 ii6 | I64 V7 | I', final: 'R', cadencias: { 5: 'CA', 14: 'CAP' }, frases: { 0: 'a', 8: 'b' }, dados: [0] },
+  preguntas: [
+    { enunciado: '¿Por qué el acorde de La menor sirve para pasar de Do mayor a Sol mayor?', opciones: ['Porque pertenece a las dos tonalidades', 'Porque contiene la sensible de Sol', 'Porque es un acorde disminuido', 'Porque es la tónica de las dos'], correcta: 'Porque pertenece a las dos tonalidades', explicacion: 'La, Do, Mi es el sexto grado de Do mayor y el segundo de Sol mayor: se entra por un cifrado y se sale por el otro.' },
+    { enunciado: '¿Qué nota confirma la llegada a Sol mayor?', opciones: ['Fa♯', 'Do♯', 'Si♭', 'Sol♯'], correcta: 'Fa♯', explicacion: 'El Fa♯ es la única nota que separa las dos tonalidades. Aparece en el V7 de Sol y resuelve subiendo a la nueva tónica.' },
+    { enunciado: 'Para volver a Do mayor, el acorde de Sol se transforma añadiendo una nota. ¿Cuál?', opciones: ['Fa natural, la séptima', 'Si♭', 'Do♯', 'La'], correcta: 'Fa natural, la séptima', explicacion: 'Con el Fa natural, Sol deja de ser tónica y vuelve a ser la dominante de Do: Sol, Si, Re, Fa.' },
+  ],
+  comentario: '<p>Una modulación diatónica tiene tres momentos: la tonalidad de partida queda clara, un <strong>acorde pivote</strong> que pertenece a las dos sirve de puente, y una cadencia confirma la nueva. Aquí el pivote es el sexto grado de Do, que pasa a ser el segundo de Sol.</p><p>El regreso es más corto. Basta con que la tónica de Sol se entienda otra vez como dominante de Do y reciba su séptima. La cadencia final, con la cuarta y sexta cadencial, devuelve todo el peso a la tonalidad principal.</p>',
+  esquema: [
+    { letra: 'a', compases: '1–4', armonia: 'De Do a Sol mayor, con pivote vi = ii', cadencia: 'Auténtica en Sol (compás 3)' },
+    { letra: 'b', compases: '5–8', armonia: 'Vuelta a Do mayor, con pivote I = V', cadencia: 'Auténtica perfecta en Do' },
+  ],
+}

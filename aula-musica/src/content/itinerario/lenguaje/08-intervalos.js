@@ -1,0 +1,65 @@
+export default {
+  id: 'intervalos',
+  titulo: 'Los intervalos',
+  resumen: 'Cómo se nombra la distancia entre dos notas: primero el número y después la especie. Un método para medir sin equivocarse, la inversión y la diferencia entre consonancia y disonancia.',
+  minutos: 35,
+  bloques: [
+    { t: 'p', h: 'Un <span class="termino">intervalo</span> es la distancia que separa dos notas. Si suenan una detrás de otra es <strong>melódico</strong>, y puede ser ascendente o descendente; si suenan a la vez, es <strong>armónico</strong>. Las melodías están hechas de los primeros y los acordes, de los segundos. El nombre completo de un intervalo tiene dos partes: un número y una especie.' },
+    { t: 'notas', notas: 'C4 E4 [C4 E4]', etiquetas: ['melódico', null, 'armónico'], dur: 2, pie: 'El mismo intervalo, Do–Mi, de las dos maneras.' },
+
+    { t: 'h2', h: 'El número' },
+    { t: 'p', h: 'Para saber el número, cuenta los nombres de nota que hay de una a otra, <strong>incluidas las dos</strong>. De Do a Mi: Do, Re, Mi. Son tres, así que es una tercera (3ª). De Sol a Re: Sol, La, Si, Do, Re; una quinta (5ª). Las alteraciones no cuentan: Do–Mi♭ y Do♯–Mi también son terceras.' },
+    { t: 'notas', notas: '[C4 D4] [C4 E4] [C4 F4] [C4 G4] [C4 A4] [C4 B4] [C4 C5]', etiquetas: ['2ª', '3ª', '4ª', '5ª', '6ª', '7ª', '8ª'], dur: 2, pie: 'De la segunda a la octava, todos desde Do.' },
+    { t: 'nota', tipo: 'truco', h: '<p>En el pentagrama se ve de un golpe. En las terceras, quintas y séptimas, las dos notas están en líneas o las dos en espacios. En las segundas, cuartas, sextas y octavas, una está en línea y la otra en espacio.</p>' },
+    { t: 'practica', gen: 'intervalos', nivel: 'numero', n: 5, titulo: 'Di el número' },
+
+    { t: 'h2', h: 'La especie' },
+    { t: 'p', h: 'Do–Mi y Do–Mi♭ son terceras, pero no miden lo mismo: cuatro semitonos la primera, tres la segunda. Esa diferencia es la <span class="termino">especie</span>. Los intervalos se reparten en dos familias. Unísono, cuarta, quinta y octava pueden ser <strong>justos</strong>. Segunda, tercera, sexta y séptima pueden ser <strong>mayores</strong> o <strong>menores</strong>, y el menor tiene un semitono menos.' },
+    { t: 'tabla', cabecera: ['Número', 'Menor', 'Justo', 'Mayor'], filas: [
+      ['2ª', '1', '', '2'],
+      ['3ª', '3', '', '4'],
+      ['4ª', '', '5', ''],
+      ['5ª', '', '7', ''],
+      ['6ª', '8', '', '9'],
+      ['7ª', '10', '', '11'],
+      ['8ª', '', '12', ''],
+    ], pie: 'Cuántos semitonos mide cada intervalo.' },
+    { t: 'p', h: 'Si a un intervalo mayor o justo se le añade un semitono, es <strong>aumentado</strong>. Si a uno menor o justo se le quita, es <strong>disminuido</strong>. Los más importantes son la 4ª aumentada (Fa–Si) y la 5ª disminuida (Si–Fa). Miden seis semitonos, o sea, tres tonos, y por eso se llaman <span class="termino">tritono</span>.' },
+    { t: 'notas', notas: '[C4 Eb4] [C4 E4] [F4 B4] [B4 F5]', etiquetas: ['3ª menor', '3ª mayor', '4ª aumentada', '5ª disminuida'], dur: 2, pie: 'Una tercera menor y una mayor. Después, los dos tritonos que se forman con notas naturales.' },
+
+    { t: 'h3', h: 'Cómo medir sin equivocarse' },
+    { t: 'lista', ordenada: true, items: [
+      'Cuenta los nombres para tener el <strong>número</strong>. De La a Fa: La, Si, Do, Re, Mi, Fa. Es una sexta.',
+      'Cuenta los <strong>semitonos</strong> de paso en paso, recordando que Mi–Fa y Si–Do solo tienen uno: 2 + 1 + 2 + 2 + 1 = 8.',
+      'Busca en la tabla: una sexta de ocho semitonos es <strong>menor</strong>.',
+    ] },
+    { t: 'nota', tipo: 'clave', titulo: 'El atajo de la escala mayor', h: '<p>Desde la tónica de una escala mayor, todos los intervalos son mayores o justos. Imagina que la nota grave es una tónica: si la aguda está en su escala mayor, ya tienes la respuesta; si está un semitono más abajo, será menor o, en la 4ª, la 5ª y la 8ª, disminuido.</p>' },
+    { t: 'nota', tipo: 'ojo', h: '<p>Primero el número, siempre. Do–Re♯ y Do–Mi♭ suenan igual, tres semitonos, pero la primera es una 2ª aumentada y la segunda, una 3ª menor. La escritura manda.</p>' },
+    { t: 'pregunta', q: {
+      enunciado: '¿Qué intervalo hay de Re a Si, hacia arriba?',
+      opciones: ['6ª mayor', '6ª menor', '5ª justa', '7ª menor'],
+      correcta: '6ª mayor',
+      explicacion: 'Re, Mi, Fa, Sol, La, Si: seis nombres. Los semitonos suman 2 + 1 + 2 + 2 + 2 = 9, y una sexta de nueve semitonos es mayor. Además, Si pertenece a la escala de Re mayor.',
+    } },
+    { t: 'practica', gen: 'intervalos', nivel: 'especie', n: 5, titulo: 'Número y especie' },
+
+    { t: 'h2', h: 'La inversión' },
+    { t: 'p', h: 'Invertir un intervalo es pasar la nota grave a la octava de arriba, de modo que quede por encima de la otra. Do–Mi se convierte en Mi–Do. El resultado se puede prever: <strong>los dos números suman nueve</strong>, lo mayor se vuelve menor, lo aumentado, disminuido, y lo justo sigue siendo justo.' },
+    { t: 'notas', notas: '[C4 E4] [E4 C5] [C4 G4] [G4 C5]', etiquetas: ['3ª mayor', '6ª menor', '5ª justa', '4ª justa'], dur: 2, pie: 'Cada intervalo y su inversión. Suenan emparentados porque tienen las mismas notas.' },
+    { t: 'p', h: 'Sirve para medir intervalos grandes. ¿Qué séptima es Re–Do? Su inversión, Do–Re, es una 2ª mayor; luego Re–Do es una 7ª menor.' },
+
+    { t: 'h2', h: 'Consonancia y disonancia' },
+    { t: 'p', h: 'Hay intervalos que suenan estables y otros que parecen pedir continuación. Los primeros son <span class="termino">consonancias</span>: unísono, octava y quinta justas, y las terceras y sextas, mayores o menores. Los otros son <span class="termino">disonancias</span>: las segundas, las séptimas y todos los aumentados y disminuidos. La cuarta justa es un caso aparte, estable o no según lo que tenga debajo.' },
+    { t: 'notas', notas: '[B4 F5] [C5 E5]', etiquetas: ['disonancia', 'consonancia'], dur: 2, pie: 'El tritono Si–Fa resuelve en la tercera Do–Mi: cada nota se mueve un semitono.' },
+    { t: 'p', h: 'Disonante no quiere decir feo ni equivocado. Una música hecha solo de consonancias no iría a ninguna parte: la disonancia crea la tensión, y la consonancia que llega después, el alivio.' },
+    { t: 'nota', tipo: 'resumen', h: '<p>El número se obtiene contando nombres, con los dos extremos incluidos; la especie, contando semitonos. Los intervalos de 4ª, 5ª y 8ª son justos; los de 2ª, 3ª, 6ª y 7ª, mayores o menores. Al invertir, los números suman nueve. Terceras, quintas justas, sextas y octavas descansan; segundas, séptimas y tritonos piden moverse.</p>' },
+  ],
+  practica: [
+    { gen: 'intervalos', nivel: 'numero' },
+    { gen: 'intervalos', nivel: 'especie' },
+    { gen: 'intervalos', nivel: 'todos' },
+    { gen: 'escribir-intervalo', nivel: 'naturales' },
+    { gen: 'intervalos-oido', nivel: 'basico' },
+    { gen: 'intervalos-oido', nivel: 'medio' },
+  ],
+}

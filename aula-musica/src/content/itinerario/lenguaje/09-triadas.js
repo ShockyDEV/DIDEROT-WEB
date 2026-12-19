@@ -1,0 +1,60 @@
+export default {
+  id: 'triadas',
+  titulo: 'Las tríadas',
+  resumen: 'Los acordes de tres notas: cómo se construyen, las cuatro especies que existen, qué ocurre al cambiar la nota del bajo y cómo se escriben con el cifrado americano.',
+  minutos: 30,
+  bloques: [
+    { t: 'p', h: 'Un <span class="termino">acorde</span> es un grupo de notas que se oyen como una unidad. El más sencillo de nuestra música es la <span class="termino">tríada</span>: tres notas colocadas a distancia de tercera. Desde Do, una tercera lleva a Mi y otra más, a Sol.' },
+    { t: 'notas', notas: 'C4 E4 G4 [C4 E4 G4]', etiquetas: ['fundamental', 'tercera', 'quinta', 'tríada'], dur: 2, pie: 'Cada nota tiene un nombre según su distancia a la primera. La fundamental da nombre al acorde: Do.' },
+    { t: 'p', h: 'La nota sobre la que se construye es la <span class="termino">fundamental</span>. Las otras dos se llaman por el intervalo que forman con ella, la <strong>tercera</strong> y la <strong>quinta</strong>. En el pentagrama se reconoce al instante, porque las tres notas ocupan tres líneas seguidas o tres espacios seguidos, como un muñeco de nieve.' },
+
+    { t: 'h2', h: 'Las cuatro especies' },
+    { t: 'p', h: 'Como las terceras pueden ser mayores o menores, hay cuatro maneras de apilar dos. De ahí salen las cuatro <span class="termino">especies</span> de tríada:' },
+    { t: 'tabla', cabecera: ['Especie', 'Tercera', 'Quinta', 'Sobre Do', 'Cómo suena'], filas: [
+      ['Mayor', 'mayor', 'justa', 'Do, Mi, Sol', 'estable y luminosa'],
+      ['Menor', 'menor', 'justa', 'Do, Mi♭, Sol', 'estable y más oscura'],
+      ['Disminuida', 'menor', 'disminuida', 'Do, Mi♭, Sol♭', 'tensa y encogida'],
+      ['Aumentada', 'mayor', 'aumentada', 'Do, Mi, Sol♯', 'flotante, sin dirección clara'],
+    ] },
+    { t: 'notas', notas: '[C4 E4 G4] [C4 Eb4 G4] [C4 Eb4 Gb4] [C4 E4 G#4]', etiquetas: ['mayor', 'menor', 'disminuida', 'aumentada'], dur: 2, pie: 'Las cuatro especies sobre la misma fundamental. Escúchalas varias veces y cámbialas de orden pulsando cada acorde.' },
+    { t: 'p', h: 'Entre la mayor y la menor solo cambia la nota del medio, y cambia un semitono. Las dos tienen quinta justa, que es lo que les da solidez. La disminuida contiene un tritono, y la aumentada, dos terceras mayores iguales: por eso ninguna de las dos parece un buen sitio para quedarse.' },
+    { t: 'p', h: 'Es fácil comprobarlo en clase con láminas o campanas. Un grupo toca Do, otro Mi y otro Sol; a una señal, el segundo cambia a Mi♭. Solo se mueve una nota, pero todos oyen cómo el acorde entero pasa de mayor a menor. Si en lugar de tocar a la vez lo hacen uno tras otro, el acorde se convierte en un <span class="termino">arpegio</span>.' },
+    { t: 'nota', tipo: 'truco', h: '<p>Para construir una tríada, escribe primero los tres nombres sin alteraciones y ajusta después. Mi mayor: Mi, Sol, Si. De Mi a Sol hay tres semitonos y hacen falta cuatro, así que es Sol♯. De Mi a Si hay siete, quinta justa: no se toca. Resultado: Mi, Sol♯, Si.</p>' },
+    { t: 'p', h: 'Con las teclas blancas salen siete tríadas, y conviene saberlas de memoria: tres mayores (Do, Fa y Sol), tres menores (Re, Mi y La) y una disminuida (Si).' },
+    { t: 'notas', notas: '[C4 E4 G4] [D4 F4 A4] [E4 G4 B4] [F4 A4 C5] [G4 B4 D5] [A4 C5 E5] [B4 D5 F5]', etiquetas: ['mayor', 'menor', 'menor', 'mayor', 'mayor', 'menor', 'dism.'], dur: 2, pie: 'Las tríadas sobre Do, Re, Mi, Fa, Sol, La y Si, sin ninguna alteración.' },
+    { t: 'practica', gen: 'triadas', nivel: 'especie', n: 5, titulo: '¿De qué especie es?' },
+
+    { t: 'h2', h: 'Las inversiones' },
+    { t: 'p', h: 'Un acorde sigue siendo el mismo aunque sus notas cambien de orden, se separen o se repitan en otra octava. Lo que sí cambia su carácter es <strong>cuál de ellas queda en el bajo</strong>, la más grave:' },
+    { t: 'lista', items: [
+      '<strong>Estado fundamental</strong>: la fundamental en el bajo. Es la posición más firme.',
+      '<strong>Primera inversión</strong>: la tercera en el bajo. Más ligera, buena para pasar de un acorde a otro.',
+      '<strong>Segunda inversión</strong>: la quinta en el bajo. La más inestable; suele pedir continuación.',
+    ] },
+    { t: 'notas', notas: '[C4 E4 G4] [E4 G4 C5] [G4 C5 E5]', etiquetas: ['fundamental', '1.ª inversión', '2.ª inversión'], dur: 2, pie: 'Do mayor en sus tres estados. Las notas son siempre Do, Mi y Sol.' },
+    { t: 'nota', tipo: 'ojo', h: '<p>No confundas el <strong>bajo</strong> con la <strong>fundamental</strong>. El bajo es la nota más grave que suena; la fundamental, la que queda abajo cuando el acorde se ordena por terceras. Solo coinciden en el estado fundamental.</p>' },
+    { t: 'p', h: 'Para encontrar la fundamental de un acorde desordenado, recoloca sus notas hasta que todas queden a distancia de tercera. Hay un atajo: si está en posición cerrada e invertido, en algún punto habrá una cuarta, y <strong>la nota de arriba de esa cuarta es la fundamental</strong>. En Mi, Sol, Do, la cuarta es Sol–Do: la fundamental es Do.' },
+    { t: 'pregunta', q: {
+      enunciado: 'Un acorde tiene, de grave a agudo, las notas La, Do y Fa. ¿Cuál es?',
+      opciones: ['Fa mayor en primera inversión', 'La menor en estado fundamental', 'Fa mayor en segunda inversión', 'Do mayor en primera inversión'],
+      correcta: 'Fa mayor en primera inversión',
+      explicacion: 'Ordenadas por terceras son Fa, La, Do: Fa mayor. En el bajo está La, que es la tercera, así que es la primera inversión.',
+    } },
+    { t: 'practica', gen: 'triadas', nivel: 'inversion', n: 4, titulo: '¿En qué estado está?' },
+
+    { t: 'h2', h: 'El cifrado americano' },
+    { t: 'p', h: 'En cancioneros, guitarra, pop y jazz los acordes se escriben con letras. Cada letra es una nota, y empiezan a contarse en La:' },
+    { t: 'tabla', cabecera: ['La', 'Si', 'Do', 'Re', 'Mi', 'Fa', 'Sol'], filas: [
+      ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+    ], pie: 'En los países de lengua alemana la B es Si♭, y el Si natural se escribe H.' },
+    { t: 'p', h: 'La letra sola indica una tríada mayor: C es Do mayor. Con una <strong>m</strong> minúscula es menor: Am es La menor. La disminuida se escribe con <strong>dim</strong> o con º, y la aumentada, con <strong>aug</strong> o con +. Si el bajo no es la fundamental, se añade tras una barra: C/E es Do mayor con Mi en el bajo, es decir, en primera inversión.' },
+    { t: 'notas', notas: '[C4 E4 G4] [C4 E4 A4] [C4 F4 A4] [B3 D4 G4]', etiquetas: ['C', 'Am/C', 'F/C', 'G/B'], dur: 4, pie: 'Do mayor, La menor, Fa mayor y Sol mayor. Al usar inversiones, la mano apenas se mueve de un acorde a otro.' },
+    { t: 'nota', tipo: 'resumen', h: '<p>Una tríada son tres notas apiladas por terceras: fundamental, tercera y quinta. Hay cuatro especies: mayor, menor, disminuida y aumentada. El estado lo decide la nota del bajo: fundamental, primera o segunda inversión. En cifrado americano, la letra sola es mayor, y con m, menor.</p>' },
+  ],
+  practica: [
+    { gen: 'triadas', nivel: 'especie' },
+    { gen: 'triadas', nivel: 'inversion' },
+    { gen: 'escribir-triada', nivel: 'unico' },
+    { gen: 'triadas', nivel: 'oido' },
+  ],
+}
